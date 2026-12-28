@@ -3,7 +3,6 @@ using PostSharp.Patterns.Threading;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Linq;
 using System.Windows.Forms;
 using xyLOGIX.Core.Debug;
 using xyLOGIX.Core.Extensions.Providers.Factories;
@@ -45,31 +44,20 @@ namespace xyLOGIX.Core.Extensions
         } = GetControlFormAssociationProvider.SoleInstance();
 
         /// <summary>
-        /// Associates the specified <paramref name="control" /> with its
-        /// containing (i.e., parent) <see cref="T:System.Windows.Forms.Form" />.
+        /// Registers a live control with its containing form on the owning UI
+        /// thread.
         /// </summary>
         /// <param name="control">
-        /// (Required.) Reference to an instance of
-        /// <see cref="T:System.Windows.Forms.Control" /> that is to be associated with its
-        /// containing (i.e., parent) <see cref="T:System.Windows.Forms.Form" />.
+        /// (Optional.) The control to register. A missing or
+        /// inaccessible control is skipped.
         /// </param>
-        /// <remarks>
-        /// If the <paramref name="control" /> parameter is passed a
-        /// <see langword="null" /> reference as its argument, then this method does
-        /// nothing.
-        /// </remarks>
         public static void AssociateWithParentForm([NotLogged] this Control control)
         {
+            if (control == null) return;
+
             try
             {
-                if (control == null) return;
-                if (control.Disposing || control.IsDisposed)
-                {
-                    ControlFormAssociationProvider.Remove(control);
-                    return;
-                }
-
-                ControlFormAssociationProvider.Add(control);
+                control.InvokeIfRequired(() => ControlFormAssociationProvider.Add(control));
             }
             catch (Exception ex)
             {
@@ -79,73 +67,94 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Gets a reference to the <see cref="T:System.Windows.Forms.Form" />
-        /// that contains this control.
+        /// Distinguishes a local receiver from a control whose missing handle
+        /// makes thread ownership ambiguous.
         /// </summary>
+        /// <param name="target">(Optional.) The receiver that would dispatch the call.</param>
         /// <returns>
-        /// Reference to the <see cref="T:System.Windows.Forms.Form" /> that
-        /// contains this control.
+        /// <see langword="true" /> if the receiver can run the operation here
+        /// without marshaling.
         /// </returns>
-        /// <remarks>
-        /// If the <c>Control-Form Association Provider</c> does not contain a
-        /// reference to the containing <see cref="T:System.Windows.Forms.Form" />, then
-        /// the method calls the <see cref="M:System.Windows.Forms.Control.FindForm" />
-        /// method.
-        /// </remarks>
+        [Log(AttributeExclude = true)]
+        internal static bool CanRunInline([NotLogged] this ISynchronizeInvoke target)
+        {
+            var result = false;
+            if (target == null || target.InvokeRequired) return result;
+            if (target is Control control && !control.IsHandleCreated) return result;
+            if (target is IControl contract && !contract.IsHandleCreated) return result;
+
+            result = !target.InvokeRequired;
+            return result;
+        }
+
+        /// <summary>
+        /// Checks lifetime on the owner thread and drops the association of a
+        /// control that has begun disposal.
+        /// </summary>
+        /// <param name="component">(Optional.) The intended receiver of the operation.</param>
+        /// <returns><see langword="true" /> if the callback may run now.</returns>
+        [Log(AttributeExclude = true)]
+        private static bool CanRunMessage([NotLogged] IComponent component)
+        {
+            var result = false;
+            if (component == null) return result;
+            result = !component.IsUnavailableOnOwnerThread();
+            if (!result && component is Control control)
+                ControlFormAssociationProvider.Remove(control);
+
+            return result;
+        }
+
+        /// <summary>
+        /// Looks up the registered parent or finds the containing form on the
+        /// control's UI thread.
+        /// </summary>
+        /// <param name="control">(Optional.) The child whose containing form is needed.</param>
+        /// <returns>
+        /// The containing form, or <see langword="null" /> if no live control or
+        /// containing form is reachable.
+        /// </returns>
         [Log(AttributeExclude = true)]
         public static Form GetParentForm([NotLogged] this Control control)
         {
             Form result = default;
+            if (control == null) return result;
 
             try
             {
-                if (control == null) return result;
-                if (control.Disposing || control.IsDisposed)
-                {
-                    ControlFormAssociationProvider.Remove(control);
-                    return result;
-                }
-
-                result = ControlFormAssociationProvider.GetFormFor(control) ?? control.FindForm();
+                result = control.InvokeIfRequired(()
+                    => ControlFormAssociationProvider.GetFormFor(control) ?? control.FindForm()
+                );
             }
             catch (Exception ex)
             {
                 // dump all the exception info to the log
                 DebugUtils.LogException(ex);
-
-                result = default;
             }
 
             return result;
         }
 
         /// <summary>
-        /// Provides a thread-safe way to run managed code against, e.g., a
-        /// GUI-thread control.
+        /// Runs a function on the control's owning thread if the control is still
+        /// live when the function can run.
         /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Name of the return type of the specified
-        /// <paramref name="message" />.
-        /// </typeparam>
+        /// <typeparam name="T">(Required.) The value returned by the function.</typeparam>
         /// <param name="obj">
-        /// (Required.) Reference to an instance of an object that
-        /// implements the <see cref="T:System.ComponentModel.ISynchronizeInvoke" />
-        /// interface.
+        /// (Optional.) A Windows Forms control or an implementation of
+        /// <c>IControl</c>.
         /// </param>
-        /// <param name="message">
-        /// (Required.) Reference to a
-        /// <see cref="T:System.Windows.Forms.MethodInvoker" /> delegate that defines the
-        /// code to be run.
-        /// </param>
+        /// <param name="message">(Optional.) The work to run once on the owning thread.</param>
         /// <returns>
-        /// Reference to an instance of the return type of the specified
-        /// <paramref name="message" />, or <see langword="null" /> if an error occurred.
+        /// The function's value, or the default value of
+        /// <typeparamref name="T" /> when the function cannot run.
         /// </returns>
         /// <remarks>
-        /// This method should always be called for a child control of a frame
-        /// window; never the window itself (even though, technically, it also derives from
-        /// <see cref="T:System.Windows.Forms.Control" /> and implements the
-        /// <see cref="T:System.ComponentModel.ISynchronizeInvoke" /> interface).
+        /// The caller waits for the owner to run the function. Avoid holding a
+        /// lock needed by the owner. Exceptions from the function propagate to the caller.
+        /// <para />
+        /// A default result can also be a valid return value. Use
+        /// <c>IsNullOrDisposed()</c> when checking lifetime alone.
         /// </remarks>
         public static T InvokeIfRequired<T>(
             [NotLogged] this ISynchronizeInvoke obj,
@@ -154,49 +163,32 @@ namespace xyLOGIX.Core.Extensions
         {
             T result = default;
 
-            if (!(obj is Control control)) return result;
-            if (control.Disposing || control.IsDisposed)
-            {
-                ControlFormAssociationProvider.Remove(control);
-                return result;
-            }
+            if (obj == null || message == null) return result;
+            if (!(obj is Control) && !(obj is IControl)) return result;
+            if (!(obj is IComponent component)) return result;
 
-            if (control.IsDisposed || control.Disposing)
-            {
-                ControlFormAssociationProvider.Remove(control);
-                return result;
-            }
-
-            if (obj.InvokeRequired)
-                result = (T)obj.Invoke(
-                    message, Enumerable.Empty<object>()
-                                       .ToArray()
-                );
-            else
-                result = message();
+            obj.TryInvokeOnUIThread(
+                () => CanRunMessage(component) ? message() : default, out result
+            );
 
             return result;
         }
 
         /// <summary>
-        /// Provides a thread-safe way to run managed code against, e.g., a
-        /// GUI-thread control.
+        /// Runs an action synchronously on the owning UI thread after rechecking
+        /// the control's lifetime.
         /// </summary>
         /// <param name="obj">
-        /// (Required.) Reference to an instance of an object that
-        /// implements the <see cref="T:System.ComponentModel.ISynchronizeInvoke" />
-        /// interface.
+        /// (Optional.) A Windows Forms control or an implementation of
+        /// <c>IControl</c>.
         /// </param>
         /// <param name="message">
-        /// (Required.) Reference to a
-        /// <see cref="T:System.Windows.Forms.MethodInvoker" /> delegate that defines the
-        /// code to be run.
+        /// (Optional.) Work to skip if the control is unavailable
+        /// when the owner receives it.
         /// </param>
         /// <remarks>
-        /// This method should always be called for a child control of a frame
-        /// window; never the window itself (even though, technically, it also derives from
-        /// <see cref="T:System.Windows.Forms.Control" /> and implements the
-        /// <see cref="T:System.ComponentModel.ISynchronizeInvoke" /> interface).
+        /// On a worker thread the call waits for the UI thread. The action can
+        /// throw to its caller.
         /// </remarks>
         [Yielder, DebuggerStepThrough]
         public static void InvokeIfRequired(
@@ -204,57 +196,172 @@ namespace xyLOGIX.Core.Extensions
             [NotLogged] MethodInvoker message
         )
         {
-            if (!(obj is Control control)) return;
+            if (obj == null || message == null) return;
+            if (!(obj is Control) && !(obj is IControl)) return;
+            if (!(obj is IComponent component)) return;
 
-            if (control.IsDisposed || control.Disposing)
-            {
-                ControlFormAssociationProvider.Remove(control);
-                return;
-            }
+            obj.TryInvokeOnUIThread(
+                () =>
+                {
+                    var result = CanRunMessage(component);
+                    if (result) message();
 
-            if (control.InvokeRequired)
-                control.Invoke(
-                    message, Enumerable.Empty<object>()
-                                       .ToArray()
-                );
-            else
-                message?.Invoke();
+                    return result;
+                }, out _
+            );
         }
 
-        /// <summary>
-        /// Gets a value that indicates whether the reference to the
-        /// <see cref="T:System.Windows.Forms.Form" /> that contains this control is not
-        /// initialized, or whether that <see cref="T:System.Windows.Forms.Form" /> is
-        /// disposed.
-        /// </summary>
+        /// <summary>Checks whether the control lacks an available registered parent form.</summary>
+        /// <param name="control">
+        /// (Optional.) The child whose stored association should be
+        /// checked.
+        /// </param>
         /// <returns>
-        /// <see langword="true" /> if the reference to the
-        /// <see cref="T:System.Windows.Forms.Form" /> that contains this control is not
-        /// initialized, or if that <see cref="T:System.Windows.Forms.Form" /> has been
-        /// disposed; <see langword="false" /> otherwise.
+        /// <see langword="true" /> if the child or registered parent is missing,
+        /// inaccessible, disposing or disposed.
         /// </returns>
         public static bool IsParentFormNullOrDisposed([NotLogged] this Control control)
         {
-            var result = false;
+            var result = true;
+            if (control == null) return result;
 
             try
             {
-                if (control == null) return result;
-                if (control.IsDisposed)
-                {
-                    ControlFormAssociationProvider.Remove(control);
-                    return result;
-                }
+                if (!control.TryInvokeOnUIThread(
+                        () => !CanRunMessage(control) || !ControlFormAssociationProvider
+                                                          .GetFormFor(control)
+                                                          .IsUsable(), out var unavailable
+                    )) return result;
 
-                var parentForm = ControlFormAssociationProvider.GetFormFor(control);
-                result = parentForm == null || parentForm.Disposing || parentForm.IsDisposed;
+                result = unavailable;
             }
             catch (Exception ex)
             {
                 // dump all the exception info to the log
                 DebugUtils.LogException(ex);
+            }
 
-                result = false;
+            return result;
+        }
+
+        /// <summary>
+        /// Checks whether UI code may use the control immediately without
+        /// dispatching or creating a handle.
+        /// </summary>
+        /// <param name="control">
+        /// (Optional.) A control on the calling thread, including
+        /// one whose handle is being recreated.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> when the control is live and does not require
+        /// invocation.
+        /// </returns>
+        /// <remarks>
+        /// Before a handle exists the caller must already know the owning thread.
+        /// A negative <c>InvokeRequired</c> value alone cannot establish ownership then.
+        /// Workers should use <c>InvokeIfRequired</c> for UI work.
+        /// </remarks>
+        [Log(AttributeExclude = true)]
+        public static bool IsUsable([NotLogged] this Control control)
+        {
+            var result = false;
+            if (control == null) return result;
+            if (control.InvokeRequired) return result;
+
+            result = !control.IsUnavailableOnOwnerThread();
+            return result;
+        }
+
+        /// <summary>
+        /// Checks whether the calling thread can use an existing control handle
+        /// immediately.
+        /// </summary>
+        /// <param name="control">
+        /// (Optional.) The control needed for a handle-dependent
+        /// operation.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> for a live local control with a handle. This
+        /// method never creates a handle or switches threads.
+        /// </returns>
+        [Log(AttributeExclude = true)]
+        public static bool IsUsableWithHandle([NotLogged] this Control control)
+        {
+            var result = false;
+            if (control == null || control.InvokeRequired) return result;
+            if (!control.IsHandleCreated) return result;
+
+            result = control.IsUsable();
+            return result;
+        }
+
+        /// <summary>
+        /// Dispatches a function to its owner without first reading disposal
+        /// flags or invoking any public lifetime helper.
+        /// </summary>
+        /// <typeparam name="T">(Required.) Type of the value produced by the operation.</typeparam>
+        /// <param name="target">(Optional.) Dispatch target supplied by the caller.</param>
+        /// <param name="operation">
+        /// (Optional.) Work that can inspect the receiver on its
+        /// own thread.
+        /// </param>
+        /// <param name="value">
+        /// (Output.) The value produced by the operation, or the
+        /// type's default if dispatch was unavailable.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> if the operation ran, including when it
+        /// returned <see langword="false" />.
+        /// </returns>
+        /// <remarks>
+        /// No control lifetime check belongs here. A lifetime query is itself one
+        /// of the operations that needs dispatch. A missing handle can still be serviced
+        /// by an ancestor of a Windows Forms control.
+        /// </remarks>
+        [Log(AttributeExclude = true)]
+        internal static bool TryInvokeOnUIThread<T>(
+            [NotLogged] this ISynchronizeInvoke target,
+            [NotLogged] Func<T> operation,
+            [NotLogged] out T value
+        )
+        {
+            var result = false;
+            value = default;
+            if (target == null || operation == null) return result;
+
+            var started = false;
+            try
+            {
+                if (target.CanRunInline())
+                {
+                    started = true;
+                    value = operation();
+                    result = true;
+                }
+                else
+                {
+                    if (!(target is Control) && !target.InvokeRequired) return result;
+
+                    Func<T> dispatch = () =>
+                    {
+                        started = true;
+                        return operation();
+                    };
+
+                    var response = target.Invoke(dispatch, Array.Empty<object>());
+                    if (!started) return result;
+
+                    value = (T)response;
+                    result = started;
+                }
+            }
+            catch (InvalidOperationException) when (!started)
+            {
+                // The last usable window handle disappeared before dispatch.
+            }
+            catch (InvalidAsynchronousStateException) when (!started)
+            {
+                // The owning thread stopped processing messages.
             }
 
             return result;

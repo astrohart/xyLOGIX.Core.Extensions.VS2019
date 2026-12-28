@@ -1,8 +1,31 @@
 # xyLOGIX.Core.Extensions `module`
 
-`xyLOGIX.Core.Extensions` is a proprietary .NET Framework 4.8 / C# 7.3 module that extends the .NET Base Class Library and Windows Forms with defensive, heavily documented utility methods, fluent action classes, dynamic helpers, provider infrastructure, and NUnit test coverage.
+`xyLOGIX.Core.Extensions` provides extension methods and small helper libraries for C# 7.3 and .NET Framework 4.8. A caller can select a fallback value, format a string or update a Windows Forms control from a worker thread. Start with the [usage examples](#using-the-libraries), then follow the [class hierarchy](#class-hierarchy) to the implementation.
 
-This repository is part of the xyLOGIX family of class-library modules. It is intentionally conservative: legacy MSBuild projects, `packages.config`, PostSharp, log4net, AlphaFS, and Vsxmd are preserved so downstream xyLOGIX applications and Visual Studio extension code can continue to consume the libraries without churn.
+For a UI update, call `InvokeIfRequired` with the work that needs the control. The helper checks lifetime on the owning thread immediately before the callback. For a paint operation that must stay on the current thread, use [the control access checks](#winforms-utilities) instead.
+
+## Contents
+
+- [Important notice](#important-notice)
+- [Target stack](#target-stack)
+- [Solution overview](#solution-overview)
+- [Using the libraries](#using-the-libraries)
+- [Repository shape](#repository-shape)
+- [Architecture and dependency direction](#architecture-and-dependency-direction)
+- [Class hierarchy](#class-hierarchy)
+  - [Control access and lifetime](#control-access-and-lifetime)
+  - [Enum binding](#enum-binding)
+  - [Text and articles](#text-and-articles)
+  - [Other entry points](#other-entry-points)
+- [Project guide](#project-guide)
+- [API area guide](#api-area-guide)
+- [Cross-cutting design conventions](#cross-cutting-design-conventions)
+- [Build, packages, and generated documentation](#build-packages-and-generated-documentation)
+- [Running tests](#running-tests)
+- [Contributor workflow](#contributor-workflow)
+- [Detailed API reference](#detailed-api-reference)
+  - [WinForms utilities](#winforms-utilities)
+- [Documentation links](#documentation-links)
 
 ## Important notice
 
@@ -10,39 +33,28 @@ This codebase is proprietary software. It is not MIT licensed.
 
 Do not add MIT license text, MIT license references, or mandatory MIT-style source-file headers to this repository. Preserve existing file headers or above-namespace documentation if present, but do not introduce a new mandatory header standard.
 
+[Back to TOC](#contents)
+
 ## Target stack
 
 | Area | Technology |
 |---|---|
 | Language | C# 7.3 |
 | Runtime | .NET Framework 4.8 |
-| IDE | Visual Studio 2022 / 2026-compatible solution files |
+| IDE | Visual Studio with the .NET Framework 4.8 targeting pack |
 | Project format | Legacy MSBuild `.csproj` |
 | NuGet style | `packages.config` |
-| Logging | `xyLOGIX.Core.Debug`, log4net 3.0.3, PostSharp Diagnostics |
+| Logging | `xyLOGIX.Core.Debug`, log4net 3.6.0, PostSharp Diagnostics |
 | AOP / threading | PostSharp 2024.1.6 |
 | File system | AlphaFS 2.2.6 where already used |
-| JSON | Newtonsoft.Json 13.0.3 where already used |
-| Documentation | Vsxmd 1.4.5 |
+| JSON | Newtonsoft.Json 13.0.4 where already used |
+| Documentation | Vsxmd 1.4.6 |
 | Tests | NUnit 4.3.2 |
 | Strong naming support | StrongNamer 0.2.5 where present |
 
 Do not convert these projects to SDK-style format, migrate to `PackageReference`, introduce nullable reference types, or use C# language features newer than C# 7.3 unless explicitly requested.
 
-## Table of contents
-
-1. [Solution overview](#solution-overview)
-2. [Repository shape](#repository-shape)
-3. [Architecture and dependency direction](#architecture-and-dependency-direction)
-4. [Project guide](#project-guide)
-5. [API area guide](#api-area-guide)
-6. [Cross-cutting design conventions](#cross-cutting-design-conventions)
-7. [Build, packages, and generated documentation](#build-packages-and-generated-documentation)
-8. [Running tests](#running-tests)
-9. [Using the libraries](#using-the-libraries)
-10. [Contributor workflow](#contributor-workflow)
-11. [Detailed API reference](#detailed-api-reference)
-12. [Documentation links](#documentation-links)
+[Back to TOC](#contents)
 
 ## Solution overview
 
@@ -61,314 +73,7 @@ The module emphasizes:
 
 Most nontrivial non-`void` methods follow the local `result` variable pattern: initialize a safe default, validate eagerly, perform work inside a `try` block, log exceptions in `catch`, reset to a safe default if needed, and return `result`.
 
-## Repository shape
-
-The solution file is:
-
-- `xyLOGIX.Core.Extensions.sln`
-
-The module contains these projects:
-
-| Project | Responsibility |
-|---|---|
-| `xyLOGIX.Core.Extensions` | Primary extension-method library plus WinForms interfaces, helper types, validators, and utility classes. |
-| `xyLOGIX.Core.Extensions.Actions` | Fluent static action classes such as `Prefer` and `Round`. |
-| `xyLOGIX.Core.Extensions.Dynamic` | Dynamic-value helpers such as `DynamicPrefer`, isolated from the main library. |
-| `xyLOGIX.Core.Extensions.Providers.Interfaces` | Provider contracts, currently including `IControlFormAssociationProvider`. |
-| `xyLOGIX.Core.Extensions.Providers` | Provider implementations, currently including `ControlFormAssociationProvider`. |
-| `xyLOGIX.Core.Extensions.Providers.Factories` | Factory accessors such as `GetControlFormAssociationProvider.SoleInstance()`. |
-| `xyLOGIX.Core.Extensions.Tests` | NUnit tests for extension and action behavior. |
-
-The solution also references external sibling repositories/projects, including:
-
-- `xyLOGIX.Core.Debug`
-- `xyLOGIX.Collections.Synchronized`
-
-Do not assume those sibling repositories can be edited as part of this repository unless the prompt explicitly provides them or requests cross-repository work.
-
-## Architecture and dependency direction
-
-Maintain the existing acyclic dependency direction:
-
-```mermaid
-graph TB
-    EXT["xyLOGIX.Core.Extensions"]
-    ACT["xyLOGIX.Core.Extensions.Actions"]
-    DYN["xyLOGIX.Core.Extensions.Dynamic"]
-    PI["xyLOGIX.Core.Extensions.Providers.Interfaces"]
-    PRV["xyLOGIX.Core.Extensions.Providers"]
-    FAC["xyLOGIX.Core.Extensions.Providers.Factories"]
-    TST["xyLOGIX.Core.Extensions.Tests"]
-    DBG["xyLOGIX.Core.Debug"]
-    COL["xyLOGIX.Collections.Synchronized"]
-
-    EXT --> DBG
-    EXT --> COL
-    EXT --> PI
-    EXT --> FAC
-    ACT --> DBG
-    DYN --> DBG
-    PI --> DBG
-    PRV --> DBG
-    PRV --> COL
-    PRV --> PI
-    FAC --> PI
-    FAC --> PRV
-    TST --> EXT
-    TST --> ACT
-    TST --> DBG
-```
-
-Key rules:
-
-| Rule | Detail |
-|---|---|
-| Avoid cycles | Before adding a project reference, verify the direct and transitive reference graph. |
-| Keep provider contracts low-level | `Providers.Interfaces` defines contracts and must not depend on implementation projects. |
-| Keep dynamic usage isolated | `xyLOGIX.Core.Extensions.Dynamic` contains dynamic-specific helpers so the main library does not accumulate avoidable DLR usage. |
-| Keep actions independent | `xyLOGIX.Core.Extensions.Actions` does not depend on the main `Extensions` project. |
-| Use factories for provider access | Consumers should use factory accessors rather than directly constructing provider implementations. |
-
-## Project guide
-
-### `xyLOGIX.Core.Extensions`
-
-This is the primary library. It contains:
-
-- Static `*Extensions` classes for BCL, collection, path, markdown, enum, type, string, numeric, and WinForms types.
-- WinForms interfaces such as `IForm`, `IControl`, `IUserControl`, `IScrollableControl`, `IComboBox`, `IListView`, and `ITextBox`.
-- Helper types such as `BoundComboBox` and `EnumBoundComboBoxItem`.
-- Enums and validators such as `LanguageArticleType`, `LanguageArticleTypeValidator`, and `ReplaceAnyOfOption`.
-- Static helper/action-style classes such as `Calculate` and `Transform`.
-
-When adding extension methods, place them in the extension class that matches the extended type. If no suitable class exists, create a public static `<Type>Extensions` class in the `xyLOGIX.Core.Extensions` namespace.
-
-### `xyLOGIX.Core.Extensions.Actions`
-
-This project contains static action classes that are named as verbs and read fluently at call sites.
-
-| Class | Purpose |
-|---|---|
-| `Prefer` | Merges nullable or optional input values with preferred fallback values. |
-| `Round` | Performs rounding operations such as rounding decimal values to the nearest cent. |
-
-The project intentionally stays independent from the main `Extensions` project.
-
-### `xyLOGIX.Core.Extensions.Dynamic`
-
-This project contains dynamic-value helpers such as `DynamicPrefer`.
-
-`dynamic` is isolated here so the main extension library does not acquire avoidable DLR-related behavior. Add dynamic-specific behavior here rather than to `xyLOGIX.Core.Extensions` unless the owner explicitly requests otherwise.
-
-### Provider projects
-
-The provider trio maintains clean dependency direction around control-to-form association behavior.
-
-| Project | Role |
-|---|---|
-| `xyLOGIX.Core.Extensions.Providers.Interfaces` | Defines provider contracts such as `IControlFormAssociationProvider`. |
-| `xyLOGIX.Core.Extensions.Providers` | Implements provider contracts, including singleton-style provider implementations. |
-| `xyLOGIX.Core.Extensions.Providers.Factories` | Exposes fluent factory accessors such as `GetControlFormAssociationProvider.SoleInstance()`. |
-
-`ControlFormAssociationProvider` maintains a synchronized mapping between WinForms controls and parent forms, and removes associations as controls and forms are disposed or closed.
-
-### `xyLOGIX.Core.Extensions.Tests`
-
-This project contains NUnit tests for selected library behavior. Existing tests cover areas such as `Prefer` and `NumberExtensions`.
-
-Add tests here when requested or when a change is risky enough to warrant coverage. Prefer focused fixtures corresponding to the concrete class or extension class under test.
-
-## API area guide
-
-### Core extension classes
-
-The main project contains extension classes including, but not limited to:
-
-| Area | Representative class(es) | Purpose |
-|---|---|---|
-| Strings | `StringExtensions`, `StringArrayExtensions`, `MarkdownExtensions` | Case conversion, matching, replacement, Markdown formatting, pluralization, and text helpers. |
-| Collections | `EnumerableExtensions`, `CollectionExtensions`, `ListExtensions`, `SetExtensions`, `DictionaryExtensions` | Null-safe enumeration, additions, lookups, snapshots, and collection helpers. |
-| Numbers | `NumberExtensions`, `IntExtensions`, `LongExtensions`, nullable numeric extensions | Sign checks, zero checks, range checks, nullable numeric guards, and conversions. |
-| Dates | `DateTimeExtensions`, `DateTimeOffsetExtensions` | RFC 3339 formatting and sentence-fragment formatting. |
-| GUIDs | `GuidExtensions` | GUID formatting and Zero GUID detection. |
-| Enums | `EnumExtensions`, validators | Description lookup and range validation. |
-| Bytes | `ByteArrayExtensions` | Safe length, hex, and Base64 formatting. |
-| Types | `TypeExtensions` | Reflection helpers and cached actual-type resolution. |
-| Paths | `PathnameExtensions` | AlphaFS-backed path helpers. |
-| WinForms | `ControlExtensions`, `FormExtensions`, `TextBoxExtensions`, `ComboBoxExtensions`, `CheckedListBoxExtensions`, `ToolStripMenuItemExtensions`, `BindingManagerBaseExtensions`, `ComponentExtensions` | UI-thread, lifetime, geometry, cue-banner, binding, and control helpers. |
-
-### Fluent action classes
-
-`xyLOGIX.Core.Extensions.Actions` contains verb-named utility classes whose method names complete the phrase at the call site.
-
-Examples:
-
-```csharp
-var port = Prefer.IntOverNull(userPort, configuredPort);
-var amount = Round.ToNearestCent(rawAmount);
-```
-
-### Dynamic helpers
-
-`xyLOGIX.Core.Extensions.Dynamic` contains `DynamicPrefer`, which provides prefer-over-null semantics for `dynamic` values without adding DLR-oriented behavior to the main extension library.
-
-### Provider infrastructure
-
-`ControlExtensions` uses the provider/factory trio to associate WinForms controls with parent forms while keeping dependency direction clean:
-
-```csharp
-using xyLOGIX.Core.Extensions;
-
-control.AssociateWithParentForm();
-var form = control.GetParentForm();
-```
-
-Consumers normally use the extension methods rather than calling the provider directly.
-
-## Cross-cutting design conventions
-
-### Defensive programming
-
-Methods should validate input values before they are used. Do not assume:
-
-- Strings are nonblank.
-- Paths exist.
-- Collections contain useful values.
-- Enum values are defined.
-- WinForms controls are alive, undisposed, or handle-created.
-- Numeric values, counts, sizes, or indexes are positive or in range.
-- File-system operations succeed.
-- Called helper methods return useful values.
-
-Prefer guard clauses and early returns. Avoid deep nesting. Keep validation gates explicit when separate checks improve logging and control-flow clarity.
-
-### Result-variable pattern
-
-Most value-returning methods use a `result` variable:
-
-```csharp
-public bool TryDoSomething(string value)
-{
-    var result = false;
-
-    try
-    {
-        if (string.IsNullOrWhiteSpace(value)) return result;
-
-        /* If we made it this far with no Exception(s) getting caught, then assume that the operation(s) succeeded. */
-        result = true;
-    }
-    catch (Exception ex)
-    {
-        // dump all the exception info to the log
-        DebugUtils.LogException(ex);
-
-        result = false;
-    }
-
-    return result;
-}
-```
-
-Match the surrounding method family when it uses a more specific variant of this pattern.
-
-### Logging and PostSharp
-
-The projects use `xyLOGIX.Core.Debug.DebugUtils`, log4net, and PostSharp Diagnostics.
-
-Common conventions:
-
-- Use `DebugUtils.LogException(ex);` in exception paths.
-- Place `// dump all the exception info to the log` immediately before exception logging.
-- Use `*** SUCCESS ***`, `*** WARNING ***`, and `*** ERROR ***` consistently where surrounding code does so.
-- Log final `Result = {result}` values where the surrounding method family does so.
-- Avoid `GetType().Name` in log messages when the literal type name is known.
-- Use `[Log(AttributeExclude = true)]` for static constructors and other members that should be excluded from automatic PostSharp logging.
-- Do not apply `[Log(AttributeExclude = true)]` to enums or enum members.
-- Do not regenerate `GlobalAspects.cs` unless explicitly requested.
-
-### `[NotLogged]` usage
-
-Use `[NotLogged]` on method parameters that should not be captured by PostSharp logging, including complex reference types, `object`, delegates, WinForms controls and forms, collections, and structured value types such as `Guid` or `Rectangle`.
-
-Use `[return: NotLogged]` on methods returning non-primitive or sensitive values.
-
-Do not add `[return: NotLogged]` to properties solely because the property type is complex. The projects' `GlobalAspects.cs` files already exclude property getters and setters from logging.
-
-### XML documentation
-
-XML documentation matters because Vsxmd turns it into project README files.
-
-General expectations:
-
-- Document public, internal, protected, and private code entities when generating or revising code.
-- Preserve existing documentation unless behavior changes.
-- Use fully qualified `<see cref="..." />` references when doing so is valid and does not create an inappropriate project reference or circular dependency.
-- Use `<c>...</c>` for file names, attributes, code constructs, and conceptual type mentions that should not be cross-reference targets.
-- Use `<see langword="null" />`, `<see langword="true" />`, and `<see langword="false" />` for C# keywords when referring to keyword values.
-- Start new `<param>` tag contents with `(Required.)` or `(Optional.)`.
-- Use `<paramref name="..." />` when referring to parameters.
-- Use `<para />` between adjacent documentation sentences when multiline remarks are needed.
-- Use accurate value-type and reference-type wording.
-
-### Collections, LINQ, and thread safety
-
-Avoid materializing collections unless it is necessary for correctness, performance, or thread safety.
-
-Do not iterate an `IEnumerable<T>` more than once needlessly. When a thread-safe snapshot is required, materialize with `ToArray()` and iterate the snapshot unless the source is already a known concurrent or synchronized collection.
-
-Avoid LINQ extension methods in hot, multithreaded, or parallel-processing paths when an explicit loop provides safer control. LINQ is acceptable in ordinary non-thread-sensitive code when it improves clarity and matches the surrounding implementation.
-
-### General code style
-
-- Use C# 7.3-compatible syntax only.
-- Prefer `var`, `out var`, and compatible pattern matching where it matches surrounding code.
-- Place fields and constants before properties that depend on them.
-- Use auto-properties where possible.
-- Decorate property getters and setters with `[DebuggerStepThrough]` when surrounding code does so.
-- Do not use `#region` or `#endregion`.
-- Avoid `++` and `--`; prefer `Interlocked.Increment` and `Interlocked.Decrement` when mutation must be atomic or thread-aware.
-- Delete dead code when a refactor makes it obsolete, unless asked to preserve it.
-- Do not regenerate `AssemblyInfo.cs` unless explicitly requested.
-
-## Build, packages, and generated documentation
-
-This repository intentionally uses legacy project conventions.
-
-When changing dependencies:
-
-- Do not migrate to `PackageReference` unless explicitly requested.
-- Do not update package versions as incidental cleanup.
-- Keep `allowedVersions` ranges aligned with pinned package versions where already present.
-- Keep `PostSharp.props`, `PostSharp.targets`, `NUnit.props`, and `Vsxmd.targets` imports intact.
-- Do not add project references unless there is a clear requirement and no circular dependency risk.
-
-The projects import Vsxmd targets and contain generated `README.md` files. When changing public XML documentation, ensure generated Markdown remains useful and conceptually aligned.
-
-## Running tests
-
-Tests are located in `xyLOGIX.Core.Extensions.Tests`.
-
-For .NET Framework 4.8 projects, Visual Studio Test Explorer or `vstest.console.exe` is usually the most reliable runner.
-
-```shell
-vstest.console.exe xyLOGIX.Core.Extensions.Tests\bin\Debug\xyLOGIX.Core.Extensions.Tests.dll /Framework:net48
-```
-
-If using a Developer Command Prompt or an environment with compatible .NET test tooling, `dotnet test` may also work:
-
-```shell
-dotnet test xyLOGIX.Core.Extensions.Tests\xyLOGIX.Core.Extensions.Tests.csproj
-```
-
-When adding or updating tests:
-
-1. Put tests in `xyLOGIX.Core.Extensions.Tests` unless a new test project is explicitly requested.
-2. Prefer focused fixtures corresponding to the concrete class or extension class under test.
-3. Preserve existing NUnit style and naming patterns.
-4. Use `Assert.That(...)` where the surrounding tests do.
-5. Wrap test bodies in `try`/`catch` when following repository-wide test style.
-6. Log exceptions and rethrow them; do not swallow test failures.
+[Back to TOC](#contents)
 
 ## Using the libraries
 
@@ -403,10 +108,440 @@ var amount = Round.ToNearestCent(rawAmount);
 ```csharp
 using xyLOGIX.Core.Extensions;
 
-myLabel.InvokeIfRequired(() => myLabel.Text = "Ready");
+myLabel.InvokeIfRequired(() => { myLabel.Text = "Ready"; });
 ```
 
+This call can block a worker until the UI thread handles the update. Keep the UI thread free to process messages. Avoid waiting there for a worker that needs to call back into the form. See [WinForms utilities](#winforms-utilities) for queued work and handle creation.
+
 If consuming path-related helpers, ensure AlphaFS is available in the consuming project. If consuming projects are woven by PostSharp, align PostSharp package versions with this repository.
+
+[Back to TOC](#contents)
+
+## Repository shape
+
+The [solution](xyLOGIX.Core.Extensions.sln) contains seven projects in this repository. Two other projects come from sibling repositories.
+
+| Project | Responsibility |
+|---|---|
+| `xyLOGIX.Core.Extensions` | Primary extension-method library plus WinForms interfaces, helper types, validators, and utility classes. |
+| `xyLOGIX.Core.Extensions.Actions` | Fluent static action classes such as `Prefer` and `Round`. |
+| `xyLOGIX.Core.Extensions.Dynamic` | Dynamic-value helpers such as `DynamicPrefer`, isolated from the main library. |
+| `xyLOGIX.Core.Extensions.Providers.Interfaces` | Provider contracts, currently including `IControlFormAssociationProvider`. |
+| `xyLOGIX.Core.Extensions.Providers` | Provider implementations, currently including `ControlFormAssociationProvider`. |
+| `xyLOGIX.Core.Extensions.Providers.Factories` | Factory accessors such as `GetControlFormAssociationProvider.SoleInstance()`. |
+| `xyLOGIX.Core.Extensions.Tests` | NUnit tests for extension and action behavior. |
+
+The solution also references external sibling repositories/projects, including:
+
+- `xyLOGIX.Core.Debug`
+- `xyLOGIX.Collections.Synchronized`
+
+Keep `xyLOGIX.Core.Debug.VS2019` and `xyLOGIX.Collections.Synchronized.VS2019` beside this checkout for the project references to resolve.
+
+[Back to TOC](#contents)
+
+## Architecture and dependency direction
+
+Each row lists the projects referenced directly by that library. Short names use the `xyLOGIX.Core.Extensions` prefix. The main library references provider contracts and obtains the provider through the factory.
+
+| Project | Direct project references |
+| --- | --- |
+| `xyLOGIX.Core.Extensions` | `Providers.Interfaces`, `Providers.Factories`, `xyLOGIX.Core.Debug`, `xyLOGIX.Collections.Synchronized` |
+| `Actions` | `xyLOGIX.Core.Debug` |
+| `Dynamic` | `xyLOGIX.Core.Debug` |
+| `Providers.Interfaces` | None |
+| `Providers` | `Providers.Interfaces`, `xyLOGIX.Core.Debug` |
+| `Providers.Factories` | `Providers.Interfaces`, `Providers` |
+| `Tests` | `xyLOGIX.Core.Extensions`, `Actions` |
+
+Before adding a dependency, check the direction of existing references.
+
+| Rule | Detail |
+|---|---|
+| Avoid cycles | Before adding a project reference, verify the direct and transitive reference graph. |
+| Keep provider contracts low-level | `Providers.Interfaces` defines contracts and must not depend on implementation projects. |
+| Keep dynamic usage isolated | `xyLOGIX.Core.Extensions.Dynamic` contains dynamic-specific helpers so the main library does not accumulate avoidable DLR usage. |
+| Keep actions independent | `xyLOGIX.Core.Extensions.Actions` does not depend on the main `Extensions` project. |
+| Use factories for provider access | Consumers should use factory accessors rather than directly constructing provider implementations. |
+
+[Back to TOC](#contents)
+
+## Class hierarchy
+
+★ marks a public entry point. Thin arrows point to code used by a caller. A dotted line pairs an accessor with the object it supplies. The diagrams use short roles with links to the declarations below each chart. Most helpers are independent static classes. Pick the family that matches the operation.
+
+### Control access and lifetime
+
+```mermaid
+flowchart TB
+    Form["★ Form checks"] --> Component["★ Lifetime checks"]
+    Component -->|Dispatch| Control["★ Control access"]
+    Control --> Factory["Provider accessor"]
+    Factory -.- Provider["Form associations"]
+    classDef default fill:#ebeeda,stroke:#889465,color:#1d2618
+    classDef entry fill:#d5deb7,stroke:#68764c,color:#15200f,stroke-width:2px
+    class Form,Component,Control entry
+```
+
+| Role | Declaration | Responsibility |
+| --- | --- | --- |
+| Form checks | [`FormExtensions`](xyLOGIX.Core.Extensions/FormExtensions.cs) | Adapts the lifetime check for `IForm` and protects queued work. |
+| Lifetime checks | [`ComponentExtensions`](xyLOGIX.Core.Extensions/ComponentExtensions.cs) | Routes a component query to the owning thread when needed. |
+| Control access | [`ControlExtensions`](xyLOGIX.Core.Extensions/ControlExtensions.cs) | Dispatches the operation and supports control-to-form lookups. |
+| Provider accessor | [`GetControlFormAssociationProvider`](xyLOGIX.Core.Extensions.Providers.Factories/GetControlFormAssociationProvider.cs) | Returns the shared provider through [`IControlFormAssociationProvider`](xyLOGIX.Core.Extensions.Providers.Interfaces/IControlFormAssociationProvider.cs). |
+| Form associations | [`ControlFormAssociationProvider`](xyLOGIX.Core.Extensions.Providers/ControlFormAssociationProvider.cs) | Associates a registered control with its parent form. |
+
+A lifetime query dispatches an inspection. The dispatch helper never calls the public lifetime query in return. Once on the owner thread, both inspection and guarded callbacks can read the same disposal flags directly. Provider lookup is a separate path. See [WinForms utilities](#winforms-utilities) for the difference between checking a control and scheduling work.
+
+[Back to TOC](#contents)
+
+### Enum binding
+
+```mermaid
+flowchart TB
+    Combo["★ Combo box binding"] --> Item["Bound item"]
+    Item --> EnumText["Enum text"]
+    classDef default fill:#ebeeda,stroke:#889465,color:#1d2618
+    classDef entry fill:#d5deb7,stroke:#68764c,color:#15200f,stroke-width:2px
+    class Combo entry
+```
+
+- **Combo box binding.** [`ComboBoxExtensions`](xyLOGIX.Core.Extensions/ComboBoxExtensions.cs) builds display items for the enum values.
+- **Bound item.** [`EnumBoundComboBoxItem`](xyLOGIX.Core.Extensions/EnumBoundComboBoxItem.cs) stores the typed value and its description.
+- **Enum text.** [`EnumExtensions`](xyLOGIX.Core.Extensions/EnumExtensions.cs) reads an available description or falls back to the enum text.
+
+The separate [`BoundComboBox`](xyLOGIX.Core.Extensions/BoundComboBox.cs) control writes a changed selection back to its `SelectedItem` binding.
+
+[Back to TOC](#contents)
+
+### Text and articles
+
+```mermaid
+flowchart TB
+    Text["★ String helpers"] --> Accessor["Validator accessor"]
+    Accessor -.- Validator["Article validator"]
+    classDef default fill:#ebeeda,stroke:#889465,color:#1d2618
+    classDef entry fill:#d5deb7,stroke:#68764c,color:#15200f,stroke-width:2px
+    class Text entry
+```
+
+- **String helpers.** [`StringExtensions`](xyLOGIX.Core.Extensions/StringExtensions.cs) requests a validator for operations that use a grammatical article.
+- **Validator accessor.** [`GetLanguageArticleTypeValidator`](xyLOGIX.Core.Extensions/GetLanguageArticleTypeValidator.cs) returns the shared [`ILanguageArticleTypeValidator`](xyLOGIX.Core.Extensions/ILanguageArticleTypeValidator.cs).
+- **Article validator.** [`LanguageArticleTypeValidator`](xyLOGIX.Core.Extensions/LanguageArticleTypeValidator.cs) checks for a defined value other than `Unknown`.
+
+[Back to TOC](#contents)
+
+### Other entry points
+
+Find the class by the value or operation you are working with. Read the [API area guide](#api-area-guide) for examples.
+
+| Area | Declarations |
+| --- | --- |
+| Text and files | [`CharExtensions`](xyLOGIX.Core.Extensions/CharExtensions.cs), [`StringArrayExtensions`](xyLOGIX.Core.Extensions/StringArrayExtensions.cs), [`MarkdownExtensions`](xyLOGIX.Core.Extensions/MarkdownExtensions.cs), [`PathnameExtensions`](xyLOGIX.Core.Extensions/PathnameExtensions.cs), [`Transform`](xyLOGIX.Core.Extensions/Transform.cs) |
+| Collections | [`EnumerableExtensions`](xyLOGIX.Core.Extensions/EnumerableExtensions.cs), [`CollectionExtensions`](xyLOGIX.Core.Extensions/CollectionExtensions.cs), [`ListExtensions`](xyLOGIX.Core.Extensions/ListExtensions.cs), [`SetExtensions`](xyLOGIX.Core.Extensions/SetExtensions.cs), [`DictionaryExtensions`](xyLOGIX.Core.Extensions/DictionaryExtensions.cs) |
+| Numbers | [`NumberExtensions`](xyLOGIX.Core.Extensions/NumberExtensions.cs), [`IntExtensions`](xyLOGIX.Core.Extensions/IntExtensions.cs), [`LongExtensions`](xyLOGIX.Core.Extensions/LongExtensions.cs), [`UInt32Extensions`](xyLOGIX.Core.Extensions/UInt32Extensions.cs), [`UnsignedIntExtensions`](xyLOGIX.Core.Extensions/UnsignedIntExtensions.cs), [`Calculate`](xyLOGIX.Core.Extensions/Calculate.cs) |
+| Nullable values | [`NullableIntExtensions`](xyLOGIX.Core.Extensions/NullableIntExtensions.cs), [`NullableLongExtensions`](xyLOGIX.Core.Extensions/NullableLongExtensions.cs), [`NullableDecimalExtensions`](xyLOGIX.Core.Extensions/NullableDecimalExtensions.cs), [`NullableDoubleExtensions`](xyLOGIX.Core.Extensions/NullableDoubleExtensions.cs) |
+| Dates and identifiers | [`DateTimeExtensions`](xyLOGIX.Core.Extensions/DateTimeExtensions.cs), [`DateTimeOffsetExtensions`](xyLOGIX.Core.Extensions/DateTimeOffsetExtensions.cs), [`GuidExtensions`](xyLOGIX.Core.Extensions/GuidExtensions.cs) |
+| Conversion and inspection | [`ObjectExtensions`](xyLOGIX.Core.Extensions/ObjectExtensions.cs), [`TypeExtensions`](xyLOGIX.Core.Extensions/TypeExtensions.cs), [`ByteArrayExtensions`](xyLOGIX.Core.Extensions/ByteArrayExtensions.cs) |
+| Additional control helpers | [`TextBoxExtensions`](xyLOGIX.Core.Extensions/TextBoxExtensions.cs), [`BindingManagerBaseExtensions`](xyLOGIX.Core.Extensions/BindingManagerBaseExtensions.cs), [`CheckedListBoxExtensions`](xyLOGIX.Core.Extensions/CheckedListBoxExtensions.cs), [`ToolStripMenuItemExtensions`](xyLOGIX.Core.Extensions/ToolStripMenuItemExtensions.cs) |
+| Actions | [`Prefer`](xyLOGIX.Core.Extensions.Actions/Prefer.cs), [`Round`](xyLOGIX.Core.Extensions.Actions/Round.cs) |
+| Dynamic values | [`DynamicPrefer`](xyLOGIX.Core.Extensions.Dynamic/DynamicPrefer.cs) |
+| Test fixtures | [`NumberExtensionsTests`](xyLOGIX.Core.Extensions.Tests/NumberExtensionsTests.cs), [`PreferTests`](xyLOGIX.Core.Extensions.Tests/PreferTests.cs) |
+
+<details>
+<summary>Generated resource classes</summary>
+
+Each project declares its own `Resources` class under `Properties`. Edit the associated `.resx` file when a resource needs to change.
+
+- [`xyLOGIX.Core.Extensions.Properties.Resources`](xyLOGIX.Core.Extensions/Properties/Resources.Designer.cs)
+- [`xyLOGIX.Core.Extensions.Actions.Properties.Resources`](xyLOGIX.Core.Extensions.Actions/Properties/Resources.Designer.cs)
+- [`xyLOGIX.Core.Extensions.Dynamic.Properties.Resources`](xyLOGIX.Core.Extensions.Dynamic/Properties/Resources.Designer.cs)
+- [`xyLOGIX.Core.Extensions.Providers.Properties.Resources`](xyLOGIX.Core.Extensions.Providers/Properties/Resources.Designer.cs)
+- [`xyLOGIX.Core.Extensions.Providers.Factories.Properties.Resources`](xyLOGIX.Core.Extensions.Providers.Factories/Properties/Resources.Designer.cs)
+- [`xyLOGIX.Core.Extensions.Providers.Interfaces.Properties.Resources`](xyLOGIX.Core.Extensions.Providers.Interfaces/Properties/Resources.Designer.cs)
+- [`xyLOGIX.Core.Extensions.Tests.Properties.Resources`](xyLOGIX.Core.Extensions.Tests/Properties/Resources.Designer.cs)
+
+</details>
+
+[Back to TOC](#contents)
+
+## Project guide
+
+### `xyLOGIX.Core.Extensions`
+
+This is the primary library. It contains:
+
+- Static `*Extensions` classes for BCL, collection, path, markdown, enum, type, string, numeric, and WinForms types.
+- WinForms interfaces such as `IForm`, `IControl`, `IUserControl`, `IScrollableControl`, `IComboBox`, `IListView`, and `ITextBox`.
+- Helper types such as `BoundComboBox` and `EnumBoundComboBoxItem`.
+- Enums and validators such as `LanguageArticleType`, `LanguageArticleTypeValidator`, and `ReplaceAnyOfOption`.
+- Static helper/action-style classes such as `Calculate` and `Transform`.
+
+When adding extension methods, place them in the extension class that matches the extended type. If no suitable class exists, create a public static `<Type>Extensions` class in the `xyLOGIX.Core.Extensions` namespace.
+
+[Back to TOC](#contents)
+
+### `xyLOGIX.Core.Extensions.Actions`
+
+This project contains static action classes that are named as verbs and read fluently at call sites.
+
+| Class | Purpose |
+|---|---|
+| `Prefer` | Merges nullable or optional input values with preferred fallback values. |
+| `Round` | Performs rounding operations such as rounding decimal values to the nearest cent. |
+
+The project intentionally stays independent from the main `Extensions` project.
+
+[Back to TOC](#contents)
+
+### `xyLOGIX.Core.Extensions.Dynamic`
+
+This project contains dynamic-value helpers such as `DynamicPrefer`.
+
+`dynamic` is isolated here so the main extension library does not acquire avoidable DLR-related behavior. Add dynamic-specific behavior here rather than to `xyLOGIX.Core.Extensions` unless the owner explicitly requests otherwise.
+
+[Back to TOC](#contents)
+
+### Provider projects
+
+Use the provider contract to find the parent form without coupling callers to the implementation.
+
+| Project | Role |
+|---|---|
+| `xyLOGIX.Core.Extensions.Providers.Interfaces` | Defines provider contracts such as `IControlFormAssociationProvider`. |
+| `xyLOGIX.Core.Extensions.Providers` | Implements provider contracts, including singleton-style provider implementations. |
+| `xyLOGIX.Core.Extensions.Providers.Factories` | Exposes fluent factory accessors such as `GetControlFormAssociationProvider.SoleInstance()`. |
+
+`ControlFormAssociationProvider` records controls and their parent forms. It listens for `HandleDestroyed` on controls and `FormClosed` on forms so it can remove stale associations.
+
+[Back to TOC](#contents)
+
+### `xyLOGIX.Core.Extensions.Tests`
+
+This project contains NUnit tests for selected library behavior. Existing tests cover areas such as `Prefer` and `NumberExtensions`.
+
+Add tests here when requested or when a change is risky enough to warrant coverage. Prefer focused fixtures corresponding to the concrete class or extension class under test.
+
+[Back to TOC](#contents)
+
+## API area guide
+
+### Core extension classes
+
+The main project contains extension classes including, but not limited to:
+
+| Area | Representative class(es) | Purpose |
+|---|---|---|
+| Strings | `StringExtensions`, `StringArrayExtensions`, `MarkdownExtensions` | Case conversion, matching, replacement, Markdown formatting and pluralization. |
+| Collections | `EnumerableExtensions`, `CollectionExtensions`, `ListExtensions`, `SetExtensions`, `DictionaryExtensions` | Null-safe enumeration, additions, lookups, snapshots, and collection helpers. |
+| Numbers | `NumberExtensions`, `IntExtensions`, `LongExtensions`, nullable numeric extensions | Sign checks, zero checks, range checks, nullable numeric guards and conversions. |
+| Dates | `DateTimeExtensions`, `DateTimeOffsetExtensions` | RFC 3339 formatting, sentence fragments and comparisons. |
+| GUIDs | `GuidExtensions` | GUID formatting and Zero GUID detection. |
+| Enums | `EnumExtensions`, validators | Description lookup and range validation. |
+| Bytes | `ByteArrayExtensions` | Safe length and hexadecimal formatting. |
+| Types | `TypeExtensions` | Reflection helpers and cached actual-type resolution. |
+| Paths | `PathnameExtensions` | AlphaFS-backed path helpers. |
+| WinForms | `ControlExtensions`, `FormExtensions`, `TextBoxExtensions`, `ComboBoxExtensions`, `CheckedListBoxExtensions`, `ToolStripMenuItemExtensions`, `BindingManagerBaseExtensions`, `ComponentExtensions` | UI-thread, lifetime, geometry, cue-banner, binding, and control helpers. |
+
+[Back to TOC](#contents)
+
+### Fluent action classes
+
+`xyLOGIX.Core.Extensions.Actions` contains verb-named utility classes whose method names complete the phrase at the call site.
+
+Examples:
+
+```csharp
+var port = Prefer.IntOverNull(userPort, configuredPort);
+var amount = Round.ToNearestCent(rawAmount);
+```
+
+[Back to TOC](#contents)
+
+### Dynamic helpers
+
+`xyLOGIX.Core.Extensions.Dynamic` contains `DynamicPrefer`, which provides prefer-over-null semantics for `dynamic` values without adding DLR-oriented behavior to the main extension library.
+
+[Back to TOC](#contents)
+
+### Provider infrastructure
+
+`ControlExtensions` uses the provider/factory trio to associate WinForms controls with parent forms while keeping dependency direction clean:
+
+```csharp
+using xyLOGIX.Core.Extensions;
+
+// Associate the control on its UI thread once it belongs to a form.
+control.AssociateWithParentForm();
+var form = control.GetParentForm();
+```
+
+Consumers normally use the extension methods rather than calling the provider directly.
+
+[Back to TOC](#contents)
+
+## Cross-cutting design conventions
+
+### Defensive programming
+
+Methods should validate input values before they are used. Do not assume:
+
+- Strings are nonblank.
+- Paths exist.
+- Collections contain useful values.
+- Enum values are defined.
+- WinForms controls are alive, undisposed, or handle-created.
+- Numeric values, counts, sizes, or indexes are positive or in range.
+- File-system operations succeed.
+- Called helper methods return useful values.
+
+Prefer guard clauses and early returns. Avoid deep nesting. Keep validation gates explicit when separate checks improve logging and control-flow clarity.
+
+[Back to TOC](#contents)
+
+### Result-variable pattern
+
+Most value-returning methods use a `result` variable:
+
+```csharp
+public bool TryDoSomething(string value)
+{
+    var result = false;
+
+    try
+    {
+        if (string.IsNullOrWhiteSpace(value)) return result;
+
+        /* If we made it this far with no Exception(s) getting caught, then assume that the operation(s) succeeded. */
+        result = true;
+    }
+    catch (Exception ex)
+    {
+        // dump all the exception info to the log
+        DebugUtils.LogException(ex);
+
+        result = false;
+    }
+
+    return result;
+}
+```
+
+Match the surrounding method family when it uses a more specific variant of this pattern.
+
+[Back to TOC](#contents)
+
+### Logging and PostSharp
+
+The projects use `xyLOGIX.Core.Debug.DebugUtils`, log4net, and PostSharp Diagnostics.
+
+Common conventions:
+
+- Use `DebugUtils.LogException(ex);` in exception paths.
+- Place `// dump all the exception info to the log` immediately before exception logging.
+- Use `*** SUCCESS ***`, `*** WARNING ***`, and `*** ERROR ***` consistently where surrounding code does so.
+- Log final `Result = {result}` values where the surrounding method family does so.
+- Avoid `GetType().Name` in log messages when the literal type name is known.
+- Use `[Log(AttributeExclude = true)]` for static constructors and other members that should be excluded from automatic PostSharp logging.
+- Do not apply `[Log(AttributeExclude = true)]` to enums or enum members.
+- Do not regenerate `GlobalAspects.cs` unless explicitly requested.
+
+[Back to TOC](#contents)
+
+### `[NotLogged]` usage
+
+Use `[NotLogged]` on method parameters that should not be captured by PostSharp logging, including complex reference types, `object`, delegates, WinForms controls and forms, collections, and structured value types such as `Guid` or `Rectangle`.
+
+Use `[return: NotLogged]` on methods returning non-primitive or sensitive values.
+
+Do not add `[return: NotLogged]` to properties solely because the property type is complex. The projects' `GlobalAspects.cs` files already exclude property getters and setters from logging.
+
+[Back to TOC](#contents)
+
+### XML documentation
+
+XML documentation matters because Vsxmd turns it into project README files.
+
+General expectations:
+
+- Document public, internal, protected, and private code entities when generating or revising code.
+- Preserve existing documentation unless behavior changes.
+- Use fully qualified `<see cref="..." />` references when doing so is valid and does not create an inappropriate project reference or circular dependency.
+- Use `<c>...</c>` for file names, attributes, code constructs, and conceptual type mentions that should not be cross-reference targets.
+- Use `<see langword="null" />`, `<see langword="true" />`, and `<see langword="false" />` for C# keywords when referring to keyword values.
+- Start new `<param>` tag contents with `(Required.)` or `(Optional.)`.
+- Use `<paramref name="..." />` when referring to parameters.
+- Use `<para />` between adjacent documentation sentences when multiline remarks are needed.
+- Use accurate value-type and reference-type wording.
+
+[Back to TOC](#contents)
+
+### Collections, LINQ, and thread safety
+
+Avoid materializing collections unless it is necessary for correctness, performance, or thread safety.
+
+Do not iterate an `IEnumerable<T>` more than once needlessly. When a thread-safe snapshot is required, materialize with `ToArray()` and iterate the snapshot unless the source is already a known concurrent or synchronized collection.
+
+Avoid LINQ extension methods in hot, multithreaded, or parallel-processing paths when an explicit loop provides safer control. LINQ is acceptable in ordinary non-thread-sensitive code when it improves clarity and matches the surrounding implementation.
+
+[Back to TOC](#contents)
+
+### General code style
+
+- Use C# 7.3-compatible syntax only.
+- Prefer `var`, `out var`, and compatible pattern matching where it matches surrounding code.
+- Place fields and constants before properties that depend on them.
+- Use auto-properties where possible.
+- Decorate property getters and setters with `[DebuggerStepThrough]` when surrounding code does so.
+- Do not use `#region` or `#endregion`.
+- Avoid `++` and `--`; prefer `Interlocked.Increment` and `Interlocked.Decrement` when mutation must be atomic or thread-aware.
+- Delete dead code when a refactor makes it obsolete, unless asked to preserve it.
+- Do not regenerate `AssemblyInfo.cs` unless explicitly requested.
+
+[Back to TOC](#contents)
+
+## Build, packages, and generated documentation
+
+This repository intentionally uses legacy project conventions.
+
+When changing dependencies:
+
+- Do not migrate to `PackageReference` unless explicitly requested.
+- Do not update package versions as incidental cleanup.
+- Keep `allowedVersions` ranges aligned with pinned package versions where already present.
+- Keep `PostSharp.props`, `PostSharp.targets`, `NUnit.props`, and `Vsxmd.targets` imports intact.
+- Do not add project references unless there is a clear requirement and no circular dependency risk.
+
+The projects import Vsxmd targets and contain generated `README.md` files. When changing public XML documentation, ensure generated Markdown remains useful and conceptually aligned.
+
+[Back to TOC](#contents)
+
+## Running tests
+
+Tests are located in `xyLOGIX.Core.Extensions.Tests`.
+
+For .NET Framework 4.8 projects, Visual Studio Test Explorer or `vstest.console.exe` is usually the most reliable runner.
+
+```shell
+vstest.console.exe xyLOGIX.Core.Extensions.Tests\bin\Debug\xyLOGIX.Core.Extensions.Tests.dll /Framework:net48
+```
+
+If using a Developer Command Prompt or an environment with compatible .NET test tooling, `dotnet test` may also work:
+
+```shell
+dotnet test xyLOGIX.Core.Extensions.Tests\xyLOGIX.Core.Extensions.Tests.csproj
+```
+
+When adding or updating tests:
+
+1. Put tests in `xyLOGIX.Core.Extensions.Tests` unless a new test project is explicitly requested.
+2. Prefer focused fixtures corresponding to the concrete class or extension class under test.
+3. Preserve existing NUnit style and naming patterns.
+4. Use `Assert.That(...)` where the surrounding tests do.
+5. Wrap test bodies in `try`/`catch` when following repository-wide test style.
+6. Log exceptions and rethrow them; do not swallow test failures.
+
+[Back to TOC](#contents)
 
 ## Contributor workflow
 
@@ -430,28 +565,29 @@ For a brand-new Strategy Pattern family, define:
 5. Factory for each concrete class when applicable.
 6. Strategy factory.
 
+[Back to TOC](#contents)
+
 ## Detailed API reference
 
 ### String utilities
 
 **Class:** `StringExtensions`
 
-`StringExtensions` is the largest class in the solution. It provides case conversion, title formatting, GUID detection, substring matching, replacement, pluralization, singularization, language-article selection, repetition, removal, and other string-manipulation helpers.
+`StringExtensions` is the largest class in the solution. It provides case conversion, title formatting, GUID detection, substring matching, replacement, pluralization, language-article selection, repetition, removal, and other string-manipulation helpers.
 
 Representative methods include:
 
 | Method | Purpose |
 |---|---|
-| `ToTitleCase` | Converts text to title case while preserving known acronyms and small-word rules. |
-| `ToSentenceCase` | Capitalizes the first character of a string. |
-| `ContainsAnyOf` | Determines whether a string contains any candidate substring. |
-| `IsGuid` | Determines whether a string is parseable as a GUID. |
-| `ContainsGuid` | Determines whether a string contains an embedded GUID pattern. |
-| `ReplaceAnyOf` | Replaces any of several target strings with a replacement string. |
-| `Repeat` | Repeats a string a specified number of times. |
-| `RemoveAll` | Removes specified characters from a string. |
-| `Pluralize` / `Singularize` | Uses the English pluralization service from `System.Data.Entity.Design`. |
-| `GetLanguageArticle` | Returns `a` or `an` for a noun-like string. |
+| `ToTitleCase` | Applies the current culture's title casing while preserving recognized acronyms. |
+| `ContainsAnyOf` | Checks a string for one of the supplied candidates. |
+| `IsValidLowercaseGuidWithNoBraces` | Checks the lowercase GUID format without braces. |
+| `ReplaceAnyOf` | Replaces matching candidates in a string. |
+| `RemoveTrailingBackslashes` | Removes backslashes at the end of a string. |
+| `PluralizeWord` | Produces a plural form using the specified or current UI culture. |
+| `PrependLanguageArticle` | Adds an article to the supplied text. |
+
+[Back to TOC](#contents)
 
 ### Enumerable and collection utilities
 
@@ -463,15 +599,16 @@ Representative methods include:
 
 | Method | Purpose |
 |---|---|
-| `IsNullOrEmpty<T>` | Tests whether a sequence is `null` or empty. |
+| `IsNullOrEmpty<T>` | Checks an `ICollection<T>` for null or zero items. |
 | `ForEach<T>` | Iterates a sequence and applies an action. |
-| `AnyEqual<T>` / `AnyEqualAnyOf<T>` | Tests whether any element matches one or more values. |
 | `AddMultiple<T>` | Adds a parameter array of items to a collection. |
-| `ContainsAny<T>` | Tests whether a list contains any specified value. |
-| `IndexOfFirst<T>` | Returns the first index matching a predicate. |
-| `AddRange<T>` | Adds multiple values to a set. |
-| `GetValueOrDefault<TKey, TValue>` | Reads a dictionary value with fallback behavior. |
-| `AddOrUpdate<TKey, TValue>` | Inserts or updates a dictionary entry. |
+| `FindIndex<T>` | Looks for a match in a list. |
+| `AddRange<T>` | Adds multiple elements to a list or set. |
+| `AddDistinct<K, V>` | Adds a dictionary entry if its key is absent. |
+
+When a later element could match, use `Enumerable.Any` with a predicate. The current `AnyEqual<T>` checks only the first element, and `AnyEqualAnyOf<T>` delegates to it when given one candidate.
+
+[Back to TOC](#contents)
 
 ### Numeric utilities
 
@@ -487,9 +624,11 @@ Representative methods include:
 | `IsZero` | Checks whether a numeric value is zero. |
 | `IsPositive` | Checks whether a numeric value is positive. |
 | `IsNegative` | Checks whether a numeric value is negative. |
-| `IsNaN` | Checks whether a `double` is NaN. |
-| `IsBetween` | Checks whether an `int` lies between two bounds. |
-| `HasPositiveValue` | Checks whether a nullable numeric value exists and is positive. |
+| `IsNegative` | Checks whether a number is negative. |
+| `IsBetween` | Checks whether an `int` lies strictly between two bounds. |
+| `IsNonzero` | Checks whether the supplied number differs from zero. |
+
+[Back to TOC](#contents)
 
 ### Date, GUID, enum, byte, type, and Markdown utilities
 
@@ -498,24 +637,40 @@ Representative methods include:
 | Date/time | `DateTimeExtensions`, `DateTimeOffsetExtensions` | RFC 3339 formatting and readable sentence-part formatting. |
 | GUID | `GuidExtensions` | GUID formatting and Zero GUID checks. |
 | Enum | `EnumExtensions` | Description lookup and defined-value checks. |
-| Byte arrays | `ByteArrayExtensions` | Safe length, hex formatting, and Base64 formatting. |
+| Byte arrays | `ByteArrayExtensions` | Safe length and hexadecimal formatting. |
 | Reflection | `TypeExtensions` | Actual-type resolution, interface checks, nullable type checks, and caching. |
-| Markdown | `MarkdownExtensions` | Inline-code span escaping and XML-node whitespace preservation. |
+| Markdown | `MarkdownExtensions` | Inline code formatting, Markdown escaping and anchor generation. |
+
+[Back to TOC](#contents)
 
 ### WinForms utilities
 
-WinForms helpers provide safe threading, lifetime, positioning, cue-banner, binding, and interface abstraction support.
+Choose a check based on what the caller is about to do. A `Form` is an `IComponent`. A plain Windows Forms form therefore uses `ComponentExtensions.IsNullOrDisposed()`. A variable declared as `IForm` uses the existing `FormExtensions` overload.
 
-| Class | Purpose |
-|---|---|
-| `ControlExtensions` | `InvokeIfRequired`, parent-form association, and parent-form lookup. |
-| `FormExtensions` | Centering, opacity, fade-in, and fade-out helpers. |
-| `TextBoxExtensions` | Win32 cue-banner text support. |
-| `ComboBoxExtensions` | Enum binding, selected enum retrieval, and enum selection. |
-| `CheckedListBoxExtensions` | Bulk check/uncheck and typed checked-item retrieval. |
-| `ToolStripMenuItemExtensions` | Shortcut key display text helper. |
-| `BindingManagerBaseExtensions` | Current-position and data-binding helpers. |
-| `ComponentExtensions` | Disposal-state heuristics for components. |
+| Call | Use it when |
+| --- | --- |
+| `control.IsNullOrDisposed()` | You need a lifetime check. A null, disposing, disposed or inaccessible control returns `true`. The check can marshal to the owner. |
+| `control.IsUsable()` | A layout or paint operation should proceed immediately on the current UI thread. The check rejects a required thread switch and does not require a handle. |
+| `control.IsUsableWithHandle()` | The operation also needs a native handle, for example to translate screen coordinates. |
+| `control.InvokeIfRequired(...)` | You need to perform work on the owner thread. Both overloads check lifetime inside the dispatched operation. |
+| `form.DoIfNotDisposed(...)` | You have an `IForm` and can queue work when a thread switch is required. The queued callback checks lifetime again before running. |
+
+A lifetime result describes one instant. A form can close between a worker's check and the next line. Put the entire update inside the callback. The synchronous helper separates failure to dispatch from a valid `false` returned by the lifetime check.
+
+If a control has no handle, an ancestor can still provide a route to its owning thread. When no route exists, `InvokeRequired` can be `false` even on a worker thread. Use the handle-optional access check only if you already know the owner. A failed lifetime query means to skip the operation. It does not prove that the control was disposed. `DoIfDisposed` can run for a null reference, but skips a live form or an inspection it cannot safely dispatch.
+
+| Class | Other entry points |
+| --- | --- |
+| `ControlExtensions` | Associate a control with a form and look up its parent form. |
+| `FormExtensions` | Center a form, show a dialog or position a form on the primary monitor. |
+| `TextBoxExtensions` | Set a cue banner. |
+| `ComboBoxExtensions` | Bind enum values or select the first item. |
+| `CheckedListBoxExtensions` | Inspect checked items and check items by name. |
+| `ToolStripMenuItemExtensions` | Find a named menu item. |
+| `BindingManagerBaseExtensions` | Suspend two-way binding or update the bound object. |
+| `ComponentExtensions` | Inspect the available disposal indicators of a component. |
+
+[Back to TOC](#contents)
 
 ### Actions, dynamic helpers, and providers
 
@@ -526,8 +681,10 @@ WinForms helpers provide safe threading, lifetime, positioning, cue-banner, bind
 | `Calculate` | `xyLOGIX.Core.Extensions` | Calculates deltas, fractional changes, and percent changes. |
 | `Transform` | `xyLOGIX.Core.Extensions` | Converts PascalCase or CamelCase text to readable phrases. |
 | `DynamicPrefer` | `xyLOGIX.Core.Extensions.Dynamic` | Provides prefer-over-null semantics for `dynamic` values. |
-| `ControlFormAssociationProvider` | `xyLOGIX.Core.Extensions.Providers` | Maintains synchronized control-to-form associations. |
+| `ControlFormAssociationProvider` | `xyLOGIX.Core.Extensions.Providers` | Records control-to-form associations and removes them during handle destruction or form closure. |
 | `GetControlFormAssociationProvider` | `xyLOGIX.Core.Extensions.Providers.Factories` | Returns the provider singleton through the factory layer. |
+
+[Back to TOC](#contents)
 
 ## Documentation links
 
@@ -546,3 +703,5 @@ Per-project API documentation is generated from XML documentation by Vsxmd.
 The GitHub repository for this solution is:
 
 [https://github.com/astrohart/xyLOGIX.Core.Extensions.VS2019](https://github.com/astrohart/xyLOGIX.Core.Extensions.VS2019)
+
+[Back to TOC](#contents)

@@ -8,8 +8,9 @@ using xyLOGIX.Core.Debug;
 namespace xyLOGIX.Core.Extensions
 {
     /// <summary>
-    /// Exposes <see langword="static" /> extension method(s) for the
-    /// <see cref="T:System.ComponentModel.Component" /> class.
+    /// Checks component lifetime through the Windows Forms control contract
+    /// or the disposal metadata available on an
+    /// <see cref="T:System.ComponentModel.IComponent" />.
     /// </summary>
     public static class ComponentExtensions
     {
@@ -29,119 +30,143 @@ namespace xyLOGIX.Core.Extensions
         static ComponentExtensions() { }
 
         /// <summary>
-        /// Determines whether the specified <paramref name="component" /> is set
-        /// to a <see langword="null" /> reference or has been disposed.
+        /// Checks whether a component is missing, disposing, disposed or
+        /// unavailable for inspection.
         /// </summary>
         /// <param name="component">
-        /// (Required.) Reference to an instance of an object that
-        /// implements the <see cref="T:System.ComponentModel.IComponent" /> interface that
-        /// refers to the component that is to be checked.
+        /// (Optional.) The component to inspect. A missing
+        /// component is unavailable.
         /// </param>
+        /// <returns>
+        /// <see langword="true" /> when the component is unavailable or the check
+        /// cannot run safely. Otherwise, <see langword="false" />.
+        /// </returns>
         /// <remarks>
-        /// Uses the <see cref="P:System.Windows.Forms.Control.IsDisposed" /> for
-        /// WinForms controls and falls back to reflection and a conservative probe for
-        /// other <see cref="T:System.ComponentModel.IComponent" /> interface
-        /// implementations.
+        /// Windows Forms controls and interface-based forms are checked on their
+        /// owning thread. A call from a worker may wait for the UI thread. Do not hold a
+        /// lock the UI thread needs.
         /// <para />
-        /// On any exception the method logs and returns <see langword="true" />.
+        /// A missing dispatch target does not prove that disposal has completed. For work
+        /// on a known UI thread before handle creation, use <c>IsUsable()</c>. To run an
+        /// operation from another thread, use <c>InvokeIfRequired</c> so disposal is
+        /// checked immediately before the operation.
+        /// <para />
+        /// Other components expose no standard disposal flag. The fallback inspects common
+        /// Boolean properties and fields, then probes the site. A negative result is only
+        /// a snapshot.
         /// </remarks>
         [Log(AttributeExclude = true)]
         public static bool IsNullOrDisposed([NotLogged] this IComponent component)
         {
             var result = true;
 
+            if (component == null) return result;
+
             try
             {
-                // null -> considered disposed for callers that want to be defensive
-                if (component == null) return result;
-
-                // Fast path for WinForms controls
-                if (component is Control ctrl)
+                if (component is ISynchronizeInvoke target)
                 {
-                    result = ctrl.InvokeIfRequired(() => ctrl.IsDisposed || ctrl.Disposing);
+                    if (!target.TryInvokeOnUIThread(
+                            () => component.IsUnavailableOnOwnerThread(), out var unavailable
+                        )) return result;
+
+                    result = unavailable;
+                    return result;
                 }
-                else
-                {
-                    // Reflection: look for public/non-public bool properties named IsDisposed /
-                    // Disposed
-                    new Control().InvokeIfRequired(() =>
-                        {
-                            var t = component.GetType();
-                            var prop =
-                                t.GetProperty(
-                                    "IsDisposed",
-                                    BindingFlags.Instance | BindingFlags.Public |
-                                    BindingFlags.NonPublic
-                                ) ?? t.GetProperty(
-                                    "Disposed",
-                                    BindingFlags.Instance | BindingFlags.Public |
-                                    BindingFlags.NonPublic
-                                ) ?? t.GetProperty(
-                                    "Disposing",
-                                    BindingFlags.Instance | BindingFlags.Public |
-                                    BindingFlags.NonPublic
-                                );
 
-                            if (prop != null && prop.PropertyType == typeof(bool))
-                            {
-                                // property getter may throw if object is disposed; catch below
-                                result = (bool)prop.GetValue(component);
-                            }
-                            else
-                            {
-                                // Reflection: common private field names often used by
-                                // implementations
-                                var foundField = false;
-                                foreach (var fieldName in new[]
-                                         {
-                                             "_disposed", "disposed", "isDisposed", "m_disposed"
-                                         })
-                                {
-                                    var fld = t.GetField(
-                                        fieldName,
-                                        BindingFlags.Instance | BindingFlags.NonPublic |
-                                        BindingFlags.Public
-                                    );
-                                    if (fld == null || fld.FieldType != typeof(bool))
-                                        continue;
-                                    result = (bool)fld.GetValue(component);
-                                    foundField = true;
-                                    break;
-                                }
-
-                                if (foundField) return;
-
-                                // Last resort: attempt to touch a benign property and see if
-                                // ObjectDisposedException is thrown. If touching throws
-                                // ObjectDisposedException, treat it as disposed; otherwise
-                                // assume not disposed.
-                                try
-                                {
-                                    _ = component.Site; // benign probe
-                                    result = false;
-                                }
-                                catch (ObjectDisposedException)
-                                {
-                                    result = true;
-                                }
-                                catch
-                                {
-                                    // If anything else goes wrong, be conservative.
-                                    result = true;
-                                }
-                            }
-                        }
-                    );
-                }
+                result = IsOtherComponentDisposed(component);
             }
             catch (Exception ex)
             {
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
-                // Be conservative on unexpected errors.
                 result = true;
             }
 
+            return result;
+        }
+
+        /// <summary>
+        /// Checks the disposal information available on a component with no
+        /// control contract.
+        /// </summary>
+        /// <param name="component">
+        /// (Optional.) The non-control component to inspect on the
+        /// caller's thread.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> for a missing component or a reported disposal
+        /// state. A readable site is a best-effort fallback.
+        /// </returns>
+        [Log(AttributeExclude = true)]
+        private static bool IsOtherComponentDisposed([NotLogged] IComponent component)
+        {
+            var result = true;
+
+            if (component == null) return result;
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public |
+                                       BindingFlags.NonPublic;
+            var componentType = component.GetType();
+            var foundProperty = false;
+            foreach (var name in new[] { "IsDisposed", "Disposed", "Disposing" })
+            {
+                var property = componentType.GetProperty(name, flags);
+                if (property == null || property.PropertyType != typeof(bool)) continue;
+                if (!property.CanRead || property.GetIndexParameters()
+                                                 .Length != 0) continue;
+
+                foundProperty = true;
+                if ((bool)property.GetValue(component)) return result;
+            }
+
+            result = false;
+            if (foundProperty) return result;
+
+            foreach (var name in new[] { "_disposed", "disposed", "isDisposed", "m_disposed" })
+            {
+                var field = componentType.GetField(name, flags);
+                if (field == null || field.FieldType != typeof(bool)) continue;
+
+                result = (bool)field.GetValue(component);
+                return result;
+            }
+
+            // Some components throw ObjectDisposedException when their site is read.
+            _ = component.Site;
+
+            return result;
+        }
+
+        /// <summary>
+        /// Reads the lifetime flags after the caller has established thread
+        /// ownership. This check never invokes a delegate.
+        /// </summary>
+        /// <param name="component">(Optional.) A component on its owning thread.</param>
+        /// <returns>
+        /// <see langword="true" /> if the component is absent, disposing or
+        /// disposed.
+        /// </returns>
+        [Log(AttributeExclude = true)]
+        internal static bool IsUnavailableOnOwnerThread([NotLogged] this IComponent component)
+        {
+            var result = true;
+
+            if (component == null) return result;
+            if (component is Control control)
+            {
+                result = control.IsDisposed || control.Disposing;
+                return result;
+            }
+
+            if (component is IControl target)
+            {
+                result = target.IsDisposed || target.Disposing;
+                return result;
+            }
+
+            result = IsOtherComponentDisposed(component);
             return result;
         }
     }

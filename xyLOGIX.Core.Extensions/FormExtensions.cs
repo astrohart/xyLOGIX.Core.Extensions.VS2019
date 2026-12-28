@@ -1,6 +1,7 @@
 ﻿using PostSharp.Patterns.Diagnostics;
 using PostSharp.Patterns.Threading;
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
@@ -52,19 +53,21 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Centers the specified <paramref name="form" /> to the specific
-        /// <paramref name="screen" /> that is passed.
+        /// Positions a form using the working-area dimensions of the supplied
+        /// screen.
         /// </summary>
         /// <param name="form">
-        /// Reference to an instance of
-        /// <see cref="T:System.Windows.Forms.Form" /> that specifies the form to be
-        /// centered.
+        /// (Optional.) A live form on its owning thread. Missing and
+        /// disposed forms are ignored.
         /// </param>
         /// <param name="screen">
-        /// Reference to an instance of
-        /// <see cref="T:System.Windows.Forms.Screen" /> that specifies the screen that the
-        /// form is to be centered on.
+        /// (Required.) The screen whose working area supplies the
+        /// dimensions.
         /// </param>
+        /// <remarks>
+        /// This method changes the start position to <c>CenterScreen</c>. Call it
+        /// on the UI thread.
+        /// </remarks>
         public static void CenterForm(this IForm form, Screen screen)
         {
             if (form == null || form.IsDisposed) return;
@@ -86,104 +89,126 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Invokes the specified <paramref name="message" /> on the form unless
-        /// it's NOT disposed, in which case nothing is done.
+        /// Runs cleanup for a missing form or when its owner confirms that
+        /// disposal has completed.
         /// </summary>
         /// <param name="form">
-        /// A <see cref="T:System.Windows.Forms.Form" /> on which to
-        /// perform the <paramref name="message" />.
+        /// (Optional.) The form to inspect. A missing form needs no UI
+        /// dispatch.
         /// </param>
         /// <param name="message">
-        /// An <see cref="T:System.Action" /> specifying code to be
-        /// run if the form is disposed.
+        /// (Optional.) Cleanup that does not access a disposed
+        /// window.
         /// </param>
+        /// <remarks>
+        /// Without a dispatch target the method cannot distinguish a disposed
+        /// form from one awaiting its first handle. Use the form's disposal event for
+        /// guaranteed cleanup.
+        /// </remarks>
         [Yielder]
         public static void DoIfDisposed([NotLogged] this IForm form, [NotLogged] Action message)
         {
-            if (form != null && !form.IsDisposed) return;
+            if (message == null) return;
+            if (form == null)
+            {
+                message();
+                return;
+            }
 
-            message?.Invoke();
+            form.TryInvokeOnUIThread(
+                () =>
+                {
+                    var result = form.IsDisposed;
+                    if (result) message();
+
+                    return result;
+                }, out _
+            );
         }
 
         /// <summary>
-        /// Invokes the specified <paramref name="message" /> on the form unless
-        /// it's disposed, in which case nothing is done.
+        /// Runs work for a live form on its owning thread. A worker queues the
+        /// action and returns without waiting.
         /// </summary>
         /// <param name="form">
-        /// A <see cref="T:System.Windows.Forms.Form" /> on which to
-        /// perform the <paramref name="message" />.
+        /// (Optional.) The target form. The action is skipped if the
+        /// owner is unavailable.
         /// </param>
         /// <param name="message">
-        /// An <see cref="T:System.Action" /> specifying code to be
-        /// run if the form is not disposed.
+        /// (Optional.) Work to perform only if the form is still
+        /// live when the callback runs.
         /// </param>
         [Yielder]
         public static void DoIfNotDisposed([NotLogged] this IForm form, [NotLogged] Action message)
         {
-            if (form == null || form.IsDisposed) return;
-            if (message == null) return;
+            if (form == null || message == null) return;
 
-            if (form.InvokeRequired)
-                form.BeginInvoke(message);
-            else
+            Action runIfLive = () =>
+            {
+                if (form.IsUnavailableOnOwnerThread()) return;
+
                 message();
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether the specified <paramref name="form" />
-        /// is either set to a <see langword="null" /> reference, or is in the process of
-        /// being disposed, or has already been disposed.
-        /// </summary>
-        /// <param name="form">
-        /// (Required.) Reference to an instance of an object that
-        /// implements the <see cref="T:xyLOGIX.Core.Extensions.IForm" /> interface that is
-        /// to be checked for being in the <c>Disposed</c> state.
-        /// </param>
-        /// <returns>
-        /// <see langword="true" /> if the specified <paramref name="form" /> is
-        /// in the <see langword="null" /> reference or <c>Disposed</c> state, or if it is
-        /// in the process of being disposed.
-        /// </returns>
-        [Log(AttributeExclude = true)]
-        public static bool IsNullOrDisposed([NotLogged] this IForm form)
-        {
-            bool result;
+            };
 
             try
             {
-                result = form == null || form.Disposing || form.IsDisposed;
+                if (!form.CanRunInline())
+                {
+                    if (!(form is Control) && !form.InvokeRequired) return;
+
+                    form.BeginInvoke(runIfLive);
+                    return;
+                }
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
                 // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
-                /*
-                 * We are actually going to return TRUE here, so that the caller of this method errs
-                 * on the side of caution and does not use the specified form.
-                 */
+                return;
+            }
+            catch (InvalidAsynchronousStateException ex)
+            {
+                // dump all the exception info to the log
+                DebugUtils.LogException(ex);
 
-                result = true;
+                return;
             }
 
+            runIfLive();
+        }
+
+        /// <summary>
+        /// Checks an interface-typed form through the same owner-thread lifetime
+        /// query as a Windows Forms control.
+        /// </summary>
+        /// <param name="form">(Optional.) The form to inspect.</param>
+        /// <returns>
+        /// <see langword="true" /> if the form is missing, disposing, disposed or
+        /// cannot be inspected safely.
+        /// </returns>
+        /// <remarks>
+        /// A worker waits for the owner to answer. This snapshot does not
+        /// guarantee that a subsequent operation can run.
+        /// </remarks>
+        [Log(AttributeExclude = true)]
+        public static bool IsNullOrDisposed([NotLogged] this IForm form)
+        {
+            var result = ComponentExtensions.IsNullOrDisposed(form);
             return result;
         }
 
-        /// <summary>Shows a modal dialog that can be awaited upon while a task completes.</summary>
-        /// <param name="form">
-        /// Reference to an instance of an object that is a child class
-        /// of <see cref="T:System.Windows.Forms.Form" /> that represents the form to be
-        /// shown.
-        /// </param>
-        /// <param name="owner">
-        /// Reference to an instance of an object that implements the
-        /// <see cref="T:System.Windows.Forms.IWin32Window" /> that represents the form's
-        /// owner window.
-        /// </param>
+        /// <summary>Yields once before showing the modal dialog with the supplied owner.</summary>
+        /// <param name="form">(Required.) The dialog on its owning UI thread.</param>
+        /// <param name="owner">(Optional.) The window that owns the modal dialog.</param>
         /// <returns>
-        /// An awaitable <see cref="T:DialogResult" /> that contains the result of
-        /// the dialog's closure.
+        /// A task containing the dialog result, or <c>DialogResult.OK</c> if the
+        /// form is already disposed when the continuation runs.
         /// </returns>
+        /// <remarks>
+        /// Call on the UI thread with its Windows Forms synchronization context.
+        /// Yielding does not move a worker to the UI thread.
+        /// </remarks>
         public static async Task<DialogResult> ShowDialogAsync(
             [NotLogged] this IForm form,
             [NotLogged] IWin32Window owner
@@ -193,16 +218,16 @@ namespace xyLOGIX.Core.Extensions
             return form.IsDisposed ? DialogResult.OK : form.ShowDialog(owner);
         }
 
-        /// <summary>Shows a modal dialog that can be awaited upon while a task completes.</summary>
-        /// <param name="form">
-        /// Reference to an instance of an object that is a child class
-        /// of <see cref="T:System.Windows.Forms.Form" /> that represents the form to be
-        /// shown.
-        /// </param>
+        /// <summary>Yields once before showing the modal dialog.</summary>
+        /// <param name="form">(Required.) The dialog on its owning UI thread.</param>
         /// <returns>
-        /// An awaitable <see cref="T:DialogResult" /> that contains the result of
-        /// the dialog's closure.
+        /// A task containing the dialog result, or <c>DialogResult.OK</c> if the
+        /// form is already disposed when the continuation runs.
         /// </returns>
+        /// <remarks>
+        /// Call on the UI thread with its Windows Forms synchronization context.
+        /// Yielding does not move a worker to the UI thread.
+        /// </remarks>
         public static async Task<DialogResult> ShowDialogAsync([NotLogged] this IForm form)
         {
             await Task.Yield();
@@ -210,14 +235,10 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Shows the specified <paramref name="form" /> on the user's primary
-        /// monitor (whatever monitor they have designated as Monitor #1)
+        /// Positions the form using the dimensions of the first screen in
+        /// <c>Screen.AllScreens</c>.
         /// </summary>
-        /// <param name="form">
-        /// Reference to the <see cref="T:System.Windows.Forms.Form" />
-        /// to be moved to the user's primary monitor. The form is also centered on the
-        /// screen.
-        /// </param>
+        /// <param name="form">(Required.) The form to position on its owning UI thread.</param>
         public static void ShowOnPrimaryMonitor([NotLogged] this IForm form)
         {
             if (form == null) throw new ArgumentNullException(nameof(form));

@@ -64,6 +64,7 @@
   - [CanRunInline(target)](#M-xyLOGIX-Core-Extensions-ControlExtensions-CanRunInline-System-ComponentModel-ISynchronizeInvoke- 'xyLOGIX.Core.Extensions.ControlExtensions.CanRunInline(System.ComponentModel.ISynchronizeInvoke)')
   - [CanRunMessage(component)](#M-xyLOGIX-Core-Extensions-ControlExtensions-CanRunMessage-System-ComponentModel-IComponent- 'xyLOGIX.Core.Extensions.ControlExtensions.CanRunMessage(System.ComponentModel.IComponent)')
   - [GetParentForm(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-GetParentForm-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.GetParentForm(System.Windows.Forms.Control)')
+  - [HasDifferentOwner(target)](#M-xyLOGIX-Core-Extensions-ControlExtensions-HasDifferentOwner-System-ComponentModel-ISynchronizeInvoke- 'xyLOGIX.Core.Extensions.ControlExtensions.HasDifferentOwner(System.ComponentModel.ISynchronizeInvoke)')
   - [InvokeIfRequired(obj,message)](#M-xyLOGIX-Core-Extensions-ControlExtensions-InvokeIfRequired-System-ComponentModel-ISynchronizeInvoke,System-Windows-Forms-MethodInvoker- 'xyLOGIX.Core.Extensions.ControlExtensions.InvokeIfRequired(System.ComponentModel.ISynchronizeInvoke,System.Windows.Forms.MethodInvoker)')
   - [InvokeIfRequired\`\`1(obj,message)](#M-xyLOGIX-Core-Extensions-ControlExtensions-InvokeIfRequired``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0}- 'xyLOGIX.Core.Extensions.ControlExtensions.InvokeIfRequired``1(System.ComponentModel.ISynchronizeInvoke,System.Func{``0})')
   - [IsParentFormNullOrDisposed(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsParentFormNullOrDisposed-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsParentFormNullOrDisposed(System.Windows.Forms.Control)')
@@ -72,6 +73,7 @@
   - [IsUsable(control,requireHandle,requiresMarshaling)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control,System-Boolean,System-Boolean@- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsable(System.Windows.Forms.Control,System.Boolean,System.Boolean@)')
   - [IsUsableWithHandle(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsableWithHandle-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsableWithHandle(System.Windows.Forms.Control)')
   - [RecordDispatchThread(target)](#M-xyLOGIX-Core-Extensions-ControlExtensions-RecordDispatchThread-System-ComponentModel-ISynchronizeInvoke- 'xyLOGIX.Core.Extensions.ControlExtensions.RecordDispatchThread(System.ComponentModel.ISynchronizeInvoke)')
+  - [TryCaptureOwner(control,requiresMarshaling)](#M-xyLOGIX-Core-Extensions-ControlExtensions-TryCaptureOwner-System-Windows-Forms-Control,System-Boolean@- 'xyLOGIX.Core.Extensions.ControlExtensions.TryCaptureOwner(System.Windows.Forms.Control,System.Boolean@)')
   - [TryInvokeOnUIThread\`\`1(target,operation,value)](#M-xyLOGIX-Core-Extensions-ControlExtensions-TryInvokeOnUIThread``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0},``0@- 'xyLOGIX.Core.Extensions.ControlExtensions.TryInvokeOnUIThread``1(System.ComponentModel.ISynchronizeInvoke,System.Func{``0},``0@)')
 - [DateTimeExtensions](#T-xyLOGIX-Core-Extensions-DateTimeExtensions 'xyLOGIX.Core.Extensions.DateTimeExtensions')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-DateTimeExtensions-#cctor 'xyLOGIX.Core.Extensions.DateTimeExtensions.#cctor')
@@ -116,11 +118,13 @@
   - [TakeAllButLast\`\`1(quote)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-TakeAllButLast``1-System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.EnumerableExtensions.TakeAllButLast``1(System.Collections.Generic.IEnumerable{``0})')
 - [FormExtensions](#T-xyLOGIX-Core-Extensions-FormExtensions 'xyLOGIX.Core.Extensions.FormExtensions')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-FormExtensions-#cctor 'xyLOGIX.Core.Extensions.FormExtensions.#cctor')
+  - [CanPosition(form)](#M-xyLOGIX-Core-Extensions-FormExtensions-CanPosition-xyLOGIX-Core-Extensions-IForm- 'xyLOGIX.Core.Extensions.FormExtensions.CanPosition(xyLOGIX.Core.Extensions.IForm)')
   - [CenterForm(child,parent)](#M-xyLOGIX-Core-Extensions-FormExtensions-CenterForm-xyLOGIX-Core-Extensions-IForm,xyLOGIX-Core-Extensions-IForm- 'xyLOGIX.Core.Extensions.FormExtensions.CenterForm(xyLOGIX.Core.Extensions.IForm,xyLOGIX.Core.Extensions.IForm)')
   - [CenterForm(form,screen)](#M-xyLOGIX-Core-Extensions-FormExtensions-CenterForm-xyLOGIX-Core-Extensions-IForm,System-Windows-Forms-Screen- 'xyLOGIX.Core.Extensions.FormExtensions.CenterForm(xyLOGIX.Core.Extensions.IForm,System.Windows.Forms.Screen)')
   - [DoIfDisposed(form,message)](#M-xyLOGIX-Core-Extensions-FormExtensions-DoIfDisposed-xyLOGIX-Core-Extensions-IForm,System-Action- 'xyLOGIX.Core.Extensions.FormExtensions.DoIfDisposed(xyLOGIX.Core.Extensions.IForm,System.Action)')
   - [DoIfNotDisposed(form,message)](#M-xyLOGIX-Core-Extensions-FormExtensions-DoIfNotDisposed-xyLOGIX-Core-Extensions-IForm,System-Action- 'xyLOGIX.Core.Extensions.FormExtensions.DoIfNotDisposed(xyLOGIX.Core.Extensions.IForm,System.Action)')
   - [IsNullOrDisposed(form)](#M-xyLOGIX-Core-Extensions-FormExtensions-IsNullOrDisposed-xyLOGIX-Core-Extensions-IForm- 'xyLOGIX.Core.Extensions.FormExtensions.IsNullOrDisposed(xyLOGIX.Core.Extensions.IForm)')
+  - [RunIfLive(form,message)](#M-xyLOGIX-Core-Extensions-FormExtensions-RunIfLive-xyLOGIX-Core-Extensions-IForm,System-Action- 'xyLOGIX.Core.Extensions.FormExtensions.RunIfLive(xyLOGIX.Core.Extensions.IForm,System.Action)')
   - [ShowDialogAsync(form,owner)](#M-xyLOGIX-Core-Extensions-FormExtensions-ShowDialogAsync-xyLOGIX-Core-Extensions-IForm,System-Windows-Forms-IWin32Window- 'xyLOGIX.Core.Extensions.FormExtensions.ShowDialogAsync(xyLOGIX.Core.Extensions.IForm,System.Windows.Forms.IWin32Window)')
   - [ShowDialogAsync(form)](#M-xyLOGIX-Core-Extensions-FormExtensions-ShowDialogAsync-xyLOGIX-Core-Extensions-IForm- 'xyLOGIX.Core.Extensions.FormExtensions.ShowDialogAsync(xyLOGIX.Core.Extensions.IForm)')
   - [ShowOnPrimaryMonitor(form)](#M-xyLOGIX-Core-Extensions-FormExtensions-ShowOnPrimaryMonitor-xyLOGIX-Core-Extensions-IForm- 'xyLOGIX.Core.Extensions.FormExtensions.ShowOnPrimaryMonitor(xyLOGIX.Core.Extensions.IForm)')
@@ -1716,92 +1720,55 @@ Typical use of this method is for, e.g., generating script files.
 
 ##### Summary
 
-Determines whether the `predicate` returns
-`true` for any of the specified `values`.
+Tests non-null elements in order and stops at the first match.
 
 ##### Returns
 
-`true` if any of the `values`
-matches the supplied `predicate`; `false`
-otheriwse.
+True if an element passes the test. Missing inputs, an empty sequence
+or a failed search return false.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| values | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) Collection of objects, each of whose elements
-are to be passed to the specified `predicate` until either it
-returns `true`, or if the entire collection is enumerated. |
-| predicate | [System.Func{\`\`0,System.Boolean}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0,System.Boolean}') | (Required.) Predicate that tests each value in the
-`values` collection. |
+| values | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to search. |
+| predicate | [System.Func{\`\`0,System.Boolean}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0,System.Boolean}') | (Required.) The test to apply to each non-null element. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of each element of the
-`values` collection. |
+| T | The element type. |
 
 ##### Remarks
 
-This method can make no guarantee about the order in which it
-evaluates the `predicate` on the elements of the
-`values` collection.
-
-
-
-This method enumerates the entire `values` collection twice;
-once to determine if it contains any elements, and the other to test each
-element with the specified `predicate`.
-
-
-
-If you do not want that, then use the LINQ `Any` method on the
-`values` collection instead.
-
-
-
-The approach of this method is designed to make it an asset where thread-safety
-is more important than performance.
-
-
-
-Iteration of the `values` collection stops the moment that
-either the `predicate` returns `true`, or if
-the end of the `values` collection is reached.
+The method copies a collection once before running user code so the
+predicate can change that collection. Other sequences are read once as needed.
+Synchronize concurrent writes while copying or enumerating.
 
 <a name='M-xyLOGIX-Core-Extensions-CollectionExtensions-IsEmpty``1-System-Collections-Generic-ICollection{``0}-'></a>
 ### IsEmpty\`\`1(collection) `method`
 
 ##### Summary
 
-Determines whether the specified `collection`
-contains zero elements.
+Checks whether a collection has any elements without copying it.
 
 ##### Returns
 
-`true` if the specified
-`collection` contains zero elements; `false`
-otherwise.
+True for a missing or empty collection, or if its count cannot be
+read.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.ICollection{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection 'System.Collections.Generic.ICollection{``0}') | (Required.) Reference to an instance of an object that
-implements the [ICollection\`1](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection`1 'System.Collections.Generic.ICollection`1')
-interface. |
+| collection | [System.Collections.Generic.ICollection{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection 'System.Collections.Generic.ICollection{``0}') | (Optional.) The collection to inspect. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of the collection's elements. |
-
-##### Remarks
-
-If this method is passed a `null` reference, then the
-method also returns `false`.
+| T | The element type. |
 
 <a name='M-xyLOGIX-Core-Extensions-CollectionExtensions-IsNullOrEmpty``1-System-Collections-Generic-ICollection{``0}-'></a>
 ### IsNullOrEmpty\`\`1(collection) `method`
@@ -2114,8 +2081,9 @@ extending the functionality of .NET framework controls.
 
 ##### Summary
 
-Associates a control with the thread that actually received its
-callback. A weak key lets the control and its entry be collected together.
+Records an owner established by a dispatch or an explicit capture with
+a live handle. The weak key lets the control and its entry be collected
+together.
 
 <a name='P-xyLOGIX-Core-Extensions-ControlExtensions-ControlFormAssociationProvider'></a>
 ### ControlFormAssociationProvider `property`
@@ -2186,8 +2154,8 @@ handle on its previously verified thread.
 ##### Remarks
 
 A handle can disappear and reappear between two reads of
-`InvokeRequired`. Only a callback received through the control's
-dispatcher establishes its owner.
+`InvokeRequired`. A dispatch or an explicit capture with a live handle
+establishes the owner. A lifetime check alone does not.
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-CanRunMessage-System-ComponentModel-IComponent-'></a>
 ### CanRunMessage(component) `method`
@@ -2212,8 +2180,9 @@ control that has begun disposal.
 
 ##### Summary
 
-Looks up the registered parent or finds the containing form on the
-control's UI thread.
+Looks up the current registered parent or finds the containing form on
+the control's UI thread. A closing form is unavailable even if it still
+contains the control.
 
 ##### Returns
 
@@ -2225,6 +2194,32 @@ containing form is reachable.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The child whose containing form is needed. |
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-HasDifferentOwner-System-ComponentModel-ISynchronizeInvoke-'></a>
+### HasDifferentOwner(target) `method`
+
+##### Summary
+
+Checks whether the current dispatcher or a previously verified owner
+identifies another UI thread.
+
+##### Returns
+
+`true` when a thread mismatch is known. A missing
+target or an unknown owner returns `false`.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| target | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Optional.) The control or form contract to check before
+reading its lifetime flags. |
+
+##### Remarks
+
+The owner can remain known during handle recreation. Before a handle
+exists or a dispatch succeeds, the caller must already know which thread owns
+the target.
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-InvokeIfRequired-System-ComponentModel-ISynchronizeInvoke,System-Windows-Forms-MethodInvoker-'></a>
 ### InvokeIfRequired(obj,message) `method`
@@ -2384,8 +2379,9 @@ the check. |
 | requireHandle | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Required.) Pass `true` for work
 that requires an existing window handle. |
 | requiresMarshaling | [System.Boolean@](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean@ 'System.Boolean@') | (Output.) Receives `true`
-when Windows Forms or a previous dispatch identifies a different owner thread.
-Otherwise, receives `false`, including for a missing control. |
+when Windows Forms, a previous dispatch or an explicit owner capture identifies
+another thread. Otherwise, receives `false`, including for a
+missing control. |
 
 ##### Remarks
 
@@ -2439,6 +2435,42 @@ that thread can run inline.
 | ---- | ---- | ----------- |
 | target | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Required.) The receiver whose dispatcher invoked the
 callback. |
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-TryCaptureOwner-System-Windows-Forms-Control,System-Boolean@-'></a>
+### TryCaptureOwner(control,requiresMarshaling) `method`
+
+##### Summary
+
+Checks a control at attachment and remembers its UI thread if a native
+handle is available.
+
+##### Returns
+
+`true` if attachment can proceed. A null, closing or
+disposed control, or a known thread mismatch, returns `false`.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The
+[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') being attached on its owning
+thread. |
+| requiresMarshaling | [System.Boolean@](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean@ 'System.Boolean@') | (Output.) Receives `true`
+when a different owner is detected. Otherwise, receives
+`false`. |
+
+##### Remarks
+
+Call this method only on the UI thread. It never dispatches or creates
+a window. A known owner remains available between handles. Before the first
+handle, the caller supplies the ownership guarantee and the check leaves the
+cache alone.
+
+
+
+Use `IsUsable` for ordinary lifetime checks. A successful lifetime check
+alone must never teach the dispatcher which thread owns the control.
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-TryInvokeOnUIThread``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0},``0@-'></a>
 ### TryInvokeOnUIThread\`\`1(target,operation,value) `method`
@@ -3204,120 +3236,121 @@ attribute in order to simplify the logging output.
 
 ##### Summary
 
-Determines whether any of the element(s) of the specified
-`collection` are equal to any of the specified
-`values`.
+Searches a sequence once and stops at the first match.
 
 ##### Returns
 
-`true` if even one match is found;
-`false` otherwise.
+True if a match is found. A missing sequence or a failed search
+returns false.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) Collection of values, all of the type,
-`T`, that is to be searched. |
-| values | [\`\`0[]](#T-``0[] '``0[]') | (Required.) One or more values that are to be matched. |
+| collection | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to search. |
+| values | [\`\`0[]](#T-``0[] '``0[]') | (Required.) Candidate values. An empty or missing array
+matches nothing. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of the individual elements of the
-specified `collection`. |
+| T | The element type. |
+
+##### Remarks
+
+The default equality comparer for the element type treats two null
+values as equal.
 
 <a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-AnyEqual``1-System-Collections-Generic-IEnumerable{``0},``0-'></a>
 ### AnyEqual\`\`1(collection,value) `method`
 
 ##### Summary
 
-Determines if any of the element(s) of the specified
-`collection` happen to equal the specified
-`value`.
+Searches a sequence once and stops at the first match.
 
 ##### Returns
 
-`true` if at least one element of the specified
-`collection` matches the specified `value`;
-`false` otherwise.
+True if a match is found. A missing sequence or a failed search
+returns false.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) Collection of values, all of the type,
-`T`, that is to be searched. |
-| value | [\`\`0](#T-``0 '``0') | (Required.) The value that is to be matched. |
+| collection | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to search. |
+| value | [\`\`0](#T-``0 '``0') | (Required.) The value to find, which may be null. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of the individual elements of the
-specified `collection`. |
+| T | The element type. |
+
+##### Remarks
+
+The default equality comparer for the element type treats two null
+values as equal.
 
 <a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-AnyEquals``1-System-Collections-Generic-IEnumerable{``0},``0-'></a>
 ### AnyEquals\`\`1(collection,value) `method`
 
 ##### Summary
 
-Determines if any of the element(s) of the specified
-`collection` happen to equal the specified
-`value`.
+Searches a sequence once and stops at the first match.
 
 ##### Returns
 
-`true` if at least one element of the specified
-`collection` matches the specified `value`;
-`false` otherwise.
+True if a match is found. A missing sequence or a failed search
+returns false.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) Collection of values, all of the type,
-`T`, that is to be searched. |
-| value | [\`\`0](#T-``0 '``0') | (Required.) The value that is to be matched. |
+| collection | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to search. |
+| value | [\`\`0](#T-``0 '``0') | (Required.) The value to find, which may be null. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of the individual elements of the
-specified `collection`. |
+| T | The element type. |
+
+##### Remarks
+
+The default equality comparer for the element type treats two null
+values as equal.
 
 <a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-Except``1-System-Collections-Generic-IEnumerable{``0},``0-'></a>
 ### Except\`\`1(source,value) `method`
 
 ##### Summary
 
-A more fluent version of the LINQ `Except` extension method; this
-method takes a `source` enumerable collection, and filters
-out just the element equalling `value` from it.
+Skips every occurrence of a single value and preserves the order and
+duplicates of the remaining elements.
 
 ##### Returns
 
-A sequence containing all elements from the `source`
-, except for any that match the specified `value`. The
-original `source` is not cloned or modified.
+A deferred sequence. A missing source yields no elements.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The enumerable collection from which to filter
-the `value`. |
-| value | [\`\`0](#T-``0 '``0') | (Required.) The value to be removed from the
-`source`. |
+| source | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to enumerate. |
+| value | [\`\`0](#T-``0 '``0') | (Required.) The value to exclude, which may be null. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of each element of the source
-enumerable collection. |
+| T | The element type. |
+
+##### Remarks
+
+Each enumeration reads the source once. If a comparison throws, the
+method logs the failure and keeps that element.
 
 <a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-ForEach``1-System-Collections-Generic-IList{``0},System-Action{``0}-'></a>
 ### ForEach\`\`1(collection,action) `method`
@@ -3566,6 +3599,25 @@ being created or before any `static` members are referenced.
 We've decorated this constructor with the `[Log(AttributeExclude = true)]`
 attribute in order to simplify the logging output.
 
+<a name='M-xyLOGIX-Core-Extensions-FormExtensions-CanPosition-xyLOGIX-Core-Extensions-IForm-'></a>
+### CanPosition(form) `method`
+
+##### Summary
+
+Checks whether the caller can position the form before or after its
+first handle is created.
+
+##### Returns
+
+True when the form is available and no thread switch is required. The
+caller must supply the owner thread before any handle or owner is known.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Optional.) The form to position on its owner thread. |
+
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-CenterForm-xyLOGIX-Core-Extensions-IForm,xyLOGIX-Core-Extensions-IForm-'></a>
 ### CenterForm(child,parent) `method`
 
@@ -3590,22 +3642,20 @@ represents the parent form. |
 
 ##### Summary
 
-Positions a form using the working-area dimensions of the supplied
-screen.
+Centers a form within the working area of the specified monitor,
+including monitors left of or above the primary display.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Optional.) A live form on its owning thread. Missing and
-disposed forms are ignored. |
-| screen | [System.Windows.Forms.Screen](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Screen 'System.Windows.Forms.Screen') | (Required.) The screen whose working area supplies the
-dimensions. |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Optional.) A live form on its owning thread. |
+| screen | [System.Windows.Forms.Screen](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Screen 'System.Windows.Forms.Screen') | (Required.) The monitor on which to position the form. |
 
 ##### Remarks
 
-This method changes the start position to `CenterScreen`. Call it
-on the UI thread.
+Call this method on the owning UI thread. The start mode stays
+`Manual` so showing the form preserves its coordinates.
 
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-DoIfDisposed-xyLOGIX-Core-Extensions-IForm,System-Action-'></a>
 ### DoIfDisposed(form,message) `method`
@@ -3677,6 +3727,22 @@ cannot be inspected safely.
 A worker waits for the owner to answer. This snapshot does not
 guarantee that a subsequent operation can run.
 
+<a name='M-xyLOGIX-Core-Extensions-FormExtensions-RunIfLive-xyLOGIX-Core-Extensions-IForm,System-Action-'></a>
+### RunIfLive(form,message) `method`
+
+##### Summary
+
+Checks the form again on its owner thread just before running the
+callback.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Required.) The form that owns the callback. |
+| message | [System.Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') | (Required.) The action to run while the form remains
+available. |
+
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-ShowDialogAsync-xyLOGIX-Core-Extensions-IForm,System-Windows-Forms-IWin32Window-'></a>
 ### ShowDialogAsync(form,owner) `method`
 
@@ -3729,8 +3795,8 @@ Yielding does not move a worker to the UI thread.
 
 ##### Summary
 
-Positions the form using the dimensions of the first screen in
-`Screen.AllScreens`.
+Centers the form in the primary monitor’s working area without opening
+it.
 
 ##### Parameters
 
@@ -9432,29 +9498,26 @@ collection already. |
 
 ##### Summary
 
-Adds a collection of `items` to the specified
-`list`.
-
-##### Returns
-
-The specified `list` with the provided
-`items` added to it.
+Appends a snapshot of the supplied items to a writable list.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| list | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) Collection to which the specified
-`items` are to be added. |
-| items | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) Collection of `items` to be
-added to the specified `list`. |
+| list | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The destination list. |
+| items | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The items to add in enumeration order. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Name of the type of the individual elements of
-the `list`. |
+| T | The element type. |
+
+##### Remarks
+
+The source can be the destination itself or a query over it. If the
+source cannot be read, the destination remains unchanged. A failing insertion
+can leave earlier insertions in place.
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-Clone``1-System-Collections-Generic-ICollection{``0}-'></a>
 ### Clone\`\`1(source) `method`
@@ -9561,56 +9624,49 @@ element. |
 
 ##### Summary
 
-Compares a `left` and `right`
-list.
+Compares corresponding elements of two lists in order.
 
 ##### Returns
 
-`true` if both the `left` and
-`right` lists are identical; otherwise,
-`false`.
+True when both lists are null or both contain the same number of
+matching elements.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| left | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) A collection of objects to check against. |
-| right | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) A collection of objects that serves as the
-right-hand side of the comparison. |
+| left | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Optional.) The first list. |
+| right | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Optional.) The second list. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of each element. |
+| T | The element type. |
 
 ##### Remarks
 
-Returns `true` if either both the
-`left` and `right` lists are set to a
-`null` reference; otherwise, they must both be non-
-`null`, have the same count of elements, and all elements must
-be identical, otherwise this method returns `false`.
+String lists use a case-sensitive invariant culture comparison. Other
+lists use the default equality comparer. Two null entries match.
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-IsOneOf-System-Int32,System-Collections-Generic-IEnumerable{System-Int32}-'></a>
 ### IsOneOf(value,valueSet) `method`
 
 ##### Summary
 
-Gets a value indicating whether the `value` is among
-the elements of the `valueSet`.
+Checks whether a sequence contains the specified integer.
 
 ##### Returns
 
-true if `value` is in the
-`valueSet` ; false otherwise.
+True on the first match. A missing sequence or a failed search returns
+false.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Value to compare. |
-| valueSet | [System.Collections.Generic.IEnumerable{System.Int32}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.Int32}') | Range of integer values to check. |
+| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The integer to locate. |
+| valueSet | [System.Collections.Generic.IEnumerable{System.Int32}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.Int32}') | (Required.) The sequence to search. |
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-NthLast``1-System-Collections-Generic-IList{``0},System-Int32-'></a>
 ### NthLast\`\`1(source,index) `method`
@@ -9653,38 +9709,28 @@ The method never throws; on any error it returns
 
 ##### Summary
 
-Removes `count` items from the specified
-`list`, starting at the specified zero-based
-`index`.
+Removes exactly the requested number of consecutive elements.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| list | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) Collection of items from which certain elements
-are to be removed. |
-| index | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) Must be zero or greater. Starting zero-based
-index of the first element to be removed from the specified
-`list`. |
-| count | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) A number that is 1 or greater, indicating how
-many items are to be removed from the specified `list`. |
+| list | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The writable list to modify. |
+| index | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The zero-based position of the first element to
+remove. |
+| count | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number of elements to remove. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of each of the elements of
-`list`. |
+| T | The element type. |
 
 ##### Remarks
 
-If the input `list` is `null` or
-contains zero elements, then this method does nothing.
-
-
-
-This method also does nothing in the event that `index` is
-less than zero, or `count` is less than or equal to zero.
+A missing or read-only list, a nonpositive count or a range extending
+outside the list leaves it unchanged. A valid range can include the last
+element.
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-TakeAllButLast``1-System-Collections-Generic-IList{``0},System-Int32,System-Boolean-'></a>
 ### TakeAllButLast\`\`1(source,count,includeNulls) `method`
@@ -10789,66 +10835,60 @@ the `floorValue`, then this method is the identity.
 
 ##### Summary
 
-Determines whether a number is strictly between (as in, can't be equal
-to either).
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-True if `value` is strictly greater than
-`lowerBound` and strictly less than
-`upperBound` ; false otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds describe an empty interval.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | The value to be checked. |
-| lowerBound | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | Lower bound. |
-| upperBound | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | Upper bound. |
+| value | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | (Required.) The number to test. |
+| lowerBound | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | (Required.) The exclusive lower bound. |
+| upperBound | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | (Required.) The exclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsBetween-System-Int32,System-Int32,System-Int32-'></a>
 ### IsBetween(value,lowerBound,upperBound) `method`
 
 ##### Summary
 
-Determines whether a number is strictly between (as in, can't be equal
-to either).
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-True if `value` is strictly greater than
-`lowerBound` and strictly less than
-`upperBound` ; false otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds describe an empty interval.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The value to be checked. |
-| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Lower bound. |
-| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Upper bound. |
+| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number to test. |
+| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The exclusive lower bound. |
+| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The exclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsBetween-System-Int64,System-Int64,System-Int64-'></a>
 ### IsBetween(value,lowerBound,upperBound) `method`
 
 ##### Summary
 
-Determines whether a number is strictly between (as in, can't be equal
-to either).
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-True if `value` is strictly greater than
-`lowerBound` and strictly less than
-`upperBound` ; false otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds describe an empty interval.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | The value to be checked. |
-| lowerBound | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | Lower bound. |
-| upperBound | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | Upper bound. |
+| value | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | (Required.) The number to test. |
+| lowerBound | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | (Required.) The exclusive lower bound. |
+| upperBound | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | (Required.) The exclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsInRange-System-Int32,System-Int32,System-Int32-'></a>
 ### IsInRange(index,lower,upper) `method`
@@ -10927,182 +10967,162 @@ valid value(s) by this method.
 
 ##### Summary
 
-Determines if an [Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') value is between a pair
-of values or equal to the lower bound of the given range.
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-`true` if the value is either within the range
-specified or equal to the `lowerBound`;
-`false` otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds describe an empty interval.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The value to be checked. |
-| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Lower bound. |
-| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Upper bound. |
-
-##### Remarks
-
-The `upperBound` is EXCLUDED from the range of valid
-value(s) by this method.
+| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number to test. |
+| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The inclusive lower bound. |
+| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The exclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsInRangeWithLowerBound-System-UInt32,System-UInt32,System-UInt32-'></a>
 ### IsInRangeWithLowerBound(value,lowerBound,upperBound) `method`
 
 ##### Summary
 
-Determines if a [UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') value is between a pair
-of values or equal to the lower bound of the given range.
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-`true` if the value is either within the range
-specified or equal to the `lowerBound`;
-`false` otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds describe an empty interval.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | The value to be checked. |
-| lowerBound | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | Lower bound. |
-| upperBound | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | Upper bound. |
-
-##### Remarks
-
-The `upperBound` is EXCLUDED from the range of valid
-value(s) by this method.
+| value | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | (Required.) The number to test. |
+| lowerBound | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | (Required.) The inclusive lower bound. |
+| upperBound | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | (Required.) The exclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsInRangeWithUpperBound-System-Int32,System-Int32,System-Int32-'></a>
 ### IsInRangeWithUpperBound(value,lowerBound,upperBound) `method`
 
 ##### Summary
 
-Determines if an [Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') value is either
-strictly between a pair of values or equal to the upper bound of the given
-range.
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-`true` if the value is either within the range
-specified or equal to the `upperBound`;
-`false` otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds describe an empty interval.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The value to be checked. |
-| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Lower bound. |
-| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Upper bound. |
+| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number to test. |
+| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The exclusive lower bound. |
+| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The inclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsIncludedInRange-System-Decimal,System-Decimal,System-Decimal-'></a>
 ### IsIncludedInRange(value,lowerBound,upperBound) `method`
 
 ##### Summary
 
-Determines if a decimal value is between a pair of values or equal to
-either of them.
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-`true` if the value is either within the range
-specified or equal to either of the bounds; `false` otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds select only that exact value.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | The value to be checked. |
-| lowerBound | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | Lower bound. |
-| upperBound | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | Upper bound. |
+| value | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | (Required.) The number to test. |
+| lowerBound | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | (Required.) The inclusive lower bound. |
+| upperBound | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | (Required.) The inclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsIncludedInRange-System-Int64,System-Int64,System-Int64-'></a>
 ### IsIncludedInRange(value,lowerBound,upperBound) `method`
 
 ##### Summary
 
-Determines if a decimal value is between a pair of values or equal to
-either of them.
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-`true` if the value is either within the range
-specified or equal to either of the bounds; `false` otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds select only that exact value.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | The value to be checked. |
-| lowerBound | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | Lower bound. |
-| upperBound | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | Upper bound. |
+| value | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | (Required.) The number to test. |
+| lowerBound | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | (Required.) The inclusive lower bound. |
+| upperBound | [System.Int64](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int64 'System.Int64') | (Required.) The inclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsIncludedInRange-System-Int32,System-Int32,System-Int32-'></a>
 ### IsIncludedInRange(value,lowerBound,upperBound) `method`
 
 ##### Summary
 
-Determines if an integer value is between a pair of values or equal to
-either of them.
+Checks whether the value falls within the given bounds.
 
 ##### Returns
 
-`true` if the value is either within the range
-specified or equal to either of the bounds; `false` otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds select only that exact value.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The value to be checked. |
-| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Lower bound. |
-| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Upper bound. |
+| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number to test. |
+| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The inclusive lower bound. |
+| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The inclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsIncludedInRangeSilent-System-Int32,System-Int32,System-Int32-'></a>
 ### IsIncludedInRangeSilent(value,lowerBound,upperBound) `method`
 
 ##### Summary
 
-Determines if an integer value is between a pair of values or equal to
-either of them.
+Checks whether the value falls within the given bounds without
+diagnostic logging.
 
 ##### Returns
 
-`true` if the value is either within the range
-specified or equal to either of the bounds; `false` otherwise.
+True when both comparisons pass. Reversed bounds always return false.
+Equal bounds select only that exact value.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | The value to be checked. |
-| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Lower bound. |
-| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Upper bound. |
+| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number to test. |
+| lowerBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The inclusive lower bound. |
+| upperBound | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The inclusive upper bound. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsNaturalNumber-System-Int32-'></a>
 ### IsNaturalNumber(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` is a member
-of the set of all natural numbers; i.e., one or greater.
+Preserves static calls to the original natural number check.
 
 ##### Returns
 
-`true` if the specified `value` is
-a member of the set of all natural numbers; otherwise, `false`
-.
+True when the number is at least one.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Value to be compared. Must be of
-[Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') data type. |
+| value | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The integer to check. |
+
+##### Remarks
+
+Extension calls use `IntExtensions.IsNaturalNumber` directly.
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-IsNegative-System-Decimal-'></a>
 ### IsNegative(value) `method`
@@ -16086,19 +16106,23 @@ elements of the collection; `false` if not.
 
 ##### Summary
 
-Determines whether a bitmask is 'on' or 'off'.
+Checks whether any of the selected bits are set.
 
 ##### Returns
 
-`true` if the bit that is identified by the bitmask
-in the data is 'on'; `false` if it is not.
+True if at least one selected bit is set.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| num | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | (Required.) Value containing the data to be checked. |
-| bitmask | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | (Required.) Bitmask. |
+| num | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | (Required.) The unsigned value to check. |
+| bitmask | [System.UInt32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.UInt32 'System.UInt32') | (Required.) The bits to inspect. |
+
+##### Remarks
+
+Existing static calls use the same implementation as the extension on
+`UInt32Extensions`.
 
 <a name='M-xyLOGIX-Core-Extensions-UnsignedIntExtensions-ToOrdinalString-System-UInt32-'></a>
 ### ToOrdinalString(value) `method`

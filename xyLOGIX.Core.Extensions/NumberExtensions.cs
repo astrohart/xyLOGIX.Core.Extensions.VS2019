@@ -155,104 +155,47 @@ namespace xyLOGIX.Core.Extensions
         /// otherwise <paramref name="value" />.
         /// </returns>
         public static int FloorOf(this int value, int floorValue)
-            => value < floorValue ? value : floorValue;
+            => Math.Max(value, floorValue);
 
-        /// <summary>
-        /// Determines whether a number is strictly between (as in, can't be equal
-        /// to either).
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The exclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The exclusive upper bound.</param>
         /// <returns>
-        /// True if <paramref name="value" /> is strictly greater than
-        /// <paramref name="lowerBound" /> and strictly less than
-        /// <paramref name="upperBound" /> ; false otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds describe an empty interval.
         /// </returns>
         public static bool IsBetween(this decimal value, decimal lowerBound, decimal upperBound)
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound > value && value > lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-
-                result = false;
-            }
-
+            var result = value > lowerBound && value < upperBound;
             return result;
         }
 
-        /// <summary>
-        /// Determines whether a number is strictly between (as in, can't be equal
-        /// to either).
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The exclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The exclusive upper bound.</param>
         /// <returns>
-        /// True if <paramref name="value" /> is strictly greater than
-        /// <paramref name="lowerBound" /> and strictly less than
-        /// <paramref name="upperBound" /> ; false otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds describe an empty interval.
         /// </returns>
         public static bool IsBetween(this int value, int lowerBound, int upperBound)
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound > value && value > lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-
-                result = false;
-            }
-
+            var result = value > lowerBound && value < upperBound;
             return result;
         }
 
-        /// <summary>
-        /// Determines whether a number is strictly between (as in, can't be equal
-        /// to either).
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The exclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The exclusive upper bound.</param>
         /// <returns>
-        /// True if <paramref name="value" /> is strictly greater than
-        /// <paramref name="lowerBound" /> and strictly less than
-        /// <paramref name="upperBound" /> ; false otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds describe an empty interval.
         /// </returns>
         public static bool IsBetween(this long value, long lowerBound, long upperBound)
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound > value && value > lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-
-                result = false;
-            }
-
+            var result = value > lowerBound && value < upperBound;
             return result;
         }
 
@@ -312,56 +255,27 @@ namespace xyLOGIX.Core.Extensions
         public static bool IsInRange(this uint index, uint lower, uint upper)
             => index.IsInRangeWithLowerBound(lower, upper);
 
-        /// <summary>
-        /// Determines if an <see cref="T:System.Int32" /> value is between a pair
-        /// of values or equal to the lower bound of the given range.
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
-        /// <remarks>
-        /// The <paramref name="upperBound" /> is EXCLUDED from the range of valid
-        /// value(s) by this method.
-        /// </remarks>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The inclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The exclusive upper bound.</param>
         /// <returns>
-        /// <see langword="true" /> if the value is either within the range
-        /// specified or equal to the <paramref name="lowerBound" />;
-        /// <see langword="false" /> otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds describe an empty interval.
         /// </returns>
         public static bool IsInRangeWithLowerBound(this int value, int lowerBound, int upperBound)
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound > value && value >= lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-            }
-
+            var result = value >= lowerBound && value < upperBound;
             return result;
         }
 
-        /// <summary>
-        /// Determines if a <see cref="T:System.UInt32" /> value is between a pair
-        /// of values or equal to the lower bound of the given range.
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
-        /// <remarks>
-        /// The <paramref name="upperBound" /> is EXCLUDED from the range of valid
-        /// value(s) by this method.
-        /// </remarks>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The inclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The exclusive upper bound.</param>
         /// <returns>
-        /// <see langword="true" /> if the value is either within the range
-        /// specified or equal to the <paramref name="lowerBound" />;
-        /// <see langword="false" /> otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds describe an empty interval.
         /// </returns>
         public static bool IsInRangeWithLowerBound(
             this uint value,
@@ -369,65 +283,31 @@ namespace xyLOGIX.Core.Extensions
             uint upperBound
         )
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound > value && value >= lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-            }
-
+            var result = value >= lowerBound && value < upperBound;
             return result;
         }
 
-        /// <summary>
-        /// Determines if an <see cref="T:System.Int32" /> value is either
-        /// strictly between a pair of values or equal to the upper bound of the given
-        /// range.
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The exclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The inclusive upper bound.</param>
         /// <returns>
-        /// <see langword="true" /> if the value is either within the range
-        /// specified or equal to the <paramref name="upperBound" />;
-        /// <see langword="false" /> otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds describe an empty interval.
         /// </returns>
         public static bool IsInRangeWithUpperBound(this int value, int lowerBound, int upperBound)
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound >= value && value > lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-            }
-
+            var result = value > lowerBound && value <= upperBound;
             return result;
         }
 
-        /// <summary>
-        /// Determines if a decimal value is between a pair of values or equal to
-        /// either of them.
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The inclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The inclusive upper bound.</param>
         /// <returns>
-        /// <see langword="true" /> if the value is either within the range
-        /// specified or equal to either of the bounds; <see langword="false" /> otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds select only that exact value.
         /// </returns>
         public static bool IsIncludedInRange(
             this decimal value,
@@ -435,99 +315,48 @@ namespace xyLOGIX.Core.Extensions
             decimal upperBound
         )
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound >= value && value >= lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-
-                result = false;
-            }
-
+            var result = value >= lowerBound && value <= upperBound;
             return result;
         }
 
-        /// <summary>
-        /// Determines if a decimal value is between a pair of values or equal to
-        /// either of them.
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The inclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The inclusive upper bound.</param>
         /// <returns>
-        /// <see langword="true" /> if the value is either within the range
-        /// specified or equal to either of the bounds; <see langword="false" /> otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds select only that exact value.
         /// </returns>
         public static bool IsIncludedInRange(this long value, long lowerBound, long upperBound)
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound >= value && value >= lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-
-                result = false;
-            }
-
+            var result = value >= lowerBound && value <= upperBound;
             return result;
         }
 
-        /// <summary>
-        /// Determines if an integer value is between a pair of values or equal to
-        /// either of them.
-        /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
+        /// <summary>Checks whether the value falls within the given bounds.</summary>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The inclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The inclusive upper bound.</param>
         /// <returns>
-        /// <see langword="true" /> if the value is either within the range
-        /// specified or equal to either of the bounds; <see langword="false" /> otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds select only that exact value.
         /// </returns>
         public static bool IsIncludedInRange(this int value, int lowerBound, int upperBound)
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound >= value && value >= lowerBound;
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-
-                result = false;
-            }
-
+            var result = value >= lowerBound && value <= upperBound;
             return result;
         }
 
         /// <summary>
-        /// Determines if an integer value is between a pair of values or equal to
-        /// either of them.
+        /// Checks whether the value falls within the given bounds without
+        /// diagnostic logging.
         /// </summary>
-        /// <param name="value">The value to be checked.</param>
-        /// <param name="lowerBound">Lower bound.</param>
-        /// <param name="upperBound">Upper bound.</param>
+        /// <param name="value">(Required.) The number to test.</param>
+        /// <param name="lowerBound">(Required.) The inclusive lower bound.</param>
+        /// <param name="upperBound">(Required.) The inclusive upper bound.</param>
         /// <returns>
-        /// <see langword="true" /> if the value is either within the range
-        /// specified or equal to either of the bounds; <see langword="false" /> otherwise.
+        /// True when both comparisons pass. Reversed bounds always return false.
+        /// Equal bounds select only that exact value.
         /// </returns>
         [Log(AttributeExclude = true)]
         public static bool IsIncludedInRangeSilent(
@@ -536,37 +365,16 @@ namespace xyLOGIX.Core.Extensions
             [NotLogged] int upperBound
         )
         {
-            var result = false;
-
-            try
-            {
-                if ((upperBound - lowerBound).IsNonPositive()) return result;
-
-                result = upperBound >= value && value >= lowerBound;
-            }
-            catch
-            {
-                result = false;
-            }
-
+            var result = value >= lowerBound && value <= upperBound;
             return result;
         }
 
-        /// <summary>
-        /// Determines whether the specified <paramref name="value" /> is a member
-        /// of the set of all natural numbers; i.e., one or greater.
-        /// </summary>
-        /// <param name="value">
-        /// Value to be compared. Must be of
-        /// <see cref="T:System.Int32" /> data type.
-        /// </param>
-        /// <returns>
-        /// <see langword="true" /> if the specified <paramref name="value" /> is
-        /// a member of the set of all natural numbers; otherwise, <see langword="false" />
-        /// .
-        /// </returns>
-        public static bool IsNaturalNumber(this int value)
-            => value >= 1;
+        /// <summary>Preserves static calls to the original natural number check.</summary>
+        /// <param name="value">(Required.) The integer to check.</param>
+        /// <remarks>Extension calls use <c>IntExtensions.IsNaturalNumber</c> directly.</remarks>
+        /// <returns>True when the number is at least one.</returns>
+        public static bool IsNaturalNumber(int value)
+            => value.IsNaturalNumber();
 
         /// <summary>Determines if a <paramref name="value" /> is negative.</summary>
         /// <param name="value">

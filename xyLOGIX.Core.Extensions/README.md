@@ -57,6 +57,7 @@
   - [IsOtherComponentDisposed(component)](#M-xyLOGIX-Core-Extensions-ComponentExtensions-IsOtherComponentDisposed-System-ComponentModel-IComponent- 'xyLOGIX.Core.Extensions.ComponentExtensions.IsOtherComponentDisposed(System.ComponentModel.IComponent)')
   - [IsUnavailableOnOwnerThread(component)](#M-xyLOGIX-Core-Extensions-ComponentExtensions-IsUnavailableOnOwnerThread-System-ComponentModel-IComponent- 'xyLOGIX.Core.Extensions.ComponentExtensions.IsUnavailableOnOwnerThread(System.ComponentModel.IComponent)')
 - [ControlExtensions](#T-xyLOGIX-Core-Extensions-ControlExtensions 'xyLOGIX.Core.Extensions.ControlExtensions')
+  - [_owners](#F-xyLOGIX-Core-Extensions-ControlExtensions-_owners 'xyLOGIX.Core.Extensions.ControlExtensions._owners')
   - [ControlFormAssociationProvider](#P-xyLOGIX-Core-Extensions-ControlExtensions-ControlFormAssociationProvider 'xyLOGIX.Core.Extensions.ControlExtensions.ControlFormAssociationProvider')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-ControlExtensions-#cctor 'xyLOGIX.Core.Extensions.ControlExtensions.#cctor')
   - [AssociateWithParentForm(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-AssociateWithParentForm-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.AssociateWithParentForm(System.Windows.Forms.Control)')
@@ -67,7 +68,9 @@
   - [InvokeIfRequired\`\`1(obj,message)](#M-xyLOGIX-Core-Extensions-ControlExtensions-InvokeIfRequired``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0}- 'xyLOGIX.Core.Extensions.ControlExtensions.InvokeIfRequired``1(System.ComponentModel.ISynchronizeInvoke,System.Func{``0})')
   - [IsParentFormNullOrDisposed(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsParentFormNullOrDisposed-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsParentFormNullOrDisposed(System.Windows.Forms.Control)')
   - [IsUsable(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsable(System.Windows.Forms.Control)')
+  - [IsUsable(control,requireHandle)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control,System-Boolean- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsable(System.Windows.Forms.Control,System.Boolean)')
   - [IsUsableWithHandle(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsableWithHandle-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsableWithHandle(System.Windows.Forms.Control)')
+  - [RecordDispatchThread(target)](#M-xyLOGIX-Core-Extensions-ControlExtensions-RecordDispatchThread-System-ComponentModel-ISynchronizeInvoke- 'xyLOGIX.Core.Extensions.ControlExtensions.RecordDispatchThread(System.ComponentModel.ISynchronizeInvoke)')
   - [TryInvokeOnUIThread\`\`1(target,operation,value)](#M-xyLOGIX-Core-Extensions-ControlExtensions-TryInvokeOnUIThread``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0},``0@- 'xyLOGIX.Core.Extensions.ControlExtensions.TryInvokeOnUIThread``1(System.ComponentModel.ISynchronizeInvoke,System.Func{``0},``0@)')
 - [DateTimeExtensions](#T-xyLOGIX-Core-Extensions-DateTimeExtensions 'xyLOGIX.Core.Extensions.DateTimeExtensions')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-DateTimeExtensions-#cctor 'xyLOGIX.Core.Extensions.DateTimeExtensions.#cctor')
@@ -2105,6 +2108,14 @@ xyLOGIX.Core.Extensions
 The `ControlExtensions` class provides helper methods for
 extending the functionality of .NET framework controls.
 
+<a name='F-xyLOGIX-Core-Extensions-ControlExtensions-_owners'></a>
+### _owners `constants`
+
+##### Summary
+
+Associates a control with the thread that actually received its
+callback. A weak key lets the control and its entry be collected together.
+
 <a name='P-xyLOGIX-Core-Extensions-ControlExtensions-ControlFormAssociationProvider'></a>
 ### ControlFormAssociationProvider `property`
 
@@ -2157,19 +2168,25 @@ inaccessible control is skipped. |
 
 ##### Summary
 
-Distinguishes a local receiver from a control whose missing handle
-makes thread ownership ambiguous.
+Checks whether a receiver can run the callback here without another
+trip through its dispatcher.
 
 ##### Returns
 
-`true` if the receiver can run the operation here
-without marshaling.
+`true` for a local component or a control with a live
+handle on its previously verified thread.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | target | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Optional.) The receiver that would dispatch the call. |
+
+##### Remarks
+
+A handle can disappear and reappear between two reads of
+`InvokeRequired`. Only a callback received through the control's
+dispatcher establishes its owner.
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-CanRunMessage-System-ComponentModel-IComponent-'></a>
 ### CanRunMessage(component) `method`
@@ -2312,25 +2329,72 @@ Before a handle exists the caller must already know the owning thread.
 A negative `InvokeRequired` value alone cannot establish ownership then.
 Workers should use `InvokeIfRequired` for UI work.
 
-<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsableWithHandle-System-Windows-Forms-Control-'></a>
-### IsUsableWithHandle(control) `method`
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control,System-Boolean-'></a>
+### IsUsable(control,requireHandle) `method`
 
 ##### Summary
 
-Checks whether the calling thread can use an existing control handle
-immediately.
+Checks a control during paint or layout on its known owner thread. The
+caller can require a native handle without causing one to be created.
 
 ##### Returns
 
-`true` for a live local control with a handle. This
-method never creates a handle or switches threads.
+`true` when the control is live, the requested handle
+condition holds and the control does not require a thread switch.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The control needed for a handle-dependent
-operation. |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The control being drawn or positioned. |
+| requireHandle | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Required.) Pass `true` before
+work that needs an existing window, such as translating screen coordinates. |
+
+##### Remarks
+
+This check never dispatches. The caller must already be on the UI
+thread. Use `InvokeIfRequired` when a worker needs to run code there.
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsableWithHandle-System-Windows-Forms-Control-'></a>
+### IsUsableWithHandle(control) `method`
+
+##### Summary
+
+Checks whether the caller owns a live control with a native handle.
+
+##### Returns
+
+`true` only when the calling thread owns the control
+and the handle is available.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The control whose window the caller needs to
+use. |
+
+##### Remarks
+
+An apparently local control may need one synchronous dispatch to
+verify the owner. The check never creates a handle. In a paint or layout
+handler already running on the owner, use `IsUsable(requireHandle: true)`
+to avoid dispatch altogether.
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-RecordDispatchThread-System-ComponentModel-ISynchronizeInvoke-'></a>
+### RecordDispatchThread(target) `method`
+
+##### Summary
+
+Records the thread receiving a dispatched callback so the next call on
+that thread can run inline.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| target | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Required.) The receiver whose dispatcher invoked the
+callback. |
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-TryInvokeOnUIThread``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0},``0@-'></a>
 ### TryInvokeOnUIThread\`\`1(target,operation,value) `method`
@@ -3527,8 +3591,8 @@ guaranteed cleanup.
 
 ##### Summary
 
-Runs work for a live form on its owning thread. A worker queues the
-action and returns without waiting.
+Runs work immediately on a verified owner with a handle. Otherwise
+queues it and returns without waiting.
 
 ##### Parameters
 
@@ -3538,6 +3602,12 @@ action and returns without waiting.
 owner is unavailable. |
 | message | [System.Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') | (Optional.) Work to perform only if the form is still
 live when the callback runs. |
+
+##### Remarks
+
+The first call can be deferred even on the UI thread. The queued
+callback verifies the form is still live before running the action. Use
+`InvokeIfRequired` if the caller must wait for completion.
 
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-IsNullOrDisposed-xyLOGIX-Core-Extensions-IForm-'></a>
 ### IsNullOrDisposed(form) `method`

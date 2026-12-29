@@ -5,18 +5,25 @@
 
 - [ControlFormAssociationProvider](#T-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider')
   - [#ctor()](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-#ctor 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.#ctor')
+  - [Identity](#P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Identity 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Identity')
   - [Instance](#P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Instance 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Instance')
+  - [Members](#P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Members 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Members')
   - [ParentFormDictionary](#P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-ParentFormDictionary 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.ParentFormDictionary')
+  - [Paths](#P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Paths 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Paths')
+  - [SyncRoot](#P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-SyncRoot 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.SyncRoot')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-#cctor 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.#cctor')
   - [Add(control)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Add-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Add(System.Windows.Forms.Control)')
-  - [CleanupOnControlDestroyed(control)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-CleanupOnControlDestroyed-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.CleanupOnControlDestroyed(System.Windows.Forms.Control)')
-  - [CleanupOnFormClosed(form)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-CleanupOnFormClosed-System-Windows-Forms-Form- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.CleanupOnFormClosed(System.Windows.Forms.Form)')
-  - [DetachControl(control)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-DetachControl-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.DetachControl(System.Windows.Forms.Control)')
-  - [DetachForm(form)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-DetachForm-System-Windows-Forms-Form- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.DetachForm(System.Windows.Forms.Form)')
+  - [Attach(control,form)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Attach-System-Windows-Forms-Control,System-Windows-Forms-Form- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Attach(System.Windows.Forms.Control,System.Windows.Forms.Form)')
+  - [Detach(control)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Detach-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Detach(System.Windows.Forms.Control)')
   - [GetFormFor(control)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-GetFormFor-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.GetFormFor(System.Windows.Forms.Control)')
-  - [OnMemberControlHandleDestroyed(sender,e)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-OnMemberControlHandleDestroyed-System-Object,System-EventArgs- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.OnMemberControlHandleDestroyed(System.Object,System.EventArgs)')
-  - [OnMemberFormClosed(sender,e)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-OnMemberFormClosed-System-Object,System-Windows-Forms-FormClosedEventArgs- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.OnMemberFormClosed(System.Object,System.Windows.Forms.FormClosedEventArgs)')
+  - [Invalidate(sender,refresh)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Invalidate-System-Object,System-Boolean- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Invalidate(System.Object,System.Boolean)')
+  - [OnParentChanged(sender,e)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-OnParentChanged-System-Object,System-EventArgs- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.OnParentChanged(System.Object,System.EventArgs)')
+  - [OnUnavailable(sender,e)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-OnUnavailable-System-Object,System-EventArgs- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.OnUnavailable(System.Object,System.EventArgs)')
   - [Remove(control)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Remove-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Remove(System.Windows.Forms.Control)')
+  - [Resolve(control,register)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Resolve-System-Windows-Forms-Control,System-Boolean- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.Resolve(System.Windows.Forms.Control,System.Boolean)')
+- [ControlIdentityComparer](#T-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-ControlIdentityComparer 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.ControlIdentityComparer')
+  - [Equals(x,y)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-ControlIdentityComparer-Equals-System-Windows-Forms-Control,System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.ControlIdentityComparer.Equals(System.Windows.Forms.Control,System.Windows.Forms.Control)')
+  - [GetHashCode(obj)](#M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-ControlIdentityComparer-GetHashCode-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider.ControlIdentityComparer.GetHashCode(System.Windows.Forms.Control)')
 - [Resources](#T-xyLOGIX-Core-Extensions-Providers-Properties-Resources 'xyLOGIX.Core.Extensions.Providers.Properties.Resources')
   - [Culture](#P-xyLOGIX-Core-Extensions-Providers-Properties-Resources-Culture 'xyLOGIX.Core.Extensions.Providers.Properties.Resources.Culture')
   - [ResourceManager](#P-xyLOGIX-Core-Extensions-Providers-Properties-Resources-ResourceManager 'xyLOGIX.Core.Extensions.Providers.Properties.Resources.ResourceManager')
@@ -30,45 +37,78 @@ xyLOGIX.Core.Extensions.Providers
 
 ##### Summary
 
-Defines associations between forms and their contained controls.
+Tracks live parent forms by control identity. Call each operation on
+the control's UI thread, including before handle creation.
+
+##### Remarks
+
+Closing a form, destroying a handle, disposing a control or detaching
+a subtree ends its registrations. Register the child again after attaching it
+to a new tree.
 
 <a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-#ctor'></a>
 ### #ctor() `constructor`
 
 ##### Summary
 
-Empty, `private` constructor to prohibit direct
-allocation of this class.
+Initializes the association and subscription indexes with the same
+identity rules.
 
 ##### Parameters
 
 This constructor has no parameters.
+
+<a name='P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Identity'></a>
+### Identity `property`
+
+##### Summary
+
+Keeps distinct controls separate even when they compare equal by
+value.
 
 <a name='P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Instance'></a>
 ### Instance `property`
 
 ##### Summary
 
-Gets a reference to the one and only instance of the object that implements the
-[IControlFormAssociationProvider](#T-xyLOGIX-Core-Extensions-Providers-Interfaces-IControlFormAssociationProvider 'xyLOGIX.Core.Extensions.Providers.Interfaces.IControlFormAssociationProvider')
-interface.
+Gets the provider shared by all UI threads.
+
+<a name='P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Members'></a>
+### Members `property`
+
+##### Summary
+
+Maps each observed node to the children whose registrations depend on
+it.
 
 <a name='P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-ParentFormDictionary'></a>
 ### ParentFormDictionary `property`
 
 ##### Summary
 
-Reference to an instance of a dictionary that maps instances of
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control')s to the parent
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form')s that contain them.
+Gets the registered controls and their containing forms.
+
+<a name='P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Paths'></a>
+### Paths `property`
+
+##### Summary
+
+Retains the original path for cleanup after Windows Forms has already
+changed a parent.
+
+<a name='P-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-SyncRoot'></a>
+### SyncRoot `property`
+
+##### Summary
+
+Serializes changes to all three indexes across independent UI threads.
 
 <a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-#cctor'></a>
 ### #cctor() `method`
 
 ##### Summary
 
-Empty, `static` constructor to prohibit direct
-allocation of this class.
+Initializes the shared provider on first use.
 
 ##### Parameters
 
@@ -79,195 +119,200 @@ This method has no parameters.
 
 ##### Summary
 
-Adds an association between the specified `control`
-and the specified `form`.
+Registers the control with its current form on the UI thread.
+Repeating the call refreshes a moved control without duplicating event
+handlers.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) A
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') for whom an association should be
-created between it and its containing
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form'). |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The child to register. A missing, detached or
+closing control cannot be registered. |
 
-<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-CleanupOnControlDestroyed-System-Windows-Forms-Control-'></a>
-### CleanupOnControlDestroyed(control) `method`
+<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Attach-System-Windows-Forms-Control,System-Windows-Forms-Form-'></a>
+### Attach(control,form) `method`
 
 ##### Summary
 
-Subscribes the
-[](#E-System-Windows-Forms-Control-HandleDestroyed 'System.Windows.Forms.Control.HandleDestroyed') event of the
-specified `control` to remove all the mappings for it from
-our public dictionary.
+Observes the child, its containers and the form. Each node has just
+one set of handlers regardless of the number of registered descendants.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) A
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') for whom all the mappings should
-be removed to its parent form(s) in our public dictionary. |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) The child to register. |
+| form | [System.Windows.Forms.Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') | (Required.) The child's current form. |
 
-<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-CleanupOnFormClosed-System-Windows-Forms-Form-'></a>
-### CleanupOnFormClosed(form) `method`
+<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Detach-System-Windows-Forms-Control-'></a>
+### Detach(control) `method`
 
 ##### Summary
 
-Subscribes the [](#E-System-Windows-Forms-Form-FormClosed 'System.Windows.Forms.Form.FormClosed')
-event of the specified `form` to un-associate it with all its
-contained controls in our public dictionary.
+Removes one registration using its original path. The caller holds the
+index lock.
+
+##### Returns
+
+`true` when the child was registered.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [System.Windows.Forms.Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') | (Required.) A [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form')
-that should be un-associated with its contained controls in our internal
-dictionary. |
-
-##### Remarks
-
-If the specified `form` is `null`
-or disposed, or if the public dictionary has not been initialized, or if the
-public dictionary contains no mappings for the specified
-`form`, then this method does nothing.
-
-<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-DetachControl-System-Windows-Forms-Control-'></a>
-### DetachControl(control) `method`
-
-##### Summary
-
-Removes the association(s) between the specified
-`control` and its containing form(s).
-
-##### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | A [Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') that is
-to be removed from our public dictionary. |
-
-##### Remarks
-
-This method is usually called as part of the handling of a
-[](#E-System-Windows-Forms-Control-HandleDestroyed 'System.Windows.Forms.Control.HandleDestroyed') event for the
-specified `control`.
-
-<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-DetachForm-System-Windows-Forms-Form-'></a>
-### DetachForm(form) `method`
-
-##### Summary
-
-Called to remove all the key-value pairs that
-
-##### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| form | [System.Windows.Forms.Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') | (Required.) Reference to the instance of
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') whose associated controls are to be
-removed. |
-
-##### Remarks
-
-This method is usually closed as part of the implementation of a
-handler for the [](#E-System-Windows-Forms-Form-FormClosed 'System.Windows.Forms.Form.FormClosed') event for
-the specified `form`.
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) The child to detach. |
 
 <a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-GetFormFor-System-Windows-Forms-Control-'></a>
 ### GetFormFor(control) `method`
 
 ##### Summary
 
-Given a reference to an instance of
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control'), tries to lookup the
-corresponding parent [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that contains
-the control in our dictionary.
+Checks an existing registration on the UI thread. Moving a container
+can change the form of every registered child inside it.
 
 ##### Returns
 
-If found, a reference to the instance of
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that contains the specified
-`control`, or `null` if no such form was
-found.
+The current live form, or `null` if the registration
+or form is unavailable.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) An instance of
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') for whom the containing form is
-to be obtained. |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The child whose registration to check. |
 
-<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-OnMemberControlHandleDestroyed-System-Object,System-EventArgs-'></a>
-### OnMemberControlHandleDestroyed(sender,e) `method`
+<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Invalidate-System-Object,System-Boolean-'></a>
+### Invalidate(sender,refresh) `method`
 
 ##### Summary
 
-Handles the
-[](#E-System-Windows-Forms-Control-HandleDestroyed 'System.Windows.Forms.Control.HandleDestroyed') event raised by a
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') in our public collection.
+Removes registrations affected by an event. A move within a live tree
+can immediately establish new paths.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| sender | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | Reference to an instance of the object that raised the
-event. |
-| e | [System.EventArgs](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.EventArgs 'System.EventArgs') | An [EventArgs](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.EventArgs 'System.EventArgs') that contains the event
-data. |
+| sender | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | (Required.) The observed control or containing form. |
+| refresh | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Required.) Whether to check for a new parent after
+removing the old path. |
 
-##### Remarks
-
-This method responds by removing the mapping between the
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') that is the
-`sender` of this event and the associated parent
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form').
-
-<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-OnMemberFormClosed-System-Object,System-Windows-Forms-FormClosedEventArgs-'></a>
-### OnMemberFormClosed(sender,e) `method`
+<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-OnParentChanged-System-Object,System-EventArgs-'></a>
+### OnParentChanged(sender,e) `method`
 
 ##### Summary
 
-Handles the [](#E-System-Windows-Forms-Form-FormClosed 'System.Windows.Forms.Form.FormClosed')
-event raised by a form that has been associated with one or more control(s).
+Updates descendants when Windows Forms reparents their container.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| sender | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | Reference to an instance of the object that raised the
-event. |
-| e | [System.Windows.Forms.FormClosedEventArgs](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.FormClosedEventArgs 'System.Windows.Forms.FormClosedEventArgs') | An [EventArgs](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.EventArgs 'System.EventArgs') that contains the event
-data. |
+| sender | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | (Required.) The node whose parent changed. |
+| e | [System.EventArgs](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.EventArgs 'System.EventArgs') | (Required.) The Windows Forms event data. |
 
-##### Remarks
+<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-OnUnavailable-System-Object,System-EventArgs-'></a>
+### OnUnavailable(sender,e) `method`
 
-This method responds by removing all the entries from our internal
-dictionary that correspond to the specified form.
+##### Summary
+
+Releases registrations on closure, handle loss or disposal, including
+controls that never created a handle.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| sender | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | (Required.) The unavailable control or form. |
+| e | [System.EventArgs](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.EventArgs 'System.EventArgs') | (Required.) The Windows Forms event data. |
 
 <a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Remove-System-Windows-Forms-Control-'></a>
 ### Remove(control) `method`
 
 ##### Summary
 
-Removes the specified `control` and the
-corresponding association to its containing
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form').
+Removes a child's registration on its UI thread. The last child using
+a container also releases its event handlers.
 
 ##### Returns
 
-`true` if the specified operation(s) have completed
-successfully; `false` otherwise.
+`true` if this call removed a registration. Repeating
+the call returns `false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) Reference to an instance of
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') that refers to the control that
-is to be removed. |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The previously registered control. |
+
+<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-Resolve-System-Windows-Forms-Control,System-Boolean-'></a>
+### Resolve(control,register) `method`
+
+##### Summary
+
+Checks the live hierarchy before trusting a registration, including
+during a reentrant lookup before a parent change event arrives.
+
+##### Returns
+
+The current registered form, or `null` if
+unavailable.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The child to locate. |
+| register | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Required.) Whether to create a missing registration. |
+
+<a name='T-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-ControlIdentityComparer'></a>
+## ControlIdentityComparer `type`
+
+##### Namespace
+
+xyLOGIX.Core.Extensions.Providers.ControlFormAssociationProvider
+
+##### Summary
+
+Compares control instances independently of any application-defined
+value equality.
+
+<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-ControlIdentityComparer-Equals-System-Windows-Forms-Control,System-Windows-Forms-Control-'></a>
+### Equals(x,y) `method`
+
+##### Summary
+
+Checks whether both arguments identify the same object.
+
+##### Returns
+
+`true` for identical references.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| x | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The first control. |
+| y | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The second control. |
+
+<a name='M-xyLOGIX-Core-Extensions-Providers-ControlFormAssociationProvider-ControlIdentityComparer-GetHashCode-System-Windows-Forms-Control-'></a>
+### GetHashCode(obj) `method`
+
+##### Summary
+
+Uses the runtime identity hash even when a control overrides its hash
+code.
+
+##### Returns
+
+The instance's identity hash code.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| obj | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) The registered instance. |
 
 <a name='T-xyLOGIX-Core-Extensions-Providers-Properties-Resources'></a>
 ## Resources `type`

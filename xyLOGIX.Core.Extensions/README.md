@@ -54,14 +54,21 @@
 - [ComponentExtensions](#T-xyLOGIX-Core-Extensions-ComponentExtensions 'xyLOGIX.Core.Extensions.ComponentExtensions')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-ComponentExtensions-#cctor 'xyLOGIX.Core.Extensions.ComponentExtensions.#cctor')
   - [IsNullOrDisposed(component)](#M-xyLOGIX-Core-Extensions-ComponentExtensions-IsNullOrDisposed-System-ComponentModel-IComponent- 'xyLOGIX.Core.Extensions.ComponentExtensions.IsNullOrDisposed(System.ComponentModel.IComponent)')
+  - [IsOtherComponentDisposed(component)](#M-xyLOGIX-Core-Extensions-ComponentExtensions-IsOtherComponentDisposed-System-ComponentModel-IComponent- 'xyLOGIX.Core.Extensions.ComponentExtensions.IsOtherComponentDisposed(System.ComponentModel.IComponent)')
+  - [IsUnavailableOnOwnerThread(component)](#M-xyLOGIX-Core-Extensions-ComponentExtensions-IsUnavailableOnOwnerThread-System-ComponentModel-IComponent- 'xyLOGIX.Core.Extensions.ComponentExtensions.IsUnavailableOnOwnerThread(System.ComponentModel.IComponent)')
 - [ControlExtensions](#T-xyLOGIX-Core-Extensions-ControlExtensions 'xyLOGIX.Core.Extensions.ControlExtensions')
   - [ControlFormAssociationProvider](#P-xyLOGIX-Core-Extensions-ControlExtensions-ControlFormAssociationProvider 'xyLOGIX.Core.Extensions.ControlExtensions.ControlFormAssociationProvider')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-ControlExtensions-#cctor 'xyLOGIX.Core.Extensions.ControlExtensions.#cctor')
   - [AssociateWithParentForm(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-AssociateWithParentForm-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.AssociateWithParentForm(System.Windows.Forms.Control)')
-  - [GetParentForm()](#M-xyLOGIX-Core-Extensions-ControlExtensions-GetParentForm-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.GetParentForm(System.Windows.Forms.Control)')
+  - [CanRunInline(target)](#M-xyLOGIX-Core-Extensions-ControlExtensions-CanRunInline-System-ComponentModel-ISynchronizeInvoke- 'xyLOGIX.Core.Extensions.ControlExtensions.CanRunInline(System.ComponentModel.ISynchronizeInvoke)')
+  - [CanRunMessage(component)](#M-xyLOGIX-Core-Extensions-ControlExtensions-CanRunMessage-System-ComponentModel-IComponent- 'xyLOGIX.Core.Extensions.ControlExtensions.CanRunMessage(System.ComponentModel.IComponent)')
+  - [GetParentForm(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-GetParentForm-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.GetParentForm(System.Windows.Forms.Control)')
   - [InvokeIfRequired(obj,message)](#M-xyLOGIX-Core-Extensions-ControlExtensions-InvokeIfRequired-System-ComponentModel-ISynchronizeInvoke,System-Windows-Forms-MethodInvoker- 'xyLOGIX.Core.Extensions.ControlExtensions.InvokeIfRequired(System.ComponentModel.ISynchronizeInvoke,System.Windows.Forms.MethodInvoker)')
   - [InvokeIfRequired\`\`1(obj,message)](#M-xyLOGIX-Core-Extensions-ControlExtensions-InvokeIfRequired``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0}- 'xyLOGIX.Core.Extensions.ControlExtensions.InvokeIfRequired``1(System.ComponentModel.ISynchronizeInvoke,System.Func{``0})')
-  - [IsParentFormNullOrDisposed()](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsParentFormNullOrDisposed-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsParentFormNullOrDisposed(System.Windows.Forms.Control)')
+  - [IsParentFormNullOrDisposed(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsParentFormNullOrDisposed-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsParentFormNullOrDisposed(System.Windows.Forms.Control)')
+  - [IsUsable(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsable(System.Windows.Forms.Control)')
+  - [IsUsableWithHandle(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsableWithHandle-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsableWithHandle(System.Windows.Forms.Control)')
+  - [TryInvokeOnUIThread\`\`1(target,operation,value)](#M-xyLOGIX-Core-Extensions-ControlExtensions-TryInvokeOnUIThread``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0},``0@- 'xyLOGIX.Core.Extensions.ControlExtensions.TryInvokeOnUIThread``1(System.ComponentModel.ISynchronizeInvoke,System.Func{``0},``0@)')
 - [DateTimeExtensions](#T-xyLOGIX-Core-Extensions-DateTimeExtensions 'xyLOGIX.Core.Extensions.DateTimeExtensions')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-DateTimeExtensions-#cctor 'xyLOGIX.Core.Extensions.DateTimeExtensions.#cctor')
   - [IsAfter(dateTime1,dateTime2)](#M-xyLOGIX-Core-Extensions-DateTimeExtensions-IsAfter-System-DateTime,System-DateTime- 'xyLOGIX.Core.Extensions.DateTimeExtensions.IsAfter(System.DateTime,System.DateTime)')
@@ -1981,8 +1988,9 @@ xyLOGIX.Core.Extensions
 
 ##### Summary
 
-Exposes `static` extension method(s) for the
-[Component](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.Component 'System.ComponentModel.Component') class.
+Checks component lifetime through the Windows Forms control contract
+or the disposal metadata available on an
+[IComponent](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.IComponent 'System.ComponentModel.IComponent').
 
 <a name='M-xyLOGIX-Core-Extensions-ComponentExtensions-#cctor'></a>
 ### #cctor() `method`
@@ -2012,27 +2020,78 @@ attribute in order to simplify the logging output.
 
 ##### Summary
 
-Determines whether the specified `component` is set
-to a `null` reference or has been disposed.
+Checks whether a component is missing, disposing, disposed or
+unavailable for inspection.
+
+##### Returns
+
+`true` when the component is unavailable or the check
+cannot run safely. Otherwise, `false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| component | [System.ComponentModel.IComponent](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.IComponent 'System.ComponentModel.IComponent') | (Required.) Reference to an instance of an object that
-implements the [IComponent](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.IComponent 'System.ComponentModel.IComponent') interface that
-refers to the component that is to be checked. |
+| component | [System.ComponentModel.IComponent](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.IComponent 'System.ComponentModel.IComponent') | (Optional.) The component to inspect. A missing
+component is unavailable. |
 
 ##### Remarks
 
-Uses the [IsDisposed](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control.IsDisposed 'System.Windows.Forms.Control.IsDisposed') for
-WinForms controls and falls back to reflection and a conservative probe for
-other [IComponent](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.IComponent 'System.ComponentModel.IComponent') interface
-implementations.
+Windows Forms controls and interface-based forms are checked on their
+owning thread. A call from a worker may wait for the UI thread. Do not hold a
+lock the UI thread needs.
 
 
 
-On any exception the method logs and returns `true`.
+A missing dispatch target does not prove that disposal has completed. For work
+on a known UI thread before handle creation, use `IsUsable()`. To run an
+operation from another thread, use `InvokeIfRequired` so disposal is
+checked immediately before the operation.
+
+
+
+Other components expose no standard disposal flag. The fallback inspects common
+Boolean properties and fields, then probes the site. A negative result is only
+a snapshot.
+
+<a name='M-xyLOGIX-Core-Extensions-ComponentExtensions-IsOtherComponentDisposed-System-ComponentModel-IComponent-'></a>
+### IsOtherComponentDisposed(component) `method`
+
+##### Summary
+
+Checks the disposal information available on a component with no
+control contract.
+
+##### Returns
+
+`true` for a missing component or a reported disposal
+state. A readable site is a best-effort fallback.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| component | [System.ComponentModel.IComponent](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.IComponent 'System.ComponentModel.IComponent') | (Optional.) The non-control component to inspect on the
+caller's thread. |
+
+<a name='M-xyLOGIX-Core-Extensions-ComponentExtensions-IsUnavailableOnOwnerThread-System-ComponentModel-IComponent-'></a>
+### IsUnavailableOnOwnerThread(component) `method`
+
+##### Summary
+
+Reads the lifetime flags after the caller has established thread
+ownership. This check never invokes a delegate.
+
+##### Returns
+
+`true` if the component is absent, disposing or
+disposed.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| component | [System.ComponentModel.IComponent](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.IComponent 'System.ComponentModel.IComponent') | (Optional.) A component on its owning thread. |
 
 <a name='T-xyLOGIX-Core-Extensions-ControlExtensions'></a>
 ## ControlExtensions `type`
@@ -2083,131 +2142,230 @@ attribute in order to simplify the logging output.
 
 ##### Summary
 
-Associates the specified `control` with its
-containing (i.e., parent) [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form').
+Registers a live control with its containing form on the owning UI
+thread.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) Reference to an instance of
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') that is to be associated with its
-containing (i.e., parent) [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form'). |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The control to register. A missing or
+inaccessible control is skipped. |
 
-##### Remarks
-
-If the `control` parameter is passed a
-`null` reference as its argument, then this method does
-nothing.
-
-<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-GetParentForm-System-Windows-Forms-Control-'></a>
-### GetParentForm() `method`
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-CanRunInline-System-ComponentModel-ISynchronizeInvoke-'></a>
+### CanRunInline(target) `method`
 
 ##### Summary
 
-Gets a reference to the [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form')
-that contains this control.
+Distinguishes a local receiver from a control whose missing handle
+makes thread ownership ambiguous.
 
 ##### Returns
 
-Reference to the [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that
-contains this control.
+`true` if the receiver can run the operation here
+without marshaling.
 
 ##### Parameters
 
-This method has no parameters.
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| target | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Optional.) The receiver that would dispatch the call. |
 
-##### Remarks
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-CanRunMessage-System-ComponentModel-IComponent-'></a>
+### CanRunMessage(component) `method`
 
-If the `Control-Form Association Provider` does not contain a
-reference to the containing [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form'), then
-the method calls the [FindForm](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control.FindForm 'System.Windows.Forms.Control.FindForm')
-method.
+##### Summary
+
+Checks lifetime on the owner thread and drops the association of a
+control that has begun disposal.
+
+##### Returns
+
+`true` if the callback may run now.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| component | [System.ComponentModel.IComponent](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.IComponent 'System.ComponentModel.IComponent') | (Optional.) The intended receiver of the operation. |
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-GetParentForm-System-Windows-Forms-Control-'></a>
+### GetParentForm(control) `method`
+
+##### Summary
+
+Looks up the registered parent or finds the containing form on the
+control's UI thread.
+
+##### Returns
+
+The containing form, or `null` if no live control or
+containing form is reachable.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The child whose containing form is needed. |
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-InvokeIfRequired-System-ComponentModel-ISynchronizeInvoke,System-Windows-Forms-MethodInvoker-'></a>
 ### InvokeIfRequired(obj,message) `method`
 
 ##### Summary
 
-Provides a thread-safe way to run managed code against, e.g., a
-GUI-thread control.
+Runs an action synchronously on the owning UI thread after rechecking
+the control's lifetime.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| obj | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Required.) Reference to an instance of an object that
-implements the [ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke')
-interface. |
-| message | [System.Windows.Forms.MethodInvoker](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.MethodInvoker 'System.Windows.Forms.MethodInvoker') | (Required.) Reference to a
-[MethodInvoker](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.MethodInvoker 'System.Windows.Forms.MethodInvoker') delegate that defines the
-code to be run. |
+| obj | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Optional.) A Windows Forms control or an implementation of
+`IControl`. |
+| message | [System.Windows.Forms.MethodInvoker](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.MethodInvoker 'System.Windows.Forms.MethodInvoker') | (Optional.) Work to skip if the control is unavailable
+when the owner receives it. |
 
 ##### Remarks
 
-This method should always be called for a child control of a frame
-window; never the window itself (even though, technically, it also derives from
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') and implements the
-[ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') interface).
+On a worker thread the call waits for the UI thread. The action can
+throw to its caller.
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-InvokeIfRequired``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0}-'></a>
 ### InvokeIfRequired\`\`1(obj,message) `method`
 
 ##### Summary
 
-Provides a thread-safe way to run managed code against, e.g., a
-GUI-thread control.
+Runs a function on the control's owning thread if the control is still
+live when the function can run.
 
 ##### Returns
 
-Reference to an instance of the return type of the specified
-`message`, or `null` if an error occurred.
+The function's value, or the default value of
+`T` when the function cannot run.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| obj | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Required.) Reference to an instance of an object that
-implements the [ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke')
-interface. |
-| message | [System.Func{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0}') | (Required.) Reference to a
-[MethodInvoker](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.MethodInvoker 'System.Windows.Forms.MethodInvoker') delegate that defines the
-code to be run. |
+| obj | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Optional.) A Windows Forms control or an implementation of
+`IControl`. |
+| message | [System.Func{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0}') | (Optional.) The work to run once on the owning thread. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Name of the return type of the specified
-`message`. |
+| T | (Required.) The value returned by the function. |
 
 ##### Remarks
 
-This method should always be called for a child control of a frame
-window; never the window itself (even though, technically, it also derives from
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') and implements the
-[ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') interface).
+The caller waits for the owner to run the function. Avoid holding a
+lock needed by the owner. Exceptions from the function propagate to the caller.
+
+
+
+A default result can also be a valid return value. Use
+`IsNullOrDisposed()` when checking lifetime alone.
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-IsParentFormNullOrDisposed-System-Windows-Forms-Control-'></a>
-### IsParentFormNullOrDisposed() `method`
+### IsParentFormNullOrDisposed(control) `method`
 
 ##### Summary
 
-Gets a value that indicates whether the reference to the
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that contains this control is not
-initialized, or whether that [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') is
-disposed.
+Checks whether the control lacks an available registered parent form.
 
 ##### Returns
 
-`true` if the reference to the
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that contains this control is not
-initialized, or if that [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') has been
-disposed; `false` otherwise.
+`true` if the child or registered parent is missing,
+inaccessible, disposing or disposed.
 
 ##### Parameters
 
-This method has no parameters.
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The child whose stored association should be
+checked. |
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control-'></a>
+### IsUsable(control) `method`
+
+##### Summary
+
+Checks whether UI code may use the control immediately without
+dispatching or creating a handle.
+
+##### Returns
+
+`true` when the control is live and does not require
+invocation.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) A control on the calling thread, including
+one whose handle is being recreated. |
+
+##### Remarks
+
+Before a handle exists the caller must already know the owning thread.
+A negative `InvokeRequired` value alone cannot establish ownership then.
+Workers should use `InvokeIfRequired` for UI work.
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsableWithHandle-System-Windows-Forms-Control-'></a>
+### IsUsableWithHandle(control) `method`
+
+##### Summary
+
+Checks whether the calling thread can use an existing control handle
+immediately.
+
+##### Returns
+
+`true` for a live local control with a handle. This
+method never creates a handle or switches threads.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The control needed for a handle-dependent
+operation. |
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-TryInvokeOnUIThread``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0},``0@-'></a>
+### TryInvokeOnUIThread\`\`1(target,operation,value) `method`
+
+##### Summary
+
+Dispatches a function to its owner without first reading disposal
+flags or invoking any public lifetime helper.
+
+##### Returns
+
+`true` if the operation ran, including when it
+returned `false`.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| target | [System.ComponentModel.ISynchronizeInvoke](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ComponentModel.ISynchronizeInvoke 'System.ComponentModel.ISynchronizeInvoke') | (Optional.) Dispatch target supplied by the caller. |
+| operation | [System.Func{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0}') | (Optional.) Work that can inspect the receiver on its
+own thread. |
+| value | [\`\`0@](#T-``0@ '``0@') | (Output.) The value produced by the operation, or the
+type's default if dispatch was unavailable. |
+
+##### Generic Types
+
+| Name | Description |
+| ---- | ----------- |
+| T | (Required.) Type of the value produced by the operation. |
+
+##### Remarks
+
+No control lifetime check belongs here. A lifetime query is itself one
+of the operations that needs dispatch. A missing handle can still be serviced
+by an ancestor of a Windows Forms control.
 
 <a name='T-xyLOGIX-Core-Extensions-DateTimeExtensions'></a>
 ## DateTimeExtensions `type`
@@ -3324,135 +3482,147 @@ represents the parent form. |
 
 ##### Summary
 
-Centers the specified `form` to the specific
-`screen` that is passed.
+Positions a form using the working-area dimensions of the supplied
+screen.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | Reference to an instance of
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that specifies the form to be
-centered. |
-| screen | [System.Windows.Forms.Screen](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Screen 'System.Windows.Forms.Screen') | Reference to an instance of
-[Screen](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Screen 'System.Windows.Forms.Screen') that specifies the screen that the
-form is to be centered on. |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Optional.) A live form on its owning thread. Missing and
+disposed forms are ignored. |
+| screen | [System.Windows.Forms.Screen](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Screen 'System.Windows.Forms.Screen') | (Required.) The screen whose working area supplies the
+dimensions. |
+
+##### Remarks
+
+This method changes the start position to `CenterScreen`. Call it
+on the UI thread.
 
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-DoIfDisposed-xyLOGIX-Core-Extensions-IForm,System-Action-'></a>
 ### DoIfDisposed(form,message) `method`
 
 ##### Summary
 
-Invokes the specified `message` on the form unless
-it's NOT disposed, in which case nothing is done.
+Runs cleanup for a missing form or when its owner confirms that
+disposal has completed.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | A [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') on which to
-perform the `message`. |
-| message | [System.Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') | An [Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') specifying code to be
-run if the form is disposed. |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Optional.) The form to inspect. A missing form needs no UI
+dispatch. |
+| message | [System.Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') | (Optional.) Cleanup that does not access a disposed
+window. |
+
+##### Remarks
+
+Without a dispatch target the method cannot distinguish a disposed
+form from one awaiting its first handle. Use the form's disposal event for
+guaranteed cleanup.
 
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-DoIfNotDisposed-xyLOGIX-Core-Extensions-IForm,System-Action-'></a>
 ### DoIfNotDisposed(form,message) `method`
 
 ##### Summary
 
-Invokes the specified `message` on the form unless
-it's disposed, in which case nothing is done.
+Runs work for a live form on its owning thread. A worker queues the
+action and returns without waiting.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | A [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') on which to
-perform the `message`. |
-| message | [System.Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') | An [Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') specifying code to be
-run if the form is not disposed. |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Optional.) The target form. The action is skipped if the
+owner is unavailable. |
+| message | [System.Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') | (Optional.) Work to perform only if the form is still
+live when the callback runs. |
 
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-IsNullOrDisposed-xyLOGIX-Core-Extensions-IForm-'></a>
 ### IsNullOrDisposed(form) `method`
 
 ##### Summary
 
-Gets a value indicating whether the specified `form`
-is either set to a `null` reference, or is in the process of
-being disposed, or has already been disposed.
+Checks an interface-typed form through the same owner-thread lifetime
+query as a Windows Forms control.
 
 ##### Returns
 
-`true` if the specified `form` is
-in the `null` reference or `Disposed` state, or if it is
-in the process of being disposed.
+`true` if the form is missing, disposing, disposed or
+cannot be inspected safely.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Required.) Reference to an instance of an object that
-implements the [IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') interface that is
-to be checked for being in the `Disposed` state. |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Optional.) The form to inspect. |
+
+##### Remarks
+
+A worker waits for the owner to answer. This snapshot does not
+guarantee that a subsequent operation can run.
 
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-ShowDialogAsync-xyLOGIX-Core-Extensions-IForm,System-Windows-Forms-IWin32Window-'></a>
 ### ShowDialogAsync(form,owner) `method`
 
 ##### Summary
 
-Shows a modal dialog that can be awaited upon while a task completes.
+Yields once before showing the modal dialog with the supplied owner.
 
 ##### Returns
 
-An awaitable [DialogResult](#T-DialogResult 'DialogResult') that contains the result of
-the dialog's closure.
+A task containing the dialog result, or `DialogResult.OK` if the
+form is already disposed when the continuation runs.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | Reference to an instance of an object that is a child class
-of [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that represents the form to be
-shown. |
-| owner | [System.Windows.Forms.IWin32Window](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.IWin32Window 'System.Windows.Forms.IWin32Window') | Reference to an instance of an object that implements the
-[IWin32Window](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.IWin32Window 'System.Windows.Forms.IWin32Window') that represents the form's
-owner window. |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Required.) The dialog on its owning UI thread. |
+| owner | [System.Windows.Forms.IWin32Window](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.IWin32Window 'System.Windows.Forms.IWin32Window') | (Optional.) The window that owns the modal dialog. |
+
+##### Remarks
+
+Call on the UI thread with its Windows Forms synchronization context.
+Yielding does not move a worker to the UI thread.
 
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-ShowDialogAsync-xyLOGIX-Core-Extensions-IForm-'></a>
 ### ShowDialogAsync(form) `method`
 
 ##### Summary
 
-Shows a modal dialog that can be awaited upon while a task completes.
+Yields once before showing the modal dialog.
 
 ##### Returns
 
-An awaitable [DialogResult](#T-DialogResult 'DialogResult') that contains the result of
-the dialog's closure.
+A task containing the dialog result, or `DialogResult.OK` if the
+form is already disposed when the continuation runs.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | Reference to an instance of an object that is a child class
-of [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that represents the form to be
-shown. |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Required.) The dialog on its owning UI thread. |
+
+##### Remarks
+
+Call on the UI thread with its Windows Forms synchronization context.
+Yielding does not move a worker to the UI thread.
 
 <a name='M-xyLOGIX-Core-Extensions-FormExtensions-ShowOnPrimaryMonitor-xyLOGIX-Core-Extensions-IForm-'></a>
 ### ShowOnPrimaryMonitor(form) `method`
 
 ##### Summary
 
-Shows the specified `form` on the user's primary
-monitor (whatever monitor they have designated as Monitor #1)
+Positions the form using the dimensions of the first screen in
+`Screen.AllScreens`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | Reference to the [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form')
-to be moved to the user's primary monitor. The form is also centered on the
-screen. |
+| form | [xyLOGIX.Core.Extensions.IForm](#T-xyLOGIX-Core-Extensions-IForm 'xyLOGIX.Core.Extensions.IForm') | (Required.) The form to position on its owning UI thread. |
 
 <a name='T-xyLOGIX-Core-Extensions-GetLanguageArticleTypeValidator'></a>
 ## GetLanguageArticleTypeValidator `type`

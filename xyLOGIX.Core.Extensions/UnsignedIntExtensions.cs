@@ -50,15 +50,16 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>Determines whether a bitmask is 'on' or 'off'.</summary>
-        /// <param name="num">(Required.) Value containing the data to be checked.</param>
-        /// <param name="bitmask">(Required.) Bitmask.</param>
-        /// <returns>
-        /// <see langword="true" /> if the bit that is identified by the bitmask
-        /// in the data is 'on'; <see langword="false" /> if it is not.
-        /// </returns>
-        public static bool IsBitmaskOn(this uint num, uint bitmask)
-            => (num & bitmask) != 0;
+        /// <summary>Checks whether any of the selected bits are set.</summary>
+        /// <param name="num">(Required.) The unsigned value to check.</param>
+        /// <param name="bitmask">(Required.) The bits to inspect.</param>
+        /// <remarks>
+        /// Existing static calls use the same implementation as the extension on
+        /// <c>UInt32Extensions</c>.
+        /// </remarks>
+        /// <returns>True if at least one selected bit is set.</returns>
+        public static bool IsBitmaskOn(uint num, uint bitmask)
+            => num.IsBitmaskOn(bitmask);
 
         /// <summary>
         /// Converts an <see cref="T:System.UInt32" /><paramref name="value" /> to
@@ -80,44 +81,7 @@ namespace xyLOGIX.Core.Extensions
         /// Thrown when the provided
         /// <paramref name="value" /> is less than 1.
         /// </exception>
-        public static string ToOrdinalString(this uint value)
-        {
-            if (value < 1)
-                throw new ArgumentOutOfRangeException(nameof(value), "Value must be 1 or greater.");
-
-            // Determine the suffix
-            var lastDigit = value % 10;
-            var lastTwoDigits = value % 100;
-
-            string suffix;
-            if (lastTwoDigits >= 11 && lastTwoDigits <= 13)
-            {
-                suffix = "th";
-            }
-            else
-            {
-                switch (lastDigit)
-                {
-                    case 1:
-                        suffix = "st";
-                        break;
-
-                    case 2:
-                        suffix = "nd";
-                        break;
-
-                    case 3:
-                        suffix = "rd";
-                        break;
-
-                    default:
-                        suffix = "th";
-                        break;
-                }
-            }
-
-            // Return the formatted value
-            return $"{value}{suffix}";
-        }
+        public static string ToOrdinalString(uint value)
+            => value.ToOrdinalString();
     }
 }

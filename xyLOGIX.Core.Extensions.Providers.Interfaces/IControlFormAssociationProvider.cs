@@ -4,55 +4,46 @@ using System.Windows.Forms;
 namespace xyLOGIX.Core.Extensions.Providers.Interfaces
 {
     /// <summary>
-    /// Defines the publicly-exposed methods and properties of a provider of
-    /// associations between controls and the form(s) that contain them.
+    /// Tracks live parent forms by control identity. Call each operation on
+    /// the control's UI thread, including before handle creation.
     /// </summary>
+    /// <remarks>
+    /// Closing a form, destroying a handle, disposing a control or detaching
+    /// a subtree ends its registrations. Register the child again after attaching it
+    /// to a new tree.
+    /// </remarks>
     public interface IControlFormAssociationProvider
     {
         /// <summary>
-        /// Adds an association between the specified <paramref name="control" />
-        /// and the specified <paramref name="form" />.
+        /// Registers the control with its current form on the UI thread.
+        /// Repeating the call refreshes a moved control without duplicating event
+        /// handlers.
         /// </summary>
         /// <param name="control">
-        /// (Required.) A
-        /// <see cref="T:System.Windows.Forms.Control" /> for whom an association should be
-        /// created between it and its containing
-        /// <see cref="T:System.Windows.Forms.Form" />.
+        /// (Optional.) The child to register. A missing, detached or
+        /// closing control cannot be registered.
         /// </param>
         void Add(Control control);
 
         /// <summary>
-        /// Given a reference to an instance of
-        /// <see cref="T:System.Windows.Forms.Control" />, tries to lookup the
-        /// corresponding parent <see cref="T:System.Windows.Forms.Form" /> that contains
-        /// the control in our dictionary.
+        /// Checks an existing registration on the UI thread. Moving a container
+        /// can change the form of every registered child inside it.
         /// </summary>
-        /// <param name="control">
-        /// (Required.) An instance of
-        /// <see cref="T:System.Windows.Forms.Control" /> for whom the containing form is
-        /// to be obtained.
-        /// </param>
+        /// <param name="control">(Optional.) The child whose registration to check.</param>
         /// <returns>
-        /// If found, a reference to the instance of
-        /// <see cref="T:System.Windows.Forms.Form" /> that contains the specified
-        /// <paramref name="control" />, or <see langword="null" /> if no such form was
-        /// found.
+        /// The current live form, or <see langword="null" /> if the registration
+        /// or form is unavailable.
         /// </returns>
         Form GetFormFor(Control control);
 
         /// <summary>
-        /// Removes the specified <paramref name="control" /> and the
-        /// corresponding association to its containing
-        /// <see cref="T:System.Windows.Forms.Form" />.
+        /// Removes a child's registration on its UI thread. The last child using
+        /// a container also releases its event handlers.
         /// </summary>
-        /// <param name="control">
-        /// (Required.) Reference to an instance of
-        /// <see cref="T:System.Windows.Forms.Control" /> that refers to the control that
-        /// is to be removed.
-        /// </param>
+        /// <param name="control">(Optional.) The previously registered control.</param>
         /// <returns>
-        /// <see langword="true" /> if the specified operation(s) have completed
-        /// successfully; <see langword="false" /> otherwise.
+        /// <see langword="true" /> if this call removed a registration. Repeating
+        /// the call returns <see langword="false" />.
         /// </returns>
         bool Remove([NotLogged] Control control);
     }

@@ -69,6 +69,7 @@
   - [IsParentFormNullOrDisposed(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsParentFormNullOrDisposed-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsParentFormNullOrDisposed(System.Windows.Forms.Control)')
   - [IsUsable(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsable(System.Windows.Forms.Control)')
   - [IsUsable(control,requireHandle)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control,System-Boolean- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsable(System.Windows.Forms.Control,System.Boolean)')
+  - [IsUsable(control,requireHandle,requiresMarshaling)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control,System-Boolean,System-Boolean@- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsable(System.Windows.Forms.Control,System.Boolean,System.Boolean@)')
   - [IsUsableWithHandle(control)](#M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsableWithHandle-System-Windows-Forms-Control- 'xyLOGIX.Core.Extensions.ControlExtensions.IsUsableWithHandle(System.Windows.Forms.Control)')
   - [RecordDispatchThread(target)](#M-xyLOGIX-Core-Extensions-ControlExtensions-RecordDispatchThread-System-ComponentModel-ISynchronizeInvoke- 'xyLOGIX.Core.Extensions.ControlExtensions.RecordDispatchThread(System.ComponentModel.ISynchronizeInvoke)')
   - [TryInvokeOnUIThread\`\`1(target,operation,value)](#M-xyLOGIX-Core-Extensions-ControlExtensions-TryInvokeOnUIThread``1-System-ComponentModel-ISynchronizeInvoke,System-Func{``0},``0@- 'xyLOGIX.Core.Extensions.ControlExtensions.TryInvokeOnUIThread``1(System.ComponentModel.ISynchronizeInvoke,System.Func{``0},``0@)')
@@ -2354,6 +2355,49 @@ work that needs an existing window, such as translating screen coordinates. |
 
 This check never dispatches. The caller must already be on the UI
 thread. Use `InvokeIfRequired` when a worker needs to run code there.
+
+<a name='M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsable-System-Windows-Forms-Control,System-Boolean,System-Boolean@-'></a>
+### IsUsable(control,requireHandle,requiresMarshaling) `method`
+
+##### Summary
+
+Checks whether the caller can use a Windows Forms control immediately.
+
+
+
+Reports a thread mismatch separately so callers can distinguish it from
+disposal when the window handle disappears.
+
+##### Returns
+
+`true` for a live control with no detected thread
+mismatch that meets the handle requirement. Otherwise, `false`
+.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The
+[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') to check. A null reference fails
+the check. |
+| requireHandle | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Required.) Pass `true` for work
+that requires an existing window handle. |
+| requiresMarshaling | [System.Boolean@](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean@ 'System.Boolean@') | (Output.) Receives `true`
+when Windows Forms or a previous dispatch identifies a different owner thread.
+Otherwise, receives `false`, including for a missing control. |
+
+##### Remarks
+
+This check never dispatches or creates a handle. During handle
+recreation, a known thread mismatch still prevents lifetime checks even if
+`InvokeRequired` returns `false`.
+
+
+
+Before the first handle or dispatch, callers must already know the owning
+thread. A thread mismatch does not guarantee that a window is available to
+receive a callback.
 
 <a name='M-xyLOGIX-Core-Extensions-ControlExtensions-IsUsableWithHandle-System-Windows-Forms-Control-'></a>
 ### IsUsableWithHandle(control) `method`

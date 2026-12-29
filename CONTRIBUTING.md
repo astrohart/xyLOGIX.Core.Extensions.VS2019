@@ -359,7 +359,8 @@ This repository includes WinForms utility extensions and lightweight interfaces,
 
 For WinForms extension methods:
 
-- Respect disposed, disposing, and handle-created state checks where relevant.
+- Reuse `IsUsable` for immediate work on a known UI thread. Pass `requireHandle: true` for operations that need a native window. Use `IsNullOrDisposed` for a lifetime query that can marshal.
+- Reserve `TryCaptureOwner` for explicit attachment on the UI thread. Keep ordinary lifetime checks free of ownership changes. Test worker access during handle recreation and verify that a handle-free check cannot register the wrong thread.
 - Use `InvokeIfRequired` patterns for cross-thread UI updates.
 - Do not add ProjectCloner-specific dialog, MVP, wizard, or dark-theme form rules to this repository.
 - Do not introduce UI control designer conventions unless this module actually adds forms or designer files.
@@ -483,9 +484,9 @@ For static classes, follow the existing event-raising pattern used by the surrou
 
 Avoid materializing collections unless it is necessary for correctness, performance, or thread safety.
 
-Do not iterate an `IEnumerable<T>` more than once needlessly.
+Test sequence helpers with a source that can be enumerated only once. Include a late match, null elements, duplicates and an empty input. For range edits, check the first and last positions, an empty range and a list used as its own source.
 
-When a thread-safe snapshot is required, materialize with `ToArray()` and iterate the snapshot, unless the source is already a known concurrent or synchronized collection.
+When a snapshot is necessary, coordinate with writers while copying the source or use its supported snapshot operation. Calling `ToArray()` alone cannot synchronize access to a mutable collection.
 
 Avoid LINQ extension methods in hot, multithreaded, or parallel-processing paths when an explicit loop provides safer control. LINQ is acceptable in ordinary non-thread-sensitive code when it improves clarity and matches the surrounding implementation.
 

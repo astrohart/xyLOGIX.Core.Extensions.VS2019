@@ -25,24 +25,17 @@ namespace xyLOGIX.Core.Extensions
         [Log(AttributeExclude = true)]
         static EnumerableExtensions() { }
 
-        /// <summary>
-        /// Determines if any of the element(s) of the specified
-        /// <paramref name="collection" /> happen to equal the specified
-        /// <paramref name="value" />.
-        /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Data type of the individual elements of the
-        /// specified <paramref name="collection" />.
-        /// </typeparam>
-        /// <param name="collection">
-        /// (Required.) Collection of values, all of the type,
-        /// <typeparamref name="T" />, that is to be searched.
-        /// </param>
-        /// <param name="value">(Required.) The value that is to be matched.</param>
+        /// <summary>Searches a sequence once and stops at the first match.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="collection">(Required.) The sequence to search.</param>
+        /// <param name="value">(Required.) The value to find, which may be null.</param>
+        /// <remarks>
+        /// The default equality comparer for the element type treats two null
+        /// values as equal.
+        /// </remarks>
         /// <returns>
-        /// <see langword="true" /> if at least one element of the specified
-        /// <paramref name="collection" /> matches the specified <paramref name="value" />;
-        /// <see langword="false" /> otherwise.
+        /// True if a match is found. A missing sequence or a failed search
+        /// returns false.
         /// </returns>
         [Log(AttributeExclude = true)]
         public static bool AnyEqual<T>(this IEnumerable<T> collection, T value)
@@ -52,17 +45,7 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (collection == null) return result;
-                if (collection.ToArray()
-                              .Length <= 0) return result;
-
-                foreach (var element in collection.ToArray())
-                {
-                    if (element == null) return result;
-                    if (!value.Equals(element)) return result;
-
-                    result = true;
-                    break;
-                }
+                result = collection.Contains(value, EqualityComparer<T>.Default);
             }
             catch (Exception ex)
             {
@@ -75,23 +58,20 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>
-        /// Determines whether any of the element(s) of the specified
-        /// <paramref name="collection" /> are equal to any of the specified
-        /// <paramref name="values" />.
-        /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Data type of the individual elements of the
-        /// specified <paramref name="collection" />.
-        /// </typeparam>
-        /// <param name="collection">
-        /// (Required.) Collection of values, all of the type,
-        /// <typeparamref name="T" />, that is to be searched.
+        /// <summary>Searches a sequence once and stops at the first match.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="collection">(Required.) The sequence to search.</param>
+        /// <param name="values">
+        /// (Required.) Candidate values. An empty or missing array
+        /// matches nothing.
         /// </param>
-        /// <param name="values">(Required.) One or more values that are to be matched.</param>
+        /// <remarks>
+        /// The default equality comparer for the element type treats two null
+        /// values as equal.
+        /// </remarks>
         /// <returns>
-        /// <see langword="true" /> if even one match is found;
-        /// <see langword="false" /> otherwise.
+        /// True if a match is found. A missing sequence or a failed search
+        /// returns false.
         /// </returns>
         [Log(AttributeExclude = true)]
         public static bool AnyEqualAnyOf<T>(
@@ -104,15 +84,16 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (collection == null) return result;
-                if (collection.ToArray()
-                              .Length <= 0) return result;
                 if (values == null) return result;
-                if (values.Length <= 0) return result;
-                if (values.Length == 1) return collection.AnyEqual(values[0]);
+                if (values.Length == 0) return result;
+                if (values.Length == 1)
+                {
+                    result = collection.AnyEqual(values[0]);
+                    return result;
+                }
 
                 foreach (var element in collection)
                 {
-                    if (element == null) continue;
                     if (!element.IsAnyOf(values)) continue;
 
                     result = true;
@@ -130,24 +111,17 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>
-        /// Determines if any of the element(s) of the specified
-        /// <paramref name="collection" /> happen to equal the specified
-        /// <paramref name="value" />.
-        /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Data type of the individual elements of the
-        /// specified <paramref name="collection" />.
-        /// </typeparam>
-        /// <param name="collection">
-        /// (Required.) Collection of values, all of the type,
-        /// <typeparamref name="T" />, that is to be searched.
-        /// </param>
-        /// <param name="value">(Required.) The value that is to be matched.</param>
+        /// <summary>Searches a sequence once and stops at the first match.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="collection">(Required.) The sequence to search.</param>
+        /// <param name="value">(Required.) The value to find, which may be null.</param>
+        /// <remarks>
+        /// The default equality comparer for the element type treats two null
+        /// values as equal.
+        /// </remarks>
         /// <returns>
-        /// <see langword="true" /> if at least one element of the specified
-        /// <paramref name="collection" /> matches the specified <paramref name="value" />;
-        /// <see langword="false" /> otherwise.
+        /// True if a match is found. A missing sequence or a failed search
+        /// returns false.
         /// </returns>
         [Log(AttributeExclude = true)]
         public static bool AnyEquals<T>(this IEnumerable<T> collection, T value)
@@ -156,32 +130,21 @@ namespace xyLOGIX.Core.Extensions
             => AnyEqual(collection, value);
 
         /// <summary>
-        /// A more fluent version of the LINQ <c>Except</c> extension method; this
-        /// method takes a <paramref name="source" /> enumerable collection, and filters
-        /// out just the element equalling <paramref name="value" /> from it.
+        /// Skips every occurrence of a single value and preserves the order and
+        /// duplicates of the remaining elements.
         /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Data type of each element of the source
-        /// enumerable collection.
-        /// </typeparam>
-        /// <param name="source">
-        /// (Required.) The enumerable collection from which to filter
-        /// the <paramref name="value" />.
-        /// </param>
-        /// <param name="value">
-        /// (Required.) The value to be removed from the
-        /// <paramref name="source" />.
-        /// </param>
-        /// <returns>
-        /// A sequence containing all elements from the <paramref name="source" />
-        /// , except for any that match the specified <paramref name="value" />. The
-        /// original <paramref name="source" /> is not cloned or modified.
-        /// </returns>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="source">(Required.) The sequence to enumerate.</param>
+        /// <param name="value">(Required.) The value to exclude, which may be null.</param>
+        /// <remarks>
+        /// Each enumeration reads the source once. If a comparison throws, the
+        /// method logs the failure and keeps that element.
+        /// </remarks>
+        /// <returns>A deferred sequence. A missing source yields no elements.</returns>
         [DebuggerStepThrough, Log(AttributeExclude = true)]
         public static IEnumerable<T> Except<T>(this IEnumerable<T> source, T value)
         {
             if (source == null) yield break;
-            if (!source.Any()) yield break;
 
             foreach (var element in source)
             {
@@ -189,20 +152,17 @@ namespace xyLOGIX.Core.Extensions
 
                 try
                 {
-                    // Check if element equals the specified value
-                    shouldYield = !element.Equals(value);
+                    shouldYield = !EqualityComparer<T>.Default.Equals(element, value);
                 }
                 catch (Exception ex)
                 {
-                    // Log and decide whether to skip or include the element in case of error
+                    // dump all the exception info to the log
                     DebugUtils.LogException(ex);
-                    shouldYield = true; // Default behavior: don't filter out on exception
+
+                    shouldYield = true;
                 }
 
-                if (shouldYield)
-                {
-                    yield return element;
-                }
+                if (shouldYield) yield return element;
             }
         }
 

@@ -20,72 +20,68 @@ xyLOGIX.Core.Extensions.Providers.Interfaces
 
 ##### Summary
 
-Defines the publicly-exposed methods and properties of a provider of
-associations between controls and the form(s) that contain them.
+Tracks live parent forms by control identity. Call each operation on
+the control's UI thread, including before handle creation.
+
+##### Remarks
+
+Closing a form, destroying a handle, disposing a control or detaching
+a subtree ends its registrations. Register the child again after attaching it
+to a new tree.
 
 <a name='M-xyLOGIX-Core-Extensions-Providers-Interfaces-IControlFormAssociationProvider-Add-System-Windows-Forms-Control-'></a>
 ### Add(control) `method`
 
 ##### Summary
 
-Adds an association between the specified `control`
-and the specified `form`.
+Registers the control with its current form on the UI thread.
+Repeating the call refreshes a moved control without duplicating event
+handlers.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) A
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') for whom an association should be
-created between it and its containing
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form'). |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The child to register. A missing, detached or
+closing control cannot be registered. |
 
 <a name='M-xyLOGIX-Core-Extensions-Providers-Interfaces-IControlFormAssociationProvider-GetFormFor-System-Windows-Forms-Control-'></a>
 ### GetFormFor(control) `method`
 
 ##### Summary
 
-Given a reference to an instance of
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control'), tries to lookup the
-corresponding parent [Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that contains
-the control in our dictionary.
+Checks an existing registration on the UI thread. Moving a container
+can change the form of every registered child inside it.
 
 ##### Returns
 
-If found, a reference to the instance of
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form') that contains the specified
-`control`, or `null` if no such form was
-found.
+The current live form, or `null` if the registration
+or form is unavailable.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) An instance of
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') for whom the containing form is
-to be obtained. |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The child whose registration to check. |
 
 <a name='M-xyLOGIX-Core-Extensions-Providers-Interfaces-IControlFormAssociationProvider-Remove-System-Windows-Forms-Control-'></a>
 ### Remove(control) `method`
 
 ##### Summary
 
-Removes the specified `control` and the
-corresponding association to its containing
-[Form](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Form 'System.Windows.Forms.Form').
+Removes a child's registration on its UI thread. The last child using
+a container also releases its event handlers.
 
 ##### Returns
 
-`true` if the specified operation(s) have completed
-successfully; `false` otherwise.
+`true` if this call removed a registration. Repeating
+the call returns `false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Required.) Reference to an instance of
-[Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') that refers to the control that
-is to be removed. |
+| control | [System.Windows.Forms.Control](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.Control 'System.Windows.Forms.Control') | (Optional.) The previously registered control. |
 
 <a name='T-xyLOGIX-Core-Extensions-Providers-Interfaces-Properties-Resources'></a>
 ## Resources `type`

@@ -19,8 +19,9 @@ namespace xyLOGIX.Core.Extensions
     public static class ControlExtensions
     {
         /// <summary>
-        /// Associates a control with the thread that actually received its
-        /// callback. A weak key lets the control and its entry be collected together.
+        /// Records an owner established by a dispatch or an explicit capture with
+        /// a live handle. The weak key lets the control and its entry be collected
+        /// together.
         /// </summary>
         private static readonly ConditionalWeakTable<ISynchronizeInvoke, Thread> _owners =
             new ConditionalWeakTable<ISynchronizeInvoke, Thread>();
@@ -86,8 +87,8 @@ namespace xyLOGIX.Core.Extensions
         /// </returns>
         /// <remarks>
         /// A handle can disappear and reappear between two reads of
-        /// <c>InvokeRequired</c>. Only a callback received through the control's
-        /// dispatcher establishes its owner.
+        /// <c>InvokeRequired</c>. A dispatch or an explicit capture with a live handle
+        /// establishes the owner. A lifetime check alone does not.
         /// </remarks>
         [Log(AttributeExclude = true)]
         internal static bool CanRunInline([NotLogged] this ISynchronizeInvoke target)
@@ -131,8 +132,9 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Looks up the registered parent or finds the containing form on the
-        /// control's UI thread.
+        /// Looks up the current registered parent or finds the containing form on
+        /// the control's UI thread. A closing form is unavailable even if it still
+        /// contains the control.
         /// </summary>
         /// <param name="control">(Optional.) The child whose containing form is needed.</param>
         /// <returns>
@@ -147,8 +149,12 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                result = control.InvokeIfRequired(()
-                    => ControlFormAssociationProvider.GetFormFor(control) ?? control.FindForm()
+                result = control.InvokeIfRequired(() =>
+                    {
+                        var parent = ControlFormAssociationProvider.GetFormFor(control) ??
+                                     control.FindForm();
+                        return parent.IsUsable() ? parent : null;
+                    }
                 );
             }
             catch (Exception ex)
@@ -157,6 +163,36 @@ namespace xyLOGIX.Core.Extensions
                 DebugUtils.LogException(ex);
             }
 
+            return result;
+        }
+
+        /// <summary>
+        /// Checks whether the current dispatcher or a previously verified owner
+        /// identifies another UI thread.
+        /// </summary>
+        /// <param name="target">
+        /// (Optional.) The control or form contract to check before
+        /// reading its lifetime flags.
+        /// </param>
+        /// <remarks>
+        /// The owner can remain known during handle recreation. Before a handle
+        /// exists or a dispatch succeeds, the caller must already know which thread owns
+        /// the target.
+        /// </remarks>
+        /// <returns>
+        /// <see langword="true" /> when a thread mismatch is known. A missing
+        /// target or an unknown owner returns <see langword="false" />.
+        /// </returns>
+        [Log(AttributeExclude = true)]
+        internal static bool HasDifferentOwner([NotLogged] this ISynchronizeInvoke target)
+        {
+            var result = false;
+            if (target == null) return result;
+
+            result = true;
+            if (target.InvokeRequired) return result;
+
+            result = _owners.TryGetValue(target, out var owner) && owner != Thread.CurrentThread;
             return result;
         }
 
@@ -253,9 +289,13 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (!control.TryInvokeOnUIThread(
-                        () => !CanRunMessage(control) || !ControlFormAssociationProvider
-                                                          .GetFormFor(control)
-                                                          .IsUsable(), out var unavailable
+                        () =>
+                        {
+                            if (!CanRunMessage(control)) return true;
+
+                            var parent = ControlFormAssociationProvider.GetFormFor(control);
+                            return !parent.IsUsable();
+                        }, out var unavailable
                     )) return result;
 
                 result = unavailable;
@@ -334,8 +374,9 @@ namespace xyLOGIX.Core.Extensions
         /// </param>
         /// <param name="requiresMarshaling">
         /// (Output.) Receives <see langword="true" />
-        /// when Windows Forms or a previous dispatch identifies a different owner thread.
-        /// Otherwise, receives <see langword="false" />, including for a missing control.
+        /// when Windows Forms, a previous dispatch or an explicit owner capture identifies
+        /// another thread. Otherwise, receives <see langword="false" />, including for a
+        /// missing control.
         /// </param>
         /// <remarks>
         /// This check never dispatches or creates a handle. During handle
@@ -362,12 +403,8 @@ namespace xyLOGIX.Core.Extensions
             requiresMarshaling = false;
             if (control == null) return result;
 
-            requiresMarshaling = true;
-            if (control.InvokeRequired) return result;
-            if (_owners.TryGetValue(control, out var owner) && owner != Thread.CurrentThread)
-                return result;
-
-            requiresMarshaling = false;
+            requiresMarshaling = control.HasDifferentOwner();
+            if (requiresMarshaling) return result;
             if (requireHandle && !control.IsHandleCreated) return result;
 
             result = !control.IsUnavailableOnOwnerThread();
@@ -424,6 +461,58 @@ namespace xyLOGIX.Core.Extensions
             if (!(target is Control) && !(target is IControl)) return;
 
             _owners.GetValue(target, key => Thread.CurrentThread);
+        }
+
+        /// <summary>
+        /// Checks a control at attachment and remembers its UI thread if a native
+        /// handle is available.
+        /// </summary>
+        /// <param name="control">
+        /// (Optional.) The
+        /// <see cref="T:System.Windows.Forms.Control" /> being attached on its owning
+        /// thread.
+        /// </param>
+        /// <param name="requiresMarshaling">
+        /// (Output.) Receives <see langword="true" />
+        /// when a different owner is detected. Otherwise, receives
+        /// <see langword="false" />.
+        /// </param>
+        /// <remarks>
+        /// Call this method only on the UI thread. It never dispatches or creates
+        /// a window. A known owner remains available between handles. Before the first
+        /// handle, the caller supplies the ownership guarantee and the check leaves the
+        /// cache alone.
+        /// <para />
+        /// Use <c>IsUsable</c> for ordinary lifetime checks. A successful lifetime check
+        /// alone must never teach the dispatcher which thread owns the control.
+        /// </remarks>
+        /// <returns>
+        /// <see langword="true" /> if attachment can proceed. A null, closing or
+        /// disposed control, or a known thread mismatch, returns <see langword="false" />.
+        /// </returns>
+        [Log(AttributeExclude = true)]
+        public static bool TryCaptureOwner(
+            [NotLogged] this Control control,
+            [NotLogged] out bool requiresMarshaling
+        )
+        {
+            var result = control.IsUsable(false, out requiresMarshaling);
+            if (!result) return result;
+            if (!control.IsHandleCreated) return result;
+
+            // Check the thread while a handle exists. A disappearing handle cannot establish
+            // ownership.
+            result = false;
+            requiresMarshaling = control.InvokeRequired;
+            if (requiresMarshaling) return result;
+
+            result = true;
+            if (!control.IsHandleCreated) return result;
+
+            var owner = _owners.GetValue(control, key => Thread.CurrentThread);
+            requiresMarshaling = owner != Thread.CurrentThread;
+            result = !requiresMarshaling;
+            return result;
         }
 
         /// <summary>

@@ -312,7 +312,7 @@ Use the provider contract to find the parent form without coupling callers to th
 | `xyLOGIX.Core.Extensions.Providers` | Implements provider contracts, including singleton-style provider implementations. |
 | `xyLOGIX.Core.Extensions.Providers.Factories` | Exposes fluent factory accessors such as `GetControlFormAssociationProvider.SoleInstance()`. |
 
-`ControlFormAssociationProvider` records controls and their parent forms. It listens for `HandleDestroyed` on controls and `FormClosed` on forms so it can remove stale associations.
+`ControlFormAssociationProvider` tracks each control by reference, so two value-equal controls can belong to different forms. It refreshes descendant associations when a container moves and drops obsolete subscriptions on removal, disposal, handle loss or form closure. After detaching and reattaching an entire subtree, call `AssociateWithParentForm` again on its UI thread.
 
 [Back to TOC](#contents)
 
@@ -480,7 +480,7 @@ General expectations:
 
 Avoid materializing collections unless it is necessary for correctness, performance, or thread safety.
 
-Do not iterate an `IEnumerable<T>` more than once needlessly. When a thread-safe snapshot is required, materialize with `ToArray()` and iterate the snapshot unless the source is already a known concurrent or synchronized collection.
+Avoid reading an `IEnumerable<T>` twice. When a snapshot is necessary, coordinate with writers during the copy or use the collection's supported snapshot operation. Calling `ToArray()` alone cannot synchronize access to a mutable collection.
 
 Avoid LINQ extension methods in hot, multithreaded, or parallel-processing paths when an explicit loop provides safer control. LINQ is acceptable in ordinary non-thread-sensitive code when it improves clarity and matches the surrounding implementation.
 
@@ -601,12 +601,15 @@ Representative methods include:
 |---|---|
 | `IsNullOrEmpty<T>` | Checks an `ICollection<T>` for null or zero items. |
 | `ForEach<T>` | Iterates a sequence and applies an action. |
+| `AnyAre<T>` | Tests non-null elements until a predicate matches. It snapshots an `ICollection<T>` and reads other sequences once. |
 | `AddMultiple<T>` | Adds a parameter array of items to a collection. |
 | `FindIndex<T>` | Looks for a match in a list. |
 | `AddRange<T>` | Adds multiple elements to a list or set. |
 | `AddDistinct<K, V>` | Adds a dictionary entry if its key is absent. |
 
-When a later element could match, use `Enumerable.Any` with a predicate. The current `AnyEqual<T>` checks only the first element, and `AnyEqualAnyOf<T>` delegates to it when given one candidate.
+`AnyEqual<T>` and `AnyEqualAnyOf<T>` stop at the first match, even when it occurs late in the sequence. They use the default equality comparer, including for null elements. The single-value `Except<T>` overload filters as the caller enumerates. It preserves the order and duplicates of the remaining items.
+
+For an `IList<T>`, `RemoveRange(index, count)` removes consecutive elements starting at `index`. Adding a list to itself with `AddRange` uses the original contents once.
 
 [Back to TOC](#contents)
 
@@ -621,11 +624,12 @@ Representative methods include:
 | Method | Purpose |
 |---|---|
 | `AsDecimal` | Converts a `double` to a `decimal` safely. |
+| `FloorOf` | Applies a lower bound. For example, `(-3).FloorOf(0)` returns 0 and `(5).FloorOf(0)` returns 5. |
 | `IsZero` | Checks whether a numeric value is zero. |
 | `IsPositive` | Checks whether a numeric value is positive. |
 | `IsNegative` | Checks whether a numeric value is negative. |
-| `IsNegative` | Checks whether a number is negative. |
-| `IsBetween` | Checks whether an `int` lies strictly between two bounds. |
+| `IsBetween` | Excludes both endpoints. Equal or reversed bounds yield `false`. |
+| `IsIncludedInRange` | Includes both endpoints, so an interval with equal bounds accepts that single value. Reversed bounds yield `false`. |
 | `IsNonzero` | Checks whether the supplied number differs from zero. |
 
 [Back to TOC](#contents)
@@ -652,7 +656,8 @@ Choose a check based on what the caller is about to do. A `Form` is an `ICompone
 | `control.IsNullOrDisposed()` | You need a lifetime check. A null, disposing, disposed or inaccessible control returns `true`. The check can marshal to the owner. |
 | `control.IsUsable()` | A layout or paint operation should proceed immediately on the current UI thread. The check rejects a required thread switch and does not require a handle. |
 | `control.IsUsable(requireHandle: true)` | You already run on the owner thread and need an existing handle to translate coordinates. This check never dispatches or creates a window. |
-| `control.IsUsable(false, out var requiresMarshaling)` | You need to distinguish a known thread mismatch from other reasons to skip the operation. The output is `true` if Windows Forms or a previous dispatch identifies a different owner. |
+| `control.IsUsable(false, out var requiresMarshaling)` | You need to distinguish a known thread mismatch from other reasons to skip the operation. The output is `true` if Windows Forms, a previous dispatch or explicit owner capture identifies a different owner. |
+| `control.TryCaptureOwner(out var requiresMarshaling)` | You are attaching a UI service on the owning thread. This records the owner when the control has a handle, without creating a window or dispatching. Before the first handle, success allows attachment but records no owner. |
 | `control.IsUsableWithHandle()` | You need to verify that the current thread owns a live window. The first check can dispatch synchronously to establish ownership. |
 | `control.InvokeIfRequired(...)` | You need to perform work on the owner thread. Both overloads check lifetime inside the dispatched operation. |
 | `form.DoIfNotDisposed(...)` | You can defer work on an `IForm`. Even a first call from the UI thread can be queued. A verified owner with a handle can run the action immediately. The action checks lifetime at execution time. |
@@ -661,14 +666,14 @@ A lifetime result describes one instant. A form can close between a worker's che
 
 If a control has no handle, an ancestor can still provide a route to its owning thread. When no route exists, `InvokeRequired` can be `false` even on a worker thread. Recreating a handle can also change the answer between reads. Use `IsUsable` for immediate work on the known UI thread. When you need the reason for a failed check, read `requiresMarshaling` from the same call. A value of `false` alone cannot establish ownership before the first handle or dispatch. Use `InvokeIfRequired` to run work from a worker thread.
 
-The extensions remember which thread received a dispatched callback. They keep that association by control identity across handle recreation and release it when the control is collected. Avoid holding a lock the UI thread needs while making a synchronous call.
+The extensions remember the thread identified by a dispatched callback or explicit capture with a live handle. They keep that association by control identity across handle recreation and release it when the control is collected. Avoid holding a lock the UI thread needs while making a synchronous call.
 
 A failed lifetime query means to skip the operation. It does not prove that the control was disposed. `DoIfDisposed` can run for a null reference, but skips a live form or an inspection it cannot safely dispatch.
 
 | Class | Other entry points |
 | --- | --- |
 | `ControlExtensions` | Associate a control with a form and look up its parent form. |
-| `FormExtensions` | Center a form, show a dialog or position a form on the primary monitor. |
+| `FormExtensions` | On the UI thread, `CenterForm(screen)` includes the working area's origin and leaves `StartPosition` set to `Manual` so the form opens on the requested display. `ShowOnPrimaryMonitor()` selects the primary display. |
 | `TextBoxExtensions` | Set a cue banner. |
 | `ComboBoxExtensions` | Bind enum values or select the first item. |
 | `CheckedListBoxExtensions` | Inspect checked items and check items by name. |
@@ -687,7 +692,7 @@ A failed lifetime query means to skip the operation. It does not prove that the 
 | `Calculate` | `xyLOGIX.Core.Extensions` | Calculates deltas, fractional changes, and percent changes. |
 | `Transform` | `xyLOGIX.Core.Extensions` | Converts PascalCase or CamelCase text to readable phrases. |
 | `DynamicPrefer` | `xyLOGIX.Core.Extensions.Dynamic` | Provides prefer-over-null semantics for `dynamic` values. |
-| `ControlFormAssociationProvider` | `xyLOGIX.Core.Extensions.Providers` | Records control-to-form associations and removes them during handle destruction or form closure. |
+| `ControlFormAssociationProvider` | `xyLOGIX.Core.Extensions.Providers` | Tracks control-to-form associations as the control tree changes. |
 | `GetControlFormAssociationProvider` | `xyLOGIX.Core.Extensions.Providers.Factories` | Returns the provider singleton through the factory layer. |
 
 [Back to TOC](#contents)

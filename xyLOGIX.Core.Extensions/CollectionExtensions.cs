@@ -68,46 +68,18 @@ namespace xyLOGIX.Core.Extensions
             }
         }
 
-        /// <summary>
-        /// Determines whether the <paramref name="predicate" /> returns
-        /// <see langword="true" /> for any of the specified <paramref name="values" />.
-        /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Data type of each element of the
-        /// <paramref name="values" /> collection.
-        /// </typeparam>
-        /// <param name="values">
-        /// (Required.) Collection of objects, each of whose elements
-        /// are to be passed to the specified <paramref name="predicate" /> until either it
-        /// returns <see langword="true" />, or if the entire collection is enumerated.
-        /// </param>
-        /// <param name="predicate">
-        /// (Required.) Predicate that tests each value in the
-        /// <paramref name="values" /> collection.
-        /// </param>
+        /// <summary>Tests non-null elements in order and stops at the first match.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="values">(Required.) The sequence to search.</param>
+        /// <param name="predicate">(Required.) The test to apply to each non-null element.</param>
         /// <remarks>
-        /// This method can make no guarantee about the order in which it
-        /// evaluates the <paramref name="predicate" /> on the elements of the
-        /// <paramref name="values" /> collection.
-        /// <para />
-        /// This method enumerates the entire <paramref name="values" /> collection twice;
-        /// once to determine if it contains any elements, and the other to test each
-        /// element with the specified <paramref name="predicate" />.
-        /// <para />
-        /// If you do not want that, then use the LINQ <c>Any</c> method on the
-        /// <paramref name="values" /> collection instead.
-        /// <para />
-        /// The approach of this method is designed to make it an asset where thread-safety
-        /// is more important than performance.
-        /// <para />
-        /// Iteration of the <paramref name="values" /> collection stops the moment that
-        /// either the <paramref name="predicate" /> returns <see langword="true" />, or if
-        /// the end of the <paramref name="values" /> collection is reached.
+        /// The method copies a collection once before running user code so the
+        /// predicate can change that collection. Other sequences are read once as needed.
+        /// Synchronize concurrent writes while copying or enumerating.
         /// </remarks>
         /// <returns>
-        /// <see langword="true" /> if any of the <paramref name="values" />
-        /// matches the supplied <paramref name="predicate" />; <see langword="false" />
-        /// otheriwse.
+        /// True if an element passes the test. Missing inputs, an empty sequence
+        /// or a failed search return false.
         /// </returns>
         public static bool AnyAre<T>(this IEnumerable<T> values, Func<T, bool> predicate)
         {
@@ -116,10 +88,10 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (values == null) return result;
-                if (values.ToArray()
-                          .Length <= 0) return result;
+                if (predicate == null) return result;
 
-                foreach (var value in values.ToArray())
+                var candidates = values is ICollection<T> ? values.ToArray() : values;
+                foreach (var value in candidates)
                 {
                     if (value == null) continue;
                     if (!predicate(value)) continue;
@@ -139,25 +111,13 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>
-        /// Determines whether the specified <paramref name="collection" />
-        /// contains zero elements.
-        /// </summary>
-        /// <typeparam name="T">(Required.) Data type of the collection's elements.</typeparam>
-        /// <param name="collection">
-        /// (Required.) Reference to an instance of an object that
-        /// implements the <see cref="T:System.Collections.Generic.ICollection`1" />
-        /// interface.
-        /// </param>
+        /// <summary>Checks whether a collection has any elements without copying it.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="collection">(Optional.) The collection to inspect.</param>
         /// <returns>
-        /// <see langword="true" /> if the specified
-        /// <paramref name="collection" /> contains zero elements; <see langword="false" />
-        /// otherwise.
+        /// True for a missing or empty collection, or if its count cannot be
+        /// read.
         /// </returns>
-        /// <remarks>
-        /// If this method is passed a <see langword="null" /> reference, then the
-        /// method also returns <see langword="false" />.
-        /// </remarks>
         public static bool IsEmpty<T>(this ICollection<T> collection)
         {
             var result = true;
@@ -166,8 +126,7 @@ namespace xyLOGIX.Core.Extensions
             {
                 if (collection == null) return result;
 
-                result = collection.ToArray()
-                                   .Length <= 0;
+                result = collection.Count == 0;
             }
             catch (Exception ex)
             {

@@ -652,13 +652,14 @@ Choose a check based on what the caller is about to do. A `Form` is an `ICompone
 | `control.IsNullOrDisposed()` | You need a lifetime check. A null, disposing, disposed or inaccessible control returns `true`. The check can marshal to the owner. |
 | `control.IsUsable()` | A layout or paint operation should proceed immediately on the current UI thread. The check rejects a required thread switch and does not require a handle. |
 | `control.IsUsable(requireHandle: true)` | You already run on the owner thread and need an existing handle to translate coordinates. This check never dispatches or creates a window. |
+| `control.IsUsable(false, out var requiresMarshaling)` | You need to distinguish a known thread mismatch from other reasons to skip the operation. The output is `true` if Windows Forms or a previous dispatch identifies a different owner. |
 | `control.IsUsableWithHandle()` | You need to verify that the current thread owns a live window. The first check can dispatch synchronously to establish ownership. |
 | `control.InvokeIfRequired(...)` | You need to perform work on the owner thread. Both overloads check lifetime inside the dispatched operation. |
 | `form.DoIfNotDisposed(...)` | You can defer work on an `IForm`. Even a first call from the UI thread can be queued. A verified owner with a handle can run the action immediately. The action checks lifetime at execution time. |
 
 A lifetime result describes one instant. A form can close between a worker's check and the next line. Put the entire update inside the callback. The synchronous helper separates failure to dispatch from a valid `false` returned by the lifetime check.
 
-If a control has no handle, an ancestor can still provide a route to its owning thread. When no route exists, `InvokeRequired` can be `false` even on a worker thread. Recreating a handle can also change the answer between reads. Use either `IsUsable` overload only on the known UI thread.
+If a control has no handle, an ancestor can still provide a route to its owning thread. When no route exists, `InvokeRequired` can be `false` even on a worker thread. Recreating a handle can also change the answer between reads. Use `IsUsable` for immediate work on the known UI thread. When you need the reason for a failed check, read `requiresMarshaling` from the same call. A value of `false` alone cannot establish ownership before the first handle or dispatch. Use `InvokeIfRequired` to run work from a worker thread.
 
 The extensions remember which thread received a dispatched callback. They keep that association by control identity across handle recreation and release it when the control is collected. Avoid holding a lock the UI thread needs while making a synchronous call.
 

@@ -3,7 +3,6 @@ using PostSharp.Patterns.Threading;
 using System;
 using System.ComponentModel;
 using System.Drawing;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using xyLOGIX.Core.Debug;
@@ -28,6 +27,31 @@ namespace xyLOGIX.Core.Extensions
         [Log(AttributeExclude = true)]
         static FormExtensions() { }
 
+        /// <summary>
+        /// Checks whether the caller can position the form before or after its
+        /// first handle is created.
+        /// </summary>
+        /// <param name="form">(Optional.) The form to position on its owner thread.</param>
+        /// <returns>
+        /// True when the form is available and no thread switch is required. The
+        /// caller must supply the owner thread before any handle or owner is known.
+        /// </returns>
+        private static bool CanPosition([NotLogged] IForm form)
+        {
+            var result = false;
+            if (form == null) return result;
+            if (form is Control control)
+            {
+                result = control.IsUsable();
+                return result;
+            }
+
+            if (form.HasDifferentOwner()) return result;
+
+            result = !form.IsUnavailableOnOwnerThread();
+            return result;
+        }
+
         /// <summary>Centers this form on the specified <paramref name="parent" /> form.</summary>
         /// <param name="child">
         /// (Required.) Reference to an instance of an object that
@@ -42,8 +66,8 @@ namespace xyLOGIX.Core.Extensions
         /// </param>
         public static void CenterForm([NotLogged] this IForm child, [NotLogged] IForm parent)
         {
-            if (child == null || child.IsDisposed) return;
-            if (parent == null || parent.IsDisposed) return;
+            if (!CanPosition(child)) return;
+            if (!CanPosition(parent)) return;
 
             child.StartPosition = FormStartPosition.Manual;
             child.Location = new Point(
@@ -53,24 +77,18 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Positions a form using the working-area dimensions of the supplied
-        /// screen.
+        /// Centers a form within the working area of the specified monitor,
+        /// including monitors left of or above the primary display.
         /// </summary>
-        /// <param name="form">
-        /// (Optional.) A live form on its owning thread. Missing and
-        /// disposed forms are ignored.
-        /// </param>
-        /// <param name="screen">
-        /// (Required.) The screen whose working area supplies the
-        /// dimensions.
-        /// </param>
+        /// <param name="form">(Optional.) A live form on its owning thread.</param>
+        /// <param name="screen">(Required.) The monitor on which to position the form.</param>
         /// <remarks>
-        /// This method changes the start position to <c>CenterScreen</c>. Call it
-        /// on the UI thread.
+        /// Call this method on the owning UI thread. The start mode stays
+        /// <c>Manual</c> so showing the form preserves its coordinates.
         /// </remarks>
         public static void CenterForm(this IForm form, Screen screen)
         {
-            if (form == null || form.IsDisposed) return;
+            if (!CanPosition(form)) return;
 
             if (screen == null)
 
@@ -79,13 +97,11 @@ namespace xyLOGIX.Core.Extensions
 
             form.StartPosition = FormStartPosition.Manual;
 
-            var bounds = screen.WorkingArea;
             form.SetBounds(
-                (bounds.Width - form.Width) / 2, (bounds.Height - form.Height) / 2, form.Width,
+                screen.WorkingArea.Left + (screen.WorkingArea.Width - form.Width) / 2,
+                screen.WorkingArea.Top + (screen.WorkingArea.Height - form.Height) / 2, form.Width,
                 form.Height
             );
-
-            form.StartPosition = FormStartPosition.CenterScreen;
         }
 
         /// <summary>
@@ -156,7 +172,7 @@ namespace xyLOGIX.Core.Extensions
                         (Action)(() =>
                         {
                             form.RecordDispatchThread();
-                            OnRunIfLive();
+                            RunIfLive(form, message);
                         })
                     );
                     return;
@@ -177,15 +193,7 @@ namespace xyLOGIX.Core.Extensions
                 return;
             }
 
-            OnRunIfLive();
-            return;
-
-            void OnRunIfLive()
-            {
-                if (form.IsUnavailableOnOwnerThread()) return;
-
-                message();
-            }
+            RunIfLive(form, message);
         }
 
         /// <summary>
@@ -206,6 +214,22 @@ namespace xyLOGIX.Core.Extensions
         {
             var result = ComponentExtensions.IsNullOrDisposed(form);
             return result;
+        }
+
+        /// <summary>
+        /// Checks the form again on its owner thread just before running the
+        /// callback.
+        /// </summary>
+        /// <param name="form">(Required.) The form that owns the callback.</param>
+        /// <param name="message">
+        /// (Required.) The action to run while the form remains
+        /// available.
+        /// </param>
+        private static void RunIfLive([NotLogged] IForm form, [NotLogged] Action message)
+        {
+            if (form.IsUnavailableOnOwnerThread()) return;
+
+            message();
         }
 
         /// <summary>Yields once before showing the modal dialog with the supplied owner.</summary>
@@ -245,25 +269,15 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Positions the form using the dimensions of the first screen in
-        /// <c>Screen.AllScreens</c>.
+        /// Centers the form in the primary monitor’s working area without opening
+        /// it.
         /// </summary>
         /// <param name="form">(Required.) The form to position on its owning UI thread.</param>
         public static void ShowOnPrimaryMonitor([NotLogged] this IForm form)
         {
             if (form == null) throw new ArgumentNullException(nameof(form));
 
-            form.StartPosition = FormStartPosition.Manual;
-
-            var bounds = Screen.AllScreens.First()
-                               .WorkingArea;
-
-            form.SetBounds(
-                (bounds.Width - form.Width) / 2, (bounds.Height - form.Height) / 2, form.Width,
-                form.Height
-            );
-
-            form.StartPosition = FormStartPosition.CenterScreen;
+            form.CenterForm(Screen.PrimaryScreen);
         }
     }
 }

@@ -13,14 +13,33 @@ namespace xyLOGIX.Core.Extensions
     /// <summary>Helper methods for manipulating windows forms.</summary>
     public static class FormExtensions
     {
-        /// <summary>Initializes <see langword="static" /> data or performs actions that need to be performed once only for the <see cref="T:xyLOGIX.Core.Extensions.FormExtensions" /> class.</summary>
-        /// <remarks>This constructor is called automatically prior to the first instance being created or before any <see langword="static" /> members are referenced. <para /> We've decorated this constructor with the <c>[Log(AttributeExclude = true)]</c> attribute in order to simplify the logging output.</remarks>
+        /// <summary>
+        /// Initializes <see langword="static" /> data or performs actions that
+        /// need to be performed once only for the
+        /// <see cref="T:xyLOGIX.Core.Extensions.FormExtensions" /> class.
+        /// </summary>
+        /// <remarks>
+        /// This constructor is called automatically prior to the first instance
+        /// being created or before any <see langword="static" /> members are referenced.
+        /// <para />
+        /// We've decorated this constructor with the <c>[Log(AttributeExclude = true)]</c>
+        /// attribute in order to simplify the logging output.
+        /// </remarks>
         [Log(AttributeExclude = true)]
         static FormExtensions() { }
 
         /// <summary>Centers this form on the specified <paramref name="parent" /> form.</summary>
-        /// <param name="child">(Required.) Reference to an instance of an object that implements the <see cref="T:xyLOGIX.Core.Extensions.IForm" /> interface that represents the <c>Child Form</c>; i.e., the form that is to be centered with respect to the specified <paramref name="parent" /> form.</param>
-        /// <param name="parent">(Required.) Reference to an instance of an object that implements the <see cref="T:xyLOGIX.Core.Extensions.IForm" /> interface that represents the parent form.</param>
+        /// <param name="child">
+        /// (Required.) Reference to an instance of an object that
+        /// implements the <see cref="T:xyLOGIX.Core.Extensions.IForm" /> interface that
+        /// represents the <c>Child Form</c>; i.e., the form that is to be centered with
+        /// respect to the specified <paramref name="parent" /> form.
+        /// </param>
+        /// <param name="parent">
+        /// (Required.) Reference to an instance of an object that
+        /// implements the <see cref="T:xyLOGIX.Core.Extensions.IForm" /> interface that
+        /// represents the parent form.
+        /// </param>
         public static void CenterForm([NotLogged] this IForm child, [NotLogged] IForm parent)
         {
             if (child == null || child.IsDisposed) return;
@@ -33,10 +52,22 @@ namespace xyLOGIX.Core.Extensions
             );
         }
 
-        /// <summary>Positions a form using the working-area dimensions of the supplied screen.</summary>
-        /// <param name="form">(Optional.) A live form on its owning thread. Missing and disposed forms are ignored.</param>
-        /// <param name="screen">(Required.) The screen whose working area supplies the dimensions.</param>
-        /// <remarks>This method changes the start position to <c>CenterScreen</c>. Call it on the UI thread.</remarks>
+        /// <summary>
+        /// Positions a form using the working-area dimensions of the supplied
+        /// screen.
+        /// </summary>
+        /// <param name="form">
+        /// (Optional.) A live form on its owning thread. Missing and
+        /// disposed forms are ignored.
+        /// </param>
+        /// <param name="screen">
+        /// (Required.) The screen whose working area supplies the
+        /// dimensions.
+        /// </param>
+        /// <remarks>
+        /// This method changes the start position to <c>CenterScreen</c>. Call it
+        /// on the UI thread.
+        /// </remarks>
         public static void CenterForm(this IForm form, Screen screen)
         {
             if (form == null || form.IsDisposed) return;
@@ -57,10 +88,23 @@ namespace xyLOGIX.Core.Extensions
             form.StartPosition = FormStartPosition.CenterScreen;
         }
 
-        /// <summary>Runs cleanup for a missing form or when its owner confirms that disposal has completed.</summary>
-        /// <param name="form">(Optional.) The form to inspect. A missing form needs no UI dispatch.</param>
-        /// <param name="message">(Optional.) Cleanup that does not access a disposed window.</param>
-        /// <remarks>Without a dispatch target the method cannot distinguish a disposed form from one awaiting its first handle. Use the form's disposal event for guaranteed cleanup.</remarks>
+        /// <summary>
+        /// Runs cleanup for a missing form or when its owner confirms that
+        /// disposal has completed.
+        /// </summary>
+        /// <param name="form">
+        /// (Optional.) The form to inspect. A missing form needs no UI
+        /// dispatch.
+        /// </param>
+        /// <param name="message">
+        /// (Optional.) Cleanup that does not access a disposed
+        /// window.
+        /// </param>
+        /// <remarks>
+        /// Without a dispatch target the method cannot distinguish a disposed
+        /// form from one awaiting its first handle. Use the form's disposal event for
+        /// guaranteed cleanup.
+        /// </remarks>
         [Yielder]
         public static void DoIfDisposed([NotLogged] this IForm form, [NotLogged] Action message)
         {
@@ -78,25 +122,31 @@ namespace xyLOGIX.Core.Extensions
                     if (result) message();
 
                     return result;
-                }, out bool _
+                }, out _
             );
         }
 
-        /// <summary>Runs work immediately on a verified owner with a handle. Otherwise queues it and returns without waiting.</summary>
-        /// <param name="form">(Optional.) The target form. The action is skipped if the owner is unavailable.</param>
-        /// <param name="message">(Optional.) Work to perform only if the form is still live when the callback runs.</param>
-        /// <remarks>The first call can be deferred even on the UI thread. The queued callback verifies the form is still live before running the action. Use <c>InvokeIfRequired</c> if the caller must wait for completion.</remarks>
+        /// <summary>
+        /// Runs work immediately on a verified owner with a handle. Otherwise
+        /// queues it and returns without waiting.
+        /// </summary>
+        /// <param name="form">
+        /// (Optional.) The target form. The action is skipped if the
+        /// owner is unavailable.
+        /// </param>
+        /// <param name="message">
+        /// (Optional.) Work to perform only if the form is still
+        /// live when the callback runs.
+        /// </param>
+        /// <remarks>
+        /// The first call can be deferred even on the UI thread. The queued
+        /// callback verifies the form is still live before running the action. Use
+        /// <c>InvokeIfRequired</c> if the caller must wait for completion.
+        /// </remarks>
         [Yielder]
         public static void DoIfNotDisposed([NotLogged] this IForm form, [NotLogged] Action message)
         {
             if (form == null || message == null) return;
-
-            Action runIfLive = () =>
-            {
-                if (form.IsUnavailableOnOwnerThread()) return;
-
-                message();
-            };
 
             try
             {
@@ -106,7 +156,7 @@ namespace xyLOGIX.Core.Extensions
                         (Action)(() =>
                         {
                             form.RecordDispatchThread();
-                            runIfLive();
+                            OnRunIfLive();
                         })
                     );
                     return;
@@ -127,13 +177,30 @@ namespace xyLOGIX.Core.Extensions
                 return;
             }
 
-            runIfLive();
+            OnRunIfLive();
+            return;
+
+            void OnRunIfLive()
+            {
+                if (form.IsUnavailableOnOwnerThread()) return;
+
+                message();
+            }
         }
 
-        /// <summary>Checks an interface-typed form through the same owner-thread lifetime query as a Windows Forms control.</summary>
+        /// <summary>
+        /// Checks an interface-typed form through the same owner-thread lifetime
+        /// query as a Windows Forms control.
+        /// </summary>
         /// <param name="form">(Optional.) The form to inspect.</param>
-        /// <returns><see langword="true" /> if the form is missing, disposing, disposed or cannot be inspected safely.</returns>
-        /// <remarks>A worker waits for the owner to answer. This snapshot does not guarantee that a subsequent operation can run.</remarks>
+        /// <returns>
+        /// <see langword="true" /> if the form is missing, disposing, disposed or
+        /// cannot be inspected safely.
+        /// </returns>
+        /// <remarks>
+        /// A worker waits for the owner to answer. This snapshot does not
+        /// guarantee that a subsequent operation can run.
+        /// </remarks>
         [Log(AttributeExclude = true)]
         public static bool IsNullOrDisposed([NotLogged] this IForm form)
         {
@@ -144,8 +211,14 @@ namespace xyLOGIX.Core.Extensions
         /// <summary>Yields once before showing the modal dialog with the supplied owner.</summary>
         /// <param name="form">(Required.) The dialog on its owning UI thread.</param>
         /// <param name="owner">(Optional.) The window that owns the modal dialog.</param>
-        /// <returns>A task containing the dialog result, or <c>DialogResult.OK</c> if the form is already disposed when the continuation runs.</returns>
-        /// <remarks>Call on the UI thread with its Windows Forms synchronization context. Yielding does not move a worker to the UI thread.</remarks>
+        /// <returns>
+        /// A task containing the dialog result, or <c>DialogResult.OK</c> if the
+        /// form is already disposed when the continuation runs.
+        /// </returns>
+        /// <remarks>
+        /// Call on the UI thread with its Windows Forms synchronization context.
+        /// Yielding does not move a worker to the UI thread.
+        /// </remarks>
         public static async Task<DialogResult> ShowDialogAsync(
             [NotLogged] this IForm form,
             [NotLogged] IWin32Window owner
@@ -157,15 +230,24 @@ namespace xyLOGIX.Core.Extensions
 
         /// <summary>Yields once before showing the modal dialog.</summary>
         /// <param name="form">(Required.) The dialog on its owning UI thread.</param>
-        /// <returns>A task containing the dialog result, or <c>DialogResult.OK</c> if the form is already disposed when the continuation runs.</returns>
-        /// <remarks>Call on the UI thread with its Windows Forms synchronization context. Yielding does not move a worker to the UI thread.</remarks>
+        /// <returns>
+        /// A task containing the dialog result, or <c>DialogResult.OK</c> if the
+        /// form is already disposed when the continuation runs.
+        /// </returns>
+        /// <remarks>
+        /// Call on the UI thread with its Windows Forms synchronization context.
+        /// Yielding does not move a worker to the UI thread.
+        /// </remarks>
         public static async Task<DialogResult> ShowDialogAsync([NotLogged] this IForm form)
         {
             await Task.Yield();
             return form.IsDisposed ? DialogResult.OK : form.ShowDialog();
         }
 
-        /// <summary>Positions the form using the dimensions of the first screen in <c>Screen.AllScreens</c>.</summary>
+        /// <summary>
+        /// Positions the form using the dimensions of the first screen in
+        /// <c>Screen.AllScreens</c>.
+        /// </summary>
         /// <param name="form">(Required.) The form to position on its owning UI thread.</param>
         public static void ShowOnPrimaryMonitor([NotLogged] this IForm form)
         {

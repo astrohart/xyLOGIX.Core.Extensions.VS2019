@@ -232,7 +232,7 @@ namespace xyLOGIX.Core.Extensions
                     if (result) message();
 
                     return result;
-                }, out var _
+                }, out _
             );
         }
 
@@ -313,11 +313,62 @@ namespace xyLOGIX.Core.Extensions
         [Log(AttributeExclude = true)]
         public static bool IsUsable([NotLogged] this Control control, bool requireHandle)
         {
+            var result = control.IsUsable(requireHandle, out _);
+            return result;
+        }
+
+        /// <summary>
+        /// Checks whether the caller can use a Windows Forms control immediately.
+        /// <para />
+        /// Reports a thread mismatch separately so callers can distinguish it from
+        /// disposal when the window handle disappears.
+        /// </summary>
+        /// <param name="control">
+        /// (Optional.) The
+        /// <see cref="T:System.Windows.Forms.Control" /> to check. A null reference fails
+        /// the check.
+        /// </param>
+        /// <param name="requireHandle">
+        /// (Required.) Pass <see langword="true" /> for work
+        /// that requires an existing window handle.
+        /// </param>
+        /// <param name="requiresMarshaling">
+        /// (Output.) Receives <see langword="true" />
+        /// when Windows Forms or a previous dispatch identifies a different owner thread.
+        /// Otherwise, receives <see langword="false" />, including for a missing control.
+        /// </param>
+        /// <remarks>
+        /// This check never dispatches or creates a handle. During handle
+        /// recreation, a known thread mismatch still prevents lifetime checks even if
+        /// <c>InvokeRequired</c> returns <see langword="false" />.
+        /// <para />
+        /// Before the first handle or dispatch, callers must already know the owning
+        /// thread. A thread mismatch does not guarantee that a window is available to
+        /// receive a callback.
+        /// </remarks>
+        /// <returns>
+        /// <see langword="true" /> for a live control with no detected thread
+        /// mismatch that meets the handle requirement. Otherwise, <see langword="false" />
+        /// .
+        /// </returns>
+        [Log(AttributeExclude = true)]
+        public static bool IsUsable(
+            [NotLogged] this Control control,
+            bool requireHandle,
+            [NotLogged] out bool requiresMarshaling
+        )
+        {
             var result = false;
-            if (control == null || control.InvokeRequired) return result;
-            if (requireHandle && !control.IsHandleCreated) return result;
+            requiresMarshaling = false;
+            if (control == null) return result;
+
+            requiresMarshaling = true;
+            if (control.InvokeRequired) return result;
             if (_owners.TryGetValue(control, out var owner) && owner != Thread.CurrentThread)
                 return result;
+
+            requiresMarshaling = false;
+            if (requireHandle && !control.IsHandleCreated) return result;
 
             result = !control.IsUnavailableOnOwnerThread();
             return result;

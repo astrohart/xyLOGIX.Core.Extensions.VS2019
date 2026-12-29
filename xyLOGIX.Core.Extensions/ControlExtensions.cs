@@ -12,27 +12,54 @@ using xyLOGIX.Core.Extensions.Providers.Interfaces;
 
 namespace xyLOGIX.Core.Extensions
 {
-    /// <summary>The <c>ControlExtensions</c> class provides helper methods for extending the functionality of .NET framework controls.</summary>
+    /// <summary>
+    /// The <c>ControlExtensions</c> class provides helper methods for
+    /// extending the functionality of .NET framework controls.
+    /// </summary>
     public static class ControlExtensions
     {
-        /// <summary>Associates a control with the thread that actually received its callback. A weak key lets the control and its entry be collected together.</summary>
+        /// <summary>
+        /// Associates a control with the thread that actually received its
+        /// callback. A weak key lets the control and its entry be collected together.
+        /// </summary>
         private static readonly ConditionalWeakTable<ISynchronizeInvoke, Thread> _owners =
             new ConditionalWeakTable<ISynchronizeInvoke, Thread>();
 
-        /// <summary>Initializes <see langword="static" /> data or performs actions that need to be performed once only for the <see cref="T:xyLOGIX.Core.Extensions.ControlExtensions" /> class.</summary>
-        /// <remarks>This constructor is called automatically prior to the first instance being created or before any <see langword="static" /> members are referenced. <para /> We've decorated this constructor with the <c>[Log(AttributeExclude = true)]</c> attribute in order to simplify the logging output.</remarks>
+        /// <summary>
+        /// Initializes <see langword="static" /> data or performs actions that
+        /// need to be performed once only for the
+        /// <see cref="T:xyLOGIX.Core.Extensions.ControlExtensions" /> class.
+        /// </summary>
+        /// <remarks>
+        /// This constructor is called automatically prior to the first instance
+        /// being created or before any <see langword="static" /> members are referenced.
+        /// <para />
+        /// We've decorated this constructor with the <c>[Log(AttributeExclude = true)]</c>
+        /// attribute in order to simplify the logging output.
+        /// </remarks>
         [Log(AttributeExclude = true)]
         static ControlExtensions() { }
 
-        /// <summary>Gets a reference to an instance of an object that implements the <see cref="T:xyLOGIX.Core.Extensions.Providers.Interfaces.IControlFormAssociationProvider" /> interface.</summary>
+        /// <summary>
+        /// Gets a reference to an instance of an object that implements the
+        /// <see
+        ///     cref="T:xyLOGIX.Core.Extensions.Providers.Interfaces.IControlFormAssociationProvider" />
+        /// interface.
+        /// </summary>
         private static IControlFormAssociationProvider ControlFormAssociationProvider
         {
             [DebuggerStepThrough]
             get;
         } = GetControlFormAssociationProvider.SoleInstance();
 
-        /// <summary>Registers a live control with its containing form on the owning UI thread.</summary>
-        /// <param name="control">(Optional.) The control to register. A missing or inaccessible control is skipped.</param>
+        /// <summary>
+        /// Registers a live control with its containing form on the owning UI
+        /// thread.
+        /// </summary>
+        /// <param name="control">
+        /// (Optional.) The control to register. A missing or
+        /// inaccessible control is skipped.
+        /// </param>
         public static void AssociateWithParentForm([NotLogged] this Control control)
         {
             if (control == null) return;
@@ -48,9 +75,70 @@ namespace xyLOGIX.Core.Extensions
             }
         }
 
-        /// <summary>Looks up the registered parent or finds the containing form on the control's UI thread.</summary>
+        /// <summary>
+        /// Checks whether a receiver can run the callback here without another
+        /// trip through its dispatcher.
+        /// </summary>
+        /// <param name="target">(Optional.) The receiver that would dispatch the call.</param>
+        /// <returns>
+        /// <see langword="true" /> for a local component or a control with a live
+        /// handle on its previously verified thread.
+        /// </returns>
+        /// <remarks>
+        /// A handle can disappear and reappear between two reads of
+        /// <c>InvokeRequired</c>. Only a callback received through the control's
+        /// dispatcher establishes its owner.
+        /// </remarks>
+        [Log(AttributeExclude = true)]
+        internal static bool CanRunInline([NotLogged] this ISynchronizeInvoke target)
+        {
+            var result = false;
+            if (target == null || target.InvokeRequired) return result;
+
+            result = true;
+            if (!(target is Control) && !(target is IControl)) return result;
+
+            result = false;
+            if (!_owners.TryGetValue(target, out var owner)) return result;
+            if (owner != Thread.CurrentThread) return result;
+
+            if (target is Control control)
+            {
+                result = control.IsHandleCreated;
+                return result;
+            }
+
+            result = target is IControl contract && contract.IsHandleCreated;
+            return result;
+        }
+
+        /// <summary>
+        /// Checks lifetime on the owner thread and drops the association of a
+        /// control that has begun disposal.
+        /// </summary>
+        /// <param name="component">(Optional.) The intended receiver of the operation.</param>
+        /// <returns><see langword="true" /> if the callback may run now.</returns>
+        [Log(AttributeExclude = true)]
+        private static bool CanRunMessage([NotLogged] IComponent component)
+        {
+            var result = false;
+            if (component == null) return result;
+            result = !component.IsUnavailableOnOwnerThread();
+            if (!result && component is Control control)
+                ControlFormAssociationProvider.Remove(control);
+
+            return result;
+        }
+
+        /// <summary>
+        /// Looks up the registered parent or finds the containing form on the
+        /// control's UI thread.
+        /// </summary>
         /// <param name="control">(Optional.) The child whose containing form is needed.</param>
-        /// <returns>The containing form, or <see langword="null" /> if no live control or containing form is reachable.</returns>
+        /// <returns>
+        /// The containing form, or <see langword="null" /> if no live control or
+        /// containing form is reachable.
+        /// </returns>
         [Log(AttributeExclude = true)]
         public static Form GetParentForm([NotLogged] this Control control)
         {
@@ -72,12 +160,27 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>Runs a function on the control's owning thread if the control is still live when the function can run.</summary>
+        /// <summary>
+        /// Runs a function on the control's owning thread if the control is still
+        /// live when the function can run.
+        /// </summary>
         /// <typeparam name="T">(Required.) The value returned by the function.</typeparam>
-        /// <param name="obj">(Optional.) A Windows Forms control or an implementation of <c>IControl</c>.</param>
+        /// <param name="obj">
+        /// (Optional.) A Windows Forms control or an implementation of
+        /// <c>IControl</c>.
+        /// </param>
         /// <param name="message">(Optional.) The work to run once on the owning thread.</param>
-        /// <returns>The function's value, or the default value of <typeparamref name="T" /> when the function cannot run.</returns>
-        /// <remarks>The caller waits for the owner to run the function. Avoid holding a lock needed by the owner. Exceptions from the function propagate to the caller. <para /> A default result can also be a valid return value. Use <c>IsNullOrDisposed()</c> when checking lifetime alone.</remarks>
+        /// <returns>
+        /// The function's value, or the default value of
+        /// <typeparamref name="T" /> when the function cannot run.
+        /// </returns>
+        /// <remarks>
+        /// The caller waits for the owner to run the function. Avoid holding a
+        /// lock needed by the owner. Exceptions from the function propagate to the caller.
+        /// <para />
+        /// A default result can also be a valid return value. Use
+        /// <c>IsNullOrDisposed()</c> when checking lifetime alone.
+        /// </remarks>
         public static T InvokeIfRequired<T>(
             [NotLogged] this ISynchronizeInvoke obj,
             [NotLogged] Func<T> message
@@ -96,10 +199,22 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>Runs an action synchronously on the owning UI thread after rechecking the control's lifetime.</summary>
-        /// <param name="obj">(Optional.) A Windows Forms control or an implementation of <c>IControl</c>.</param>
-        /// <param name="message">(Optional.) Work to skip if the control is unavailable when the owner receives it.</param>
-        /// <remarks>On a worker thread the call waits for the UI thread. The action can throw to its caller.</remarks>
+        /// <summary>
+        /// Runs an action synchronously on the owning UI thread after rechecking
+        /// the control's lifetime.
+        /// </summary>
+        /// <param name="obj">
+        /// (Optional.) A Windows Forms control or an implementation of
+        /// <c>IControl</c>.
+        /// </param>
+        /// <param name="message">
+        /// (Optional.) Work to skip if the control is unavailable
+        /// when the owner receives it.
+        /// </param>
+        /// <remarks>
+        /// On a worker thread the call waits for the UI thread. The action can
+        /// throw to its caller.
+        /// </remarks>
         [Yielder, DebuggerStepThrough]
         public static void InvokeIfRequired(
             [NotLogged] this ISynchronizeInvoke obj,
@@ -117,13 +232,19 @@ namespace xyLOGIX.Core.Extensions
                     if (result) message();
 
                     return result;
-                }, out bool _
+                }, out var _
             );
         }
 
         /// <summary>Checks whether the control lacks an available registered parent form.</summary>
-        /// <param name="control">(Optional.) The child whose stored association should be checked.</param>
-        /// <returns><see langword="true" /> if the child or registered parent is missing, inaccessible, disposing or disposed.</returns>
+        /// <param name="control">
+        /// (Optional.) The child whose stored association should be
+        /// checked.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> if the child or registered parent is missing,
+        /// inaccessible, disposing or disposed.
+        /// </returns>
         public static bool IsParentFormNullOrDisposed([NotLogged] this Control control)
         {
             var result = true;
@@ -148,22 +269,47 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>Checks whether UI code may use the control immediately without dispatching or creating a handle.</summary>
-        /// <param name="control">(Optional.) A control on the calling thread, including one whose handle is being recreated.</param>
-        /// <returns><see langword="true" /> when the control is live and does not require invocation.</returns>
-        /// <remarks>Before a handle exists the caller must already know the owning thread. A negative <c>InvokeRequired</c> value alone cannot establish ownership then. Workers should use <c>InvokeIfRequired</c> for UI work.</remarks>
+        /// <summary>
+        /// Checks whether UI code may use the control immediately without
+        /// dispatching or creating a handle.
+        /// </summary>
+        /// <param name="control">
+        /// (Optional.) A control on the calling thread, including
+        /// one whose handle is being recreated.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> when the control is live and does not require
+        /// invocation.
+        /// </returns>
+        /// <remarks>
+        /// Before a handle exists the caller must already know the owning thread.
+        /// A negative <c>InvokeRequired</c> value alone cannot establish ownership then.
+        /// Workers should use <c>InvokeIfRequired</c> for UI work.
+        /// </remarks>
         [Log(AttributeExclude = true)]
         public static bool IsUsable([NotLogged] this Control control)
         {
-            var result = control.IsUsable(requireHandle: false);
+            var result = control.IsUsable(false);
             return result;
         }
 
-        /// <summary>Checks a control during paint or layout on its known owner thread. The caller can require a native handle without causing one to be created.</summary>
+        /// <summary>
+        /// Checks a control during paint or layout on its known owner thread. The
+        /// caller can require a native handle without causing one to be created.
+        /// </summary>
         /// <param name="control">(Optional.) The control being drawn or positioned.</param>
-        /// <param name="requireHandle">(Required.) Pass <see langword="true" /> before work that needs an existing window, such as translating screen coordinates.</param>
-        /// <returns><see langword="true" /> when the control is live, the requested handle condition holds and the control does not require a thread switch.</returns>
-        /// <remarks>This check never dispatches. The caller must already be on the UI thread. Use <c>InvokeIfRequired</c> when a worker needs to run code there.</remarks>
+        /// <param name="requireHandle">
+        /// (Required.) Pass <see langword="true" /> before
+        /// work that needs an existing window, such as translating screen coordinates.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> when the control is live, the requested handle
+        /// condition holds and the control does not require a thread switch.
+        /// </returns>
+        /// <remarks>
+        /// This check never dispatches. The caller must already be on the UI
+        /// thread. Use <c>InvokeIfRequired</c> when a worker needs to run code there.
+        /// </remarks>
         [Log(AttributeExclude = true)]
         public static bool IsUsable([NotLogged] this Control control, bool requireHandle)
         {
@@ -178,9 +324,20 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>Checks whether the caller owns a live control with a native handle.</summary>
-        /// <param name="control">(Optional.) The control whose window the caller needs to use.</param>
-        /// <returns><see langword="true" /> only when the calling thread owns the control and the handle is available.</returns>
-        /// <remarks>An apparently local control may need one synchronous dispatch to verify the owner. The check never creates a handle. In a paint or layout handler already running on the owner, use <c>IsUsable(requireHandle: true)</c> to avoid dispatch altogether.</remarks>
+        /// <param name="control">
+        /// (Optional.) The control whose window the caller needs to
+        /// use.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> only when the calling thread owns the control
+        /// and the handle is available.
+        /// </returns>
+        /// <remarks>
+        /// An apparently local control may need one synchronous dispatch to
+        /// verify the owner. The check never creates a handle. In a paint or layout
+        /// handler already running on the owner, use <c>IsUsable(requireHandle: true)</c>
+        /// to avoid dispatch altogether.
+        /// </remarks>
         [Log(AttributeExclude = true)]
         public static bool IsUsableWithHandle([NotLogged] this Control control)
         {
@@ -190,48 +347,26 @@ namespace xyLOGIX.Core.Extensions
 
             if (_owners.TryGetValue(control, out var owner))
             {
-                result = owner == Thread.CurrentThread && control.IsUsable(requireHandle: true);
+                result = owner == Thread.CurrentThread && control.IsUsable(true);
                 return result;
             }
 
             var caller = Thread.CurrentThread;
             control.TryInvokeOnUIThread(
-                () => caller == Thread.CurrentThread && control.IsUsable(requireHandle: true),
-                out result
+                () => caller == Thread.CurrentThread && control.IsUsable(true), out result
             );
 
             return result;
         }
 
-        /// <summary>Checks whether a receiver can run the callback here without another trip through its dispatcher.</summary>
-        /// <param name="target">(Optional.) The receiver that would dispatch the call.</param>
-        /// <returns><see langword="true" /> for a local component or a control with a live handle on its previously verified thread.</returns>
-        /// <remarks>A handle can disappear and reappear between two reads of <c>InvokeRequired</c>. Only a callback received through the control's dispatcher establishes its owner.</remarks>
-        [Log(AttributeExclude = true)]
-        internal static bool CanRunInline([NotLogged] this ISynchronizeInvoke target)
-        {
-            var result = false;
-            if (target == null || target.InvokeRequired) return result;
-
-            result = true;
-            if (!(target is Control) && !(target is IControl)) return result;
-
-            result = false;
-            if (!_owners.TryGetValue(target, out var owner)) return result;
-            if (owner != Thread.CurrentThread) return result;
-
-            if (target is Control control)
-            {
-                result = control.IsHandleCreated;
-                return result;
-            }
-
-            result = target is IControl contract && contract.IsHandleCreated;
-            return result;
-        }
-
-        /// <summary>Records the thread receiving a dispatched callback so the next call on that thread can run inline.</summary>
-        /// <param name="target">(Required.) The receiver whose dispatcher invoked the callback.</param>
+        /// <summary>
+        /// Records the thread receiving a dispatched callback so the next call on
+        /// that thread can run inline.
+        /// </summary>
+        /// <param name="target">
+        /// (Required.) The receiver whose dispatcher invoked the
+        /// callback.
+        /// </param>
         [Log(AttributeExclude = true)]
         internal static void RecordDispatchThread([NotLogged] this ISynchronizeInvoke target)
         {
@@ -240,13 +375,29 @@ namespace xyLOGIX.Core.Extensions
             _owners.GetValue(target, key => Thread.CurrentThread);
         }
 
-        /// <summary>Dispatches a function to its owner without first reading disposal flags or invoking any public lifetime helper.</summary>
+        /// <summary>
+        /// Dispatches a function to its owner without first reading disposal
+        /// flags or invoking any public lifetime helper.
+        /// </summary>
         /// <typeparam name="T">(Required.) Type of the value produced by the operation.</typeparam>
         /// <param name="target">(Optional.) Dispatch target supplied by the caller.</param>
-        /// <param name="operation">(Optional.) Work that can inspect the receiver on its own thread.</param>
-        /// <param name="value">(Output.) The value produced by the operation, or the type's default if dispatch was unavailable.</param>
-        /// <returns><see langword="true" /> if the operation ran, including when it returned <see langword="false" />.</returns>
-        /// <remarks>No control lifetime check belongs here. A lifetime query is itself one of the operations that needs dispatch. A missing handle can still be serviced by an ancestor of a Windows Forms control.</remarks>
+        /// <param name="operation">
+        /// (Optional.) Work that can inspect the receiver on its
+        /// own thread.
+        /// </param>
+        /// <param name="value">
+        /// (Output.) The value produced by the operation, or the
+        /// type's default if dispatch was unavailable.
+        /// </param>
+        /// <returns>
+        /// <see langword="true" /> if the operation ran, including when it
+        /// returned <see langword="false" />.
+        /// </returns>
+        /// <remarks>
+        /// No control lifetime check belongs here. A lifetime query is itself one
+        /// of the operations that needs dispatch. A missing handle can still be serviced
+        /// by an ancestor of a Windows Forms control.
+        /// </remarks>
         [Log(AttributeExclude = true)]
         internal static bool TryInvokeOnUIThread<T>(
             [NotLogged] this ISynchronizeInvoke target,
@@ -293,21 +444,6 @@ namespace xyLOGIX.Core.Extensions
             {
                 // The owning thread stopped processing messages.
             }
-
-            return result;
-        }
-
-        /// <summary>Checks lifetime on the owner thread and drops the association of a control that has begun disposal.</summary>
-        /// <param name="component">(Optional.) The intended receiver of the operation.</param>
-        /// <returns><see langword="true" /> if the callback may run now.</returns>
-        [Log(AttributeExclude = true)]
-        private static bool CanRunMessage([NotLogged] IComponent component)
-        {
-            var result = false;
-            if (component == null) return result;
-            result = !component.IsUnavailableOnOwnerThread();
-            if (!result && component is Control control)
-                ControlFormAssociationProvider.Remove(control);
 
             return result;
         }

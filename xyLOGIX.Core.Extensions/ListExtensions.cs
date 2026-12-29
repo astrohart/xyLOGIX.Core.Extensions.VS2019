@@ -126,26 +126,15 @@ namespace xyLOGIX.Core.Extensions
             list.Add(item);
         }
 
-        /// <summary>
-        /// Adds a collection of <paramref name="items" /> to the specified
-        /// <paramref name="list" />.
-        /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Name of the type of the individual elements of
-        /// the <paramref name="list" />.
-        /// </typeparam>
-        /// <param name="list">
-        /// (Required.) Collection to which the specified
-        /// <paramref name="items" /> are to be added.
-        /// </param>
-        /// <param name="items">
-        /// (Required.) Collection of <paramref name="items" /> to be
-        /// added to the specified <paramref name="list" />.
-        /// </param>
-        /// <returns>
-        /// The specified <paramref name="list" /> with the provided
-        /// <paramref name="items" /> added to it.
-        /// </returns>
+        /// <summary>Appends a snapshot of the supplied items to a writable list.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="list">(Required.) The destination list.</param>
+        /// <param name="items">(Required.) The items to add in enumeration order.</param>
+        /// <remarks>
+        /// The source can be the destination itself or a query over it. If the
+        /// source cannot be read, the destination remains unchanged. A failing insertion
+        /// can leave earlier insertions in place.
+        /// </remarks>
         public static void AddRange<T>(this IList<T> list, IEnumerable<T> items) where T : class
         {
             try
@@ -153,7 +142,9 @@ namespace xyLOGIX.Core.Extensions
                 if (list == null) return;
                 if (items == null) return;
 
-                foreach (var item in items)
+                if (list.IsReadOnly) return;
+
+                foreach (var item in items.ToArray())
                     list.Add(item);
             }
             catch (Exception ex)
@@ -232,6 +223,7 @@ namespace xyLOGIX.Core.Extensions
                 {
                     // The method parameter, 'list', is required and is not supposed to have a NULL
                     // value.  It does, and this is not desirable.
+
                     DebugUtils.WriteLine(
                         DebugLevel.Error,
                         "ListExtensions.DumpToLog: *** ERROR *** A null reference was passed for the method parameter, 'list'.  Stopping..."
@@ -264,6 +256,7 @@ namespace xyLOGIX.Core.Extensions
                 if (arrList.Length <= 0)
                 {
                     // The array, 'arrList', has zero elements, and we can't proceed if this is so.
+
                     DebugUtils.WriteLine(
                         DebugLevel.Error,
                         "ListExtensions.DumpToLog *** ERROR *** The array, 'arrList', has zero elements.  Stopping..."
@@ -347,27 +340,17 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>
-        /// Compares a <paramref name="left" /> and <paramref name="right" />
-        /// list.
-        /// </summary>
-        /// <typeparam name="T">(Required.) Data type of each element.</typeparam>
-        /// <param name="left">(Required.) A collection of objects to check against.</param>
-        /// <param name="right">
-        /// (Required.) A collection of objects that serves as the
-        /// right-hand side of the comparison.
-        /// </param>
+        /// <summary>Compares corresponding elements of two lists in order.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="left">(Optional.) The first list.</param>
+        /// <param name="right">(Optional.) The second list.</param>
         /// <remarks>
-        /// Returns <see langword="true" /> if either both the
-        /// <paramref name="left" /> and <paramref name="right" /> lists are set to a
-        /// <see langword="null" /> reference; otherwise, they must both be non-
-        /// <see langword="null" />, have the same count of elements, and all elements must
-        /// be identical, otherwise this method returns <see langword="false" />.
+        /// String lists use a case-sensitive invariant culture comparison. Other
+        /// lists use the default equality comparer. Two null entries match.
         /// </remarks>
         /// <returns>
-        /// <see langword="true" /> if both the <paramref name="left" /> and
-        /// <paramref name="right" /> lists are identical; otherwise,
-        /// <see langword="false" />.
+        /// True when both lists are null or both contain the same number of
+        /// matching elements.
         /// </returns>
         public static bool IsIdenticalTo<T>(this IList<T> left, IList<T> right) where T : class
         {
@@ -375,25 +358,22 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                if (left == null && right == null) return result;
-                if (left == null && right != null) return false;
-                if (left != null && right == null) return false;
+                if (ReferenceEquals(left, right)) return result;
 
-                if (left.Count != right.Count) return false;
+                result = false;
+                if (left == null) return result;
+                if (right == null) return result;
+                if (left.Count != right.Count) return result;
 
-                // ReSharper disable once LoopCanBeConvertedToQuery
-                for (var i = 0; i < left.Count; i++)
+                if (typeof(T) == typeof(string))
                 {
-                    if (typeof(T) != typeof(string) && left[i]
-                            .Equals(right[i])) continue;
-                    if (typeof(T) == typeof(string) && string.Equals(
-                            (string)(object)left[i], (string)(object)right[i],
-                            StringComparison.InvariantCulture
-                        )) continue;
-
-                    result = false;
-                    break;
+                    result = ((IList<string>)left).SequenceEqual(
+                        (IList<string>)right, StringComparer.InvariantCulture
+                    );
+                    return result;
                 }
+
+                result = left.SequenceEqual(right);
             }
             catch (Exception ex)
             {
@@ -406,44 +386,15 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>
-        /// Gets a value indicating whether the <paramref name="value" /> is among
-        /// the elements of the <paramref name="valueSet" />.
-        /// </summary>
-        /// <param name="value">Value to compare.</param>
-        /// <param name="valueSet">Range of integer values to check.</param>
+        /// <summary>Checks whether a sequence contains the specified integer.</summary>
+        /// <param name="value">(Required.) The integer to locate.</param>
+        /// <param name="valueSet">(Required.) The sequence to search.</param>
         /// <returns>
-        /// true if <paramref name="value" /> is in the
-        /// <paramref name="valueSet" /> ; false otherwise.
+        /// True on the first match. A missing sequence or a failed search returns
+        /// false.
         /// </returns>
         public static bool IsOneOf(this int value, IEnumerable<int> valueSet)
-        {
-            var result = false;
-
-            try
-            {
-                if (valueSet == null) return result;
-                if (!valueSet.Any()) return result;
-
-                // ReSharper disable once LoopCanBeConvertedToQuery
-                foreach (var element in valueSet)
-                {
-                    if (!element.Equals(value)) continue;
-
-                    result = true;
-                    break;
-                }
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-
-                result = false;
-            }
-
-            return result;
-        }
+            => valueSet.AnyEqual(value);
 
         /// <summary>
         /// Returns the <paramref name="index" />-th element counted from the end
@@ -497,7 +448,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
-                // Log the details; never propagate the exception.
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
                 result = default;
@@ -506,51 +457,32 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>
-        /// Removes <paramref name="count" /> items from the specified
-        /// <paramref name="list" />, starting at the specified zero-based
-        /// <paramref name="index" />.
-        /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Data type of each of the elements of
-        /// <paramref name="list" />.
-        /// </typeparam>
-        /// <param name="list">
-        /// (Required.) Collection of items from which certain elements
-        /// are to be removed.
-        /// </param>
+        /// <summary>Removes exactly the requested number of consecutive elements.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="list">(Required.) The writable list to modify.</param>
         /// <param name="index">
-        /// (Required.) Must be zero or greater. Starting zero-based
-        /// index of the first element to be removed from the specified
-        /// <paramref name="list" />.
+        /// (Required.) The zero-based position of the first element to
+        /// remove.
         /// </param>
-        /// <param name="count">
-        /// (Required.) A number that is 1 or greater, indicating how
-        /// many items are to be removed from the specified <paramref name="list" />.
-        /// </param>
+        /// <param name="count">(Required.) The number of elements to remove.</param>
         /// <remarks>
-        /// If the input <paramref name="list" /> is <see langword="null" /> or
-        /// contains zero elements, then this method does nothing.
-        /// <para />
-        /// This method also does nothing in the event that <paramref name="index" /> is
-        /// less than zero, or <paramref name="count" /> is less than or equal to zero.
+        /// A missing or read-only list, a nonpositive count or a range extending
+        /// outside the list leaves it unchanged. A valid range can include the last
+        /// element.
         /// </remarks>
         public static void RemoveRange<T>(this IList<T> list, int index, int count)
         {
             try
             {
                 if (list == null) return;
-                if (list.Count <= 0) return;
+                if (list.IsReadOnly) return;
                 if (index < 0) return;
                 if (index >= list.Count) return;
                 if (count <= 0) return;
+                if (count > list.Count - index) return;
 
-                /*
-                 * Iterate through the list backwards, starting at index + count and ending on
-                 * index. For Each element of the list in that range, remove it.
-                 */
-
-                for (var i = index + count; i >= index; i--) list.RemoveAt(i);
+                for (var i = index + count - 1; i >= index; i--)
+                    list.RemoveAt(i);
             }
             catch (Exception ex)
             {
@@ -654,7 +586,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
-                // Log the full exception details.  Never re-throw.
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
                 result = new AdvisableCollection<TSource>();
@@ -696,10 +628,8 @@ namespace xyLOGIX.Core.Extensions
 
                 foreach (var element in items) result.Add(element);
 
-                /*
-                 * NOTE: We must pierce the IList<T> interface and call the TrimExcess() method of
-                 * the concrete class here, in order to avoid an exception.
-                 */
+                /* NOTE: We must pierce the IList<T> interface and call the TrimExcess() method of
+                 the concrete class here, in order to avoid an exception. */
 
                 ((ConcurrentList<T>)result).TrimExcess();
             }
@@ -859,8 +789,9 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
-                // Never let logging helpers throw.
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
+
                 result += "<error>";
             }
 

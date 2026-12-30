@@ -314,6 +314,8 @@ Use the provider contract to find the parent form without coupling callers to th
 
 `ControlFormAssociationProvider` tracks each control by reference, so two value-equal controls can belong to different forms. It refreshes descendant associations when a container moves and drops obsolete subscriptions on removal, disposal, handle loss or form closure. After detaching and reattaching an entire subtree, call `AssociateWithParentForm` again on its UI thread.
 
+Register a child on its UI thread. While the registration exists, the provider also checks that thread when a handle is unavailable. A worker cannot replace or remove the entry. A first attachment still requires a known UI thread. A single `InvokeRequired` result cannot establish this during handle recreation.
+
 [Back to TOC](#contents)
 
 ### `xyLOGIX.Core.Extensions.Tests`
@@ -581,7 +583,7 @@ Representative methods include:
 |---|---|
 | `ToTitleCase` | Applies the current culture's title casing while preserving recognized acronyms. |
 | `ContainsAnyOf` | Checks a string for one of the supplied candidates. |
-| `IsValidLowercaseGuidWithNoBraces` | Checks the lowercase GUID format without braces. |
+| `IsValidLowercaseGuidWithNoBraces` | Accepts only a complete lowercase GUID in the hyphenated `D` format. Spaces, braces, extra text and a trailing newline fail the check. |
 | `ReplaceAnyOf` | Replaces matching candidates in a string. |
 | `RemoveTrailingBackslashes` | Removes backslashes at the end of a string. |
 | `PluralizeWord` | Produces a plural form using the specified or current UI culture. |
@@ -601,15 +603,19 @@ Representative methods include:
 |---|---|
 | `IsNullOrEmpty<T>` | Checks an `ICollection<T>` for null or zero items. |
 | `ForEach<T>` | Iterates a sequence and applies an action. |
-| `AnyAre<T>` | Tests non-null elements until a predicate matches. It snapshots an `ICollection<T>` and reads other sequences once. |
+| `AnyAre<T>` | Tests non-null elements until a predicate matches. It copies collection inputs before calling the predicate and reads other sequences once. |
 | `AddMultiple<T>` | Adds a parameter array of items to a collection. |
 | `FindIndex<T>` | Looks for a match in a list. |
 | `AddRange<T>` | Adds multiple elements to a list or set. |
-| `AddDistinct<K, V>` | Adds a dictionary entry if its key is absent. |
+| `AddDistinct<K, V>` | Adds or replaces the value for a nondefault key. A default key leaves the dictionary unchanged. |
 
 `AnyEqual<T>` and `AnyEqualAnyOf<T>` stop at the first match, even when it occurs late in the sequence. They use the default equality comparer, including for null elements. The single-value `Except<T>` overload filters as the caller enumerates. It preserves the order and duplicates of the remaining items.
 
 For an `IList<T>`, `RemoveRange(index, count)` removes consecutive elements starting at `index`. Adding a list to itself with `AddRange` uses the original contents once.
+
+For collections that advertise synchronization, these helpers use the collection’s own `SyncRoot` for compound reads and edits. They release it before running your predicates or selectors. Coordinate writes to an ordinary mutable list yourself. To capture all entries of a `ConcurrentDictionary<TKey, TValue>` at one instant, call its instance `ToArray()` before passing the result to a helper.
+
+The list overload of `TakeAllButLast` returns an independent copy. With `includeNulls: false`, it skips nulls even when the count is zero. The sequence overload holds one pending element, so it can stream the rest. `ToConcurrentDictionary` reads a one-shot source once. For duplicate keys, the last value wins.
 
 [Back to TOC](#contents)
 
@@ -644,6 +650,10 @@ Representative methods include:
 | Byte arrays | `ByteArrayExtensions` | Safe length and hexadecimal formatting. |
 | Reflection | `TypeExtensions` | Actual-type resolution, interface checks, nullable type checks, and caching. |
 | Markdown | `MarkdownExtensions` | Inline code formatting, Markdown escaping and anchor generation. |
+
+Use `ToRFC3339()` for interchange. It converts the instant to UTC and retains all seven fractional digits, as in `2026-12-29T22:05:02.7860000Z`. Use `ToSentencePart()` for local display. Supply a `DateTime` with an explicit kind. For an unspecified kind, the UTC conversion assumes local time and the local conversion assumes UTC.
+
+`TruncateDecimalPlaces` drops digits toward zero. At two places, `-1.239m` becomes `-1.23m` and `1.230m` keeps its value. The supported precision is zero through 28 places.
 
 [Back to TOC](#contents)
 

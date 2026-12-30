@@ -335,6 +335,8 @@ Do not place project files beside the solution file. Each project should remain 
 
 ## Extension-method conventions
 
+For value conversions, test both signs, exact values and the ends of the decimal range. Round-trip a UTC timestamp with fractional seconds and check a local date that crosses midnight. Include extra characters and a trailing newline when testing whole-string GUID validation.
+
 Extension classes should be public static and named after the extended type, for example:
 
 - `StringExtensions`
@@ -361,6 +363,7 @@ For WinForms extension methods:
 
 - Reuse `IsUsable` for immediate work on a known UI thread. Pass `requireHandle: true` for operations that need a native window. Use `IsNullOrDisposed` for a lifetime query that can marshal.
 - Reserve `TryCaptureOwner` for explicit attachment on the UI thread. Keep ordinary lifetime checks free of ownership changes. Test worker access during handle recreation and verify that a handle-free check cannot register the wrong thread.
+- Register a child on its UI thread. Before handle creation, attempt a lookup, a second registration and removal from a worker. Verify that the worker cannot read or change the entry and the owner can still remove it.
 - Use `InvokeIfRequired` patterns for cross-thread UI updates.
 - Do not add ProjectCloner-specific dialog, MVP, wizard, or dark-theme form rules to this repository.
 - Do not introduce UI control designer conventions unless this module actually adds forms or designer files.
@@ -487,6 +490,10 @@ Avoid materializing collections unless it is necessary for correctness, performa
 Test sequence helpers with a source that can be enumerated only once. Include a late match, null elements, duplicates and an empty input. For range edits, check the first and last positions, an empty range and a list used as its own source.
 
 When a snapshot is necessary, coordinate with writers while copying the source or use its supported snapshot operation. Calling `ToArray()` alone cannot synchronize access to a mutable collection.
+
+Use `ReadOnce` for a single traversal, `ReadForCallbacks` to isolate collection callbacks and `Snapshot` when an independent array is required. Keep the entire count and copy operation under the advertised synchronization lock. Release it before calling a predicate or selector. Check that a concurrent dictionary can change size without a separate count and copy racing each other.
+
+Exercise duplicate additions and range changes with competing writers that honor the same lock. Verify that a zero-count list copy is independent of its source. Keep `IsEmpty` separate from operations that need a stable copy.
 
 Avoid LINQ extension methods in hot, multithreaded, or parallel-processing paths when an explicit loop provides safer control. LINQ is acceptable in ordinary non-thread-sensitive code when it improves clarity and matches the surrounding implementation.
 

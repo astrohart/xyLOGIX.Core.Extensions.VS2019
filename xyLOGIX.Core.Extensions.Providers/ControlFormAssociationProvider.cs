@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Windows.Forms;
 using xyLOGIX.Core.Debug;
 using xyLOGIX.Core.Extensions.Providers.Interfaces;
@@ -18,6 +19,10 @@ namespace xyLOGIX.Core.Extensions.Providers
     /// Closing a form, destroying a handle, disposing a control or detaching
     /// a subtree ends its registrations. Register the child again after attaching it
     /// to a new tree.
+    /// <para />
+    /// Make the first registration on the UI thread. An active registration remembers
+    /// that thread even when no handle is available. A worker cannot remove the
+    /// registration, change it or use it to find the form.
     /// </remarks>
     [Log(AttributeExclude = true), ExplicitlySynchronized]
     public class ControlFormAssociationProvider : IControlFormAssociationProvider
@@ -34,7 +39,7 @@ namespace xyLOGIX.Core.Extensions.Providers
         protected ControlFormAssociationProvider()
         {
             ParentFormDictionary = new Dictionary<Control, Form>(Identity);
-            Paths = new Dictionary<Control, IList<Control>>(Identity);
+            Paths = new Dictionary<Control, (Thread Owner, IList<Control> Nodes)>(Identity);
             Members = new Dictionary<Control, ISet<Control>>(Identity);
         }
 
@@ -59,10 +64,15 @@ namespace xyLOGIX.Core.Extensions.Providers
         protected IDictionary<Control, Form> ParentFormDictionary { [DebuggerStepThrough] get; }
 
         /// <summary>
-        /// Retains the original path for cleanup after Windows Forms has already
-        /// changed a parent.
+        /// Stores the registering thread and original ancestor path together.
+        /// Cleanup can verify ownership even after the control loses its handle or changes
+        /// parent.
         /// </summary>
-        private IDictionary<Control, IList<Control>> Paths { [DebuggerStepThrough] get; }
+        private IDictionary<Control, (Thread Owner, IList<Control> Nodes)> Paths
+        {
+            [DebuggerStepThrough]
+            get;
+        }
 
         /// <summary>Serializes changes to all three indexes across independent UI threads.</summary>
         private object SyncRoot { [DebuggerStepThrough] get; } = new object();
@@ -85,8 +95,9 @@ namespace xyLOGIX.Core.Extensions.Providers
         /// </summary>
         /// <param name="control">(Optional.) The child whose registration to check.</param>
         /// <returns>
-        /// The current live form, or <see langword="null" /> if the registration
-        /// or form is unavailable.
+        /// The live form for a registered control on its UI thread, or
+        /// <see langword="null" /> when the association is unavailable or belongs to
+        /// another thread.
         /// </returns>
         public Form GetFormFor([NotLogged] Control control)
             => Resolve(control, false);
@@ -97,8 +108,9 @@ namespace xyLOGIX.Core.Extensions.Providers
         /// </summary>
         /// <param name="control">(Optional.) The previously registered control.</param>
         /// <returns>
-        /// <see langword="true" /> if this call removed a registration. Repeating
-        /// the call returns <see langword="false" />.
+        /// <see langword="true" /> when the owner removed a registration. A
+        /// missing registration or a call from another thread returns
+        /// <see langword="false" />.
         /// </returns>
         public bool Remove([NotLogged] Control control)
         {
@@ -128,7 +140,7 @@ namespace xyLOGIX.Core.Extensions.Providers
         private void Attach(Control control, Form form)
         {
             IList<Control> path = new List<Control>();
-            Paths.Add(control, path);
+            Paths.Add(control, (Thread.CurrentThread, path));
             try
             {
                 for (var node = control;
@@ -172,10 +184,11 @@ namespace xyLOGIX.Core.Extensions.Providers
         {
             var result = false;
             if (!Paths.TryGetValue(control, out var path)) return result;
+            if (path.Owner != Thread.CurrentThread) return result;
 
             Paths.Remove(control);
             result = ParentFormDictionary.Remove(control);
-            foreach (var node in path)
+            foreach (var node in path.Nodes)
             {
                 if (!Members.TryGetValue(node, out var children)) continue;
                 children.Remove(control);
@@ -214,7 +227,7 @@ namespace xyLOGIX.Core.Extensions.Providers
                     // Detaching a child mutates the set being traversed.
                     foreach (var child in new List<Control>(children))
                     {
-                        Detach(child);
+                        if (!Detach(child)) continue;
                         if (refresh) Add(child);
                     }
                 }
@@ -262,6 +275,10 @@ namespace xyLOGIX.Core.Extensions.Providers
                 if (control == null || control.InvokeRequired) return result;
                 lock (SyncRoot)
                 {
+                    if (Paths.TryGetValue(control, out var path) &&
+                        path.Owner != Thread.CurrentThread)
+                        return result;
+
                     if (!ParentFormDictionary.TryGetValue(control, out var previous) && !register)
                         return result;
 

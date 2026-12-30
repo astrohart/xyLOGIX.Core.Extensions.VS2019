@@ -45,7 +45,9 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (collection == null) return result;
-                result = collection.Contains(value, EqualityComparer<T>.Default);
+
+                var elements = collection.ReadOnce();
+                result = elements.Contains(value, EqualityComparer<T>.Default);
             }
             catch (Exception ex)
             {
@@ -92,7 +94,8 @@ namespace xyLOGIX.Core.Extensions
                     return result;
                 }
 
-                foreach (var element in collection)
+                var elements = collection.ReadOnce();
+                foreach (var element in elements)
                 {
                     if (!element.IsAnyOf(values)) continue;
 
@@ -146,7 +149,8 @@ namespace xyLOGIX.Core.Extensions
         {
             if (source == null) yield break;
 
-            foreach (var element in source)
+            var elements = source.ReadOnce();
+            foreach (var element in elements)
             {
                 bool shouldYield;
 
@@ -166,87 +170,39 @@ namespace xyLOGIX.Core.Extensions
             }
         }
 
-        /// <summary>
-        /// Runs the specified <paramref name="action" /> for each element of the
-        /// specified <paramref name="collection" />.
-        /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Name of the type of each element of the
-        /// <paramref name="collection" />.
-        /// </typeparam>
-        /// <param name="collection">
-        /// (Required.) Reference to an instance of a collection
-        /// of elements, each of which are of type <typeparamref name="T" />.
-        /// </param>
+        /// <summary>Invokes an action for each item in a copy of the list.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="collection">(Required.) The list to copy.</param>
         /// <param name="action">
-        /// (Required.) Reference to an instance of a
-        /// <see cref="T:System.Action`1" /><see langword="delegate" /> that is executed
-        /// for each of the elements in the collection, with the corresponding element
-        /// passed as its input.
+        /// (Required.) The action to run after releasing any list
+        /// lock.
         /// </param>
-        /// <remarks>
-        /// If the <paramref name="collection" /> is empty, or if the
-        /// <paramref name="action" /> is <see langword="null" />, then this method does
-        /// nothing.
-        /// </remarks>
         public static void ForEach<T>(this IList<T> collection, Action<T> action)
         {
-            try
-            {
-                if (collection == null) return;
+            if (collection == null) return;
+            if (action == null) return;
 
-                var collectionArray = collection.ToArray();
-
-                if (collectionArray.Length <= 0) return;
-
-                if (action == null) return;
-
-                foreach (var item in collectionArray)
-                    action(item);
-            }
-            catch (Exception ex)
-            {
-                // dump all the exception info to the log
-                DebugUtils.LogException(ex);
-            }
+            ((IEnumerable<T>)collection).ForEach(action);
         }
 
-        /// <summary>
-        /// Runs the specified <paramref name="action" /> for each element of the
-        /// specified <paramref name="collection" />.
-        /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Name of the type of each element of the
-        /// <paramref name="collection" />.
-        /// </typeparam>
-        /// <param name="collection">
-        /// (Required.) Reference to an instance of a collection
-        /// of elements, each of which are of type <typeparamref name="T" />.
-        /// </param>
-        /// <param name="action">
-        /// (Required.) Reference to an instance of a
-        /// <see cref="T:System.Action`1" /><see langword="delegate" /> that is executed
-        /// for each of the elements in the collection, with the corresponding element
-        /// passed as its input.
-        /// </param>
+        /// <summary>Invokes an action once for each element in order.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="collection">(Required.) The input sequence.</param>
+        /// <param name="action">(Required.) The action to perform on each element.</param>
         /// <remarks>
-        /// If the <paramref name="collection" /> is empty, or if the
-        /// <paramref name="action" /> is <see langword="null" />, then this method does
-        /// nothing.
+        /// The action can modify a collection because it runs against a copy.
+        /// Other sequences are consumed as they produce elements. If enumeration or an
+        /// action fails, earlier actions remain in effect.
         /// </remarks>
         public static void ForEach<T>(this IEnumerable<T> collection, Action<T> action)
         {
             try
             {
                 if (collection == null) return;
-
-                var collectionArray = collection.ToArray();
-
-                if (collectionArray.Length <= 0) return;
-
                 if (action == null) return;
 
-                foreach (var item in collectionArray)
+                var elements = collection.ReadForCallbacks();
+                foreach (var item in elements)
                     action(item);
             }
             catch (Exception ex)
@@ -275,127 +231,68 @@ namespace xyLOGIX.Core.Extensions
         public static bool IsAnyOf<T>(this T value, params T[] testObjects)
             => testObjects.Contains(value);
 
-        /// <summary>
-        /// Shuffles the elements of the sequence into a random order, and then
-        /// returns the resulting sequence. From the Fisher-Yates-Durstenfeld shuffle.
-        /// </summary>
-        /// <typeparam name="T">Type of the elements of the sequence.</typeparam>
-        /// <param name="quote">Sequence to be shuffled.</param>
+        /// <summary>Returns the elements in random order without rearranging the input.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="quote">(Required.) The sequence to shuffle.</param>
         /// <returns>
-        /// A new sequence, with the order of the elements randomized, according
-        /// to the Fisher-Yates-Durstenfeld shuffle.
+        /// A deferred sequence that uses a separate buffer and random number
+        /// generator for each enumeration.
         /// </returns>
-        /// <remarks>
-        /// see, e.g.,
-        /// <a
-        ///     href="http://stackoverflow.com/questions/5807128/an-extension-method-on-ienumerable-needed-for-shuffling">
-        /// this
-        /// StackOverflow article.
-        /// </a>
-        /// </remarks>
         public static IEnumerable<T> Shuffle<T>(this IEnumerable<T> quote)
         {
-            var rng = new Random();
-            return quote.Shuffle(rng);
+            if (quote == null) throw new ArgumentNullException(nameof(quote));
+
+            return quote.ShuffleIterator();
         }
 
         /// <summary>
-        /// Shuffles the elements of the sequence into a random order, and then
-        /// returns the resulting sequence. From the Fisher-Yates-Durstenfeld shuffle. Uses
-        /// the random-number generator passed in the <paramref name="rng" /> parameter.
+        /// Selects each remaining element with equal probability using a
+        /// Fisher-Yates shuffle.
         /// </summary>
-        /// <typeparam name="T">Type of the elements of the sequence.</typeparam>
-        /// <param name="quote">Sequence to be shuffled.</param>
-        /// <param name="rng">
-        /// A <see cref="T:System.Random" /> instance with which to
-        /// generate new random values for the shuffle operation.
-        /// </param>
-        /// <returns>
-        /// A new sequence, with the order of the elements randomized, according
-        /// to the Fisher-Yates-Durstenfeld shuffle.
-        /// </returns>
-        /// <remarks>
-        /// see, e.g.,
-        /// <a
-        ///     href="http://stackoverflow.com/questions/5807128/an-extension-method-on-ienumerable-needed-for-shuffling">
-        /// this
-        /// StackOverflow article.
-        /// </a>
-        /// </remarks>
-        private static IEnumerable<T> Shuffle<T>(this IEnumerable<T> quote, Random rng)
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="quote">(Required.) The sequence to copy before shuffling.</param>
+        /// <returns>Each input element once, including any duplicates.</returns>
+        private static IEnumerable<T> ShuffleIterator<T>(this IEnumerable<T> quote)
         {
             if (quote == null) throw new ArgumentNullException(nameof(quote));
-            if (rng == null) throw new ArgumentNullException(nameof(rng));
 
-            return quote.ShuffleIterator(rng);
-        }
+            var buffer = quote.Snapshot();
+            var rng = new Random(
+                Guid.NewGuid()
+                    .GetHashCode()
+            );
 
-        /// <summary>
-        /// Shuffles the elements of the sequence into a random order, and then
-        /// returns the resulting sequence. From the Fisher-Yates-Durstenfeld shuffle. Uses
-        /// the random-number generator passed in the <paramref name="rng" /> parameter.
-        /// Behaves like the
-        /// <see cref="M:xyLOGIX.Core.Extensions.EnumerableExtensions.Shuffle" /> method,
-        /// although this method can be utilized as an iterator.
-        /// </summary>
-        /// <typeparam name="T">Type of the elements of the sequence.</typeparam>
-        /// <param name="quote">Sequence to be shuffled.</param>
-        /// <param name="rng">
-        /// A <see cref="T:System.Random" /> instance with which to
-        /// generate new random values for the shuffle operation.
-        /// </param>
-        /// <returns>
-        /// A new sequence, with the order of the elements randomized, according
-        /// to the Fisher-Yates-Durstenfeld shuffle.
-        /// </returns>
-        /// <remarks>
-        /// see, e.g.,
-        /// <a
-        ///     href="http://stackoverflow.com/questions/5807128/an-extension-method-on-ienumerable-needed-for-shuffling">
-        /// this
-        /// StackOverflow article.
-        /// </a>
-        /// </remarks>
-        private static IEnumerable<T> ShuffleIterator<T>(this IEnumerable<T> quote, Random rng)
-        {
-            var buffer = quote.ToList();
-
-            for (var i = 0; i < buffer.Count; i++)
+            for (var i = 0; i < buffer.Length; i++)
             {
-                var j = rng.Next(i, buffer.Count);
+                var j = rng.Next(i, buffer.Length);
                 yield return buffer[j];
 
                 buffer[j] = buffer[i];
             }
         }
 
-        /// <summary>
-        /// Returns all the elements of the <paramref name="quote" /> enumerable
-        /// object, except for the last.
-        /// </summary>
-        /// <typeparam name="T">Name of the type of item in the collection.</typeparam>
-        /// <param name="quote">Reference to an enumerable collection.</param>
+        /// <summary>Yields each element only after confirming another element follows it.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="quote">(Required.) The input sequence.</param>
         /// <returns>
-        /// Enumerable iterator over the collection that yields every item in the
-        /// collection, except for the last.
+        /// A deferred sequence that omits the last element. Empty and
+        /// single-element inputs yield no elements.
         /// </returns>
         public static IEnumerable<T> TakeAllButLast<T>(this IEnumerable<T> quote)
         {
             if (quote == null) throw new ArgumentNullException(nameof(quote));
-            using (var it = quote.GetEnumerator())
-            {
-                var hasRemainingItems = false;
-                var isFirst = true;
-                var item = default(T);
 
-                do
+            var elements = quote.ReadOnce();
+            using (var iterator = elements.GetEnumerator())
+            {
+                if (!iterator.MoveNext()) yield break;
+
+                var previous = iterator.Current;
+                while (iterator.MoveNext())
                 {
-                    hasRemainingItems = it.MoveNext();
-                    if (!hasRemainingItems) continue;
-                    if (!isFirst) yield return item;
-                    item = it.Current;
-                    isFirst = false;
-                } while (hasRemainingItems);
+                    yield return previous;
+                    previous = iterator.Current;
+                }
             }
         }
     }

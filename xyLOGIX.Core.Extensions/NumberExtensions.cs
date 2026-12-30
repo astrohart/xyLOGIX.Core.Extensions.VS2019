@@ -685,20 +685,39 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Takes a value of type decimal and truncates it to the specified number
-        /// of places.
+        /// Discards fractional digits beyond the requested precision, moving both
+        /// positive and negative values toward zero.
         /// </summary>
-        /// <param name="val">Value to be truncated.</param>
-        /// <param name="places">Number of digits following the decimal point.</param>
+        /// <param name="val">(Required.) The decimal value to truncate.</param>
+        /// <param name="places">
+        /// (Required.) The number of fractional digits to keep, from
+        /// 0 through 28.
+        /// </param>
         /// <returns>
-        /// New decimal value with all the digits removed except places digits
-        /// following the decimal point.
+        /// The truncated value. For example, keeping two fractional digits
+        /// converts <c>-1.239</c> to <c>-1.23</c> and leaves <c>1.23</c> unchanged.
         /// </returns>
+        /// <exception cref="T:System.ArgumentException">
+        /// The specified
+        /// <paramref name="places" /> is negative.
+        /// </exception>
+        /// <exception cref="T:System.ArgumentOutOfRangeException">
+        /// The specified
+        /// <paramref name="places" /> exceeds 28.
+        /// </exception>
         public static decimal TruncateDecimalPlaces(this decimal val, int places)
         {
-            if (places < 0) throw new ArgumentException("places");
+            if (places < 0) throw new ArgumentException(nameof(places));
+            if (places > 28) throw new ArgumentOutOfRangeException(nameof(places));
 
-            return Math.Round(val - Convert.ToDecimal(0.5 / Math.Pow(10, places)), places);
+            // Scaling the input by a power of ten can overflow near the decimal limits.
+            var result = decimal.Round(val, places);
+            if (Math.Abs(result) <= Math.Abs(val)) return result;
+
+            // Rounding moved away from zero. Step back by one unit at the requested precision.
+            result -= Math.Sign(val) * new decimal(1, 0, 0, false, (byte)places);
+
+            return result;
         }
 
         /// <summary>

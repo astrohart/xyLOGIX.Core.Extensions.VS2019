@@ -29,6 +29,12 @@ Closing a form, destroying a handle, disposing a control or detaching
 a subtree ends its registrations. Register the child again after attaching it
 to a new tree.
 
+
+
+Make the first registration on the UI thread. An active registration remembers
+that thread even when no handle is available. A worker cannot remove the
+registration, change it or use it to find the form.
+
 <a name='M-xyLOGIX-Core-Extensions-Providers-Interfaces-IControlFormAssociationProvider-Add-System-Windows-Forms-Control-'></a>
 ### Add(control) `method`
 
@@ -55,8 +61,9 @@ can change the form of every registered child inside it.
 
 ##### Returns
 
-The current live form, or `null` if the registration
-or form is unavailable.
+The live form for a registered control on its UI thread, or
+`null` when the association is unavailable or belongs to
+another thread.
 
 ##### Parameters
 
@@ -74,8 +81,9 @@ a container also releases its event handlers.
 
 ##### Returns
 
-`true` if this call removed a registration. Repeating
-the call returns `false`.
+`true` when the owner removed a registration. A
+missing registration or a call from another thread returns
+`false`.
 
 ##### Parameters
 

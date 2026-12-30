@@ -61,11 +61,7 @@ namespace xyLOGIX.Core.Extensions
                 // Reject nulls.
                 if (item == null) return;
 
-                // If the list already contains the item, then do nothing.
-                if (list.Contains(item)) return;
-
-                // Add the item to the list.
-                list.Add(item);
+                ((ICollection<T>)list).AddDistinct(item);
             }
             catch (Exception ex)
             {
@@ -74,32 +70,26 @@ namespace xyLOGIX.Core.Extensions
             }
         }
 
-        /// <summary>
-        /// Adds an <paramref name="item" /> to a <paramref name="collection" />,
-        /// but only if the item is not already present in the collection. If the
-        /// <paramref name="item" /> is already a member of the
-        /// <paramref name="collection" /> , then this method does nothing.
-        /// </summary>
-        /// <param name="collection">
-        /// Reference to a list that implements the
-        /// <see cref="T:System.Collections.Generic.ICollection`1" /> interface for items
-        /// of type <typeparamref name="T" />.
-        /// </param>
-        /// <param name="item">
-        /// Element to be added to the collection, unless it's in the
-        /// collection already.
-        /// </param>
-        /// <typeparam name="T">
-        /// Type of the elements of the <paramref name="collection" />
-        /// .
-        /// </typeparam>
+        /// <summary>Adds an item only if the collection does not already contain it.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="collection">(Required.) The collection to update.</param>
+        /// <param name="item">(Required.) The item to add.</param>
+        /// <remarks>
+        /// The membership check and insertion share one lock for synchronized
+        /// collections. Callers must coordinate writers to other collections.
+        /// </remarks>
         public static void AddDistinct<T>(this ICollection<T> collection, T item)
         {
             if (collection == null) return;
 
-            if (collection.Contains(item)) return;
+            ApplyChange(
+                collection, () =>
+                {
+                    if (collection.Contains(item)) return;
 
-            collection.Add(item);
+                    collection.Add(item);
+                }
+            );
         }
 
         /// <summary>
@@ -121,9 +111,14 @@ namespace xyLOGIX.Core.Extensions
         {
             if (list == null) return;
 
-            if (list.Contains(item)) return;
+            ApplyChange(
+                list, () =>
+                {
+                    if (list.Contains(item)) return;
 
-            list.Add(item);
+                    list.Add(item);
+                }
+            );
         }
 
         /// <summary>Appends a snapshot of the supplied items to a writable list.</summary>
@@ -144,8 +139,16 @@ namespace xyLOGIX.Core.Extensions
 
                 if (list.IsReadOnly) return;
 
-                foreach (var item in items.ToArray())
-                    list.Add(item);
+                var snapshot = items.Snapshot();
+                if (snapshot.Length == 0) return;
+
+                ApplyChange(
+                    list, () =>
+                    {
+                        foreach (var item in snapshot)
+                            list.Add(item);
+                    }
+                );
             }
             catch (Exception ex)
             {
@@ -154,6 +157,37 @@ namespace xyLOGIX.Core.Extensions
             }
 
             return;
+        }
+
+        /// <summary>
+        /// Keeps a compound collection edit within the synchronization boundary
+        /// used by its writers.
+        /// </summary>
+        /// <param name="collection">(Required.) The destination collection.</param>
+        /// <param name="change">
+        /// (Required.) An internal edit that touches only the
+        /// destination and previously copied data.
+        /// </param>
+        /// <remarks>
+        /// Read the source before calling this method. Never pass a
+        /// caller-supplied callback or acquire another collection lock inside the edit.
+        /// </remarks>
+        private static void ApplyChange(object collection, Action change)
+        {
+            if (collection == null) return;
+            if (change == null) return;
+
+            var syncRoot = CollectionExtensions.GetSynchronizationRoot(collection);
+            if (syncRoot == null)
+            {
+                change();
+                return;
+            }
+
+            lock (syncRoot)
+            {
+                change();
+            }
         }
 
         /// <summary>
@@ -173,9 +207,9 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (source == null) return result;
-                if (source.Count <= 0) return result;
 
-                foreach (var element in source) result.Add(element);
+                var elements = source.ReadOnce();
+                foreach (var element in elements) result.Add(element);
             }
             catch (Exception ex)
             {
@@ -242,7 +276,7 @@ namespace xyLOGIX.Core.Extensions
                     DebugLevel.Info, "*** FYI *** Transforming the list to an array..."
                 );
 
-                var arrList = list.ToArray();
+                var arrList = list.Snapshot();
 
                 DebugUtils.WriteLine(
                     DebugLevel.Info,
@@ -284,32 +318,18 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Searches the provided <paramref name="list" />, trying to locate the
-        /// element that satisfies the Boolean conditions imposed by the specified
-        /// <paramref name="predicate" />.
-        /// <para />
-        /// The zero-based index into the list at which the first matching element exists
-        /// is returned, or <c>-1</c> if no matching element can be found.
+        /// Tests a snapshot in order so the predicate can safely change the
+        /// original list.
         /// </summary>
-        /// <typeparam name="T">
-        /// (Required.) Data type of each <paramref name="list" />
-        /// element.
-        /// </typeparam>
-        /// <param name="list">
-        /// (Required.) Reference to an instance of the collection of
-        /// items that is to be searched.
-        /// </param>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="list">(Required.) The list to search.</param>
         /// <param name="predicate">
-        /// (Required.) A predicate that evaluates to
-        /// <see langword="true" /> or <see langword="false" /> for each element of the
-        /// specified <paramref name="list" />, specifying the conditions by which a match
-        /// is to be identified.
+        /// (Required.) The test to run on each element until a
+        /// match is found.
         /// </param>
         /// <returns>
-        /// Zero-based index of the first element of the specified
-        /// <paramref name="list" /> for which the specified <paramref name="predicate" />
-        /// evaluates to <see langword="true" />; or <c>-1</c> if no such element can be
-        /// located.
+        /// The first matching index in the snapshot, or -1 if the search fails or
+        /// no element matches.
         /// </returns>
         public static int FindIndex<T>(this IList<T> list, Predicate<T> predicate)
         {
@@ -318,12 +338,12 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (list == null) return result;
-                if (list.Count <= 0) return result;
                 if (predicate == null) return result;
 
-                for (var i = 0; i < list.Count; i++)
+                var snapshot = list.Snapshot();
+                for (var i = 0; i < snapshot.Length; i++)
                 {
-                    if (!predicate(list[i])) continue;
+                    if (!predicate(snapshot[i])) continue;
 
                     result = i;
                     break;
@@ -336,6 +356,55 @@ namespace xyLOGIX.Core.Extensions
 
                 result = -1;
             }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Writes the preview in one pass and checks for an omitted entry without
+        /// adding one to the limit.
+        /// </summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="source">(Required.) The sequence to display.</param>
+        /// <param name="max">(Required.) A positive preview limit.</param>
+        /// <param name="skipNulls">(Required.) Whether to ignore null entries.</param>
+        /// <param name="all">(Required.) Whether to display every eligible entry.</param>
+        /// <returns>
+        /// The formatted preview, or empty brackets when there are no eligible
+        /// entries.
+        /// </returns>
+        private static string FormatSet<T>(IEnumerable<T> source, int max, bool skipNulls, bool all)
+        {
+            var result = "[]";
+            if (max < 1)
+                throw new ArgumentOutOfRangeException(
+                    nameof(max), max, "The value of the 'max' parameter must be ≥ 1."
+                );
+
+            if (source == null) return result;
+
+            var builder = new StringBuilder("[ ");
+            var itemsWritten = 0;
+            var elements = source.ReadOnce();
+            foreach (var item in elements)
+            {
+                if (skipNulls && item == null) continue;
+                if (!all && itemsWritten >= max)
+                {
+                    builder.Append(", ...");
+                    break;
+                }
+
+                if (itemsWritten > 0) builder.Append(", ");
+
+                builder.Append(item.ToLogRepresentation());
+                Interlocked.Increment(ref itemsWritten);
+            }
+
+            if (itemsWritten == 0) return result;
+
+            builder.Append(" ]");
+            result = builder.ToString();
 
             return result;
         }
@@ -363,17 +432,19 @@ namespace xyLOGIX.Core.Extensions
                 result = false;
                 if (left == null) return result;
                 if (right == null) return result;
-                if (left.Count != right.Count) return result;
+
+                var first = left.ReadOnce();
+                var second = right.ReadOnce();
 
                 if (typeof(T) == typeof(string))
                 {
-                    result = ((IList<string>)left).SequenceEqual(
-                        (IList<string>)right, StringComparer.InvariantCulture
+                    result = ((IEnumerable<string>)first).SequenceEqual(
+                        (IEnumerable<string>)second, StringComparer.InvariantCulture
                     );
                     return result;
                 }
 
-                result = left.SequenceEqual(right);
+                result = first.SequenceEqual(second);
             }
             catch (Exception ex)
             {
@@ -434,17 +505,20 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 // Basic validation.
-                if (source == null || source.Count == 0) return result;
-                if (index < 0 || index >= source.Count) return result;
+                if (source == null) return result;
+                if (index < 0) return result;
 
-                // Snapshot the collection to an array so that any concurrent changes to 'source'
-                // made by another thread cannot affect our calculation.
-                var buffer = new TSource[source.Count];
-                source.CopyTo(buffer, 0);
+                var syncRoot = CollectionExtensions.GetSynchronizationRoot(source);
+                if (syncRoot == null)
+                {
+                    result = ReadFromEnd(source, index);
+                    return result;
+                }
 
-                // Locate the element:  last element is buffer.Length-1, etc.
-                var targetIndex = buffer.Length - 1 - index;
-                result = buffer[targetIndex];
+                lock (syncRoot)
+                {
+                    result = ReadFromEnd(source, index);
+                }
             }
             catch (Exception ex)
             {
@@ -453,6 +527,31 @@ namespace xyLOGIX.Core.Extensions
 
                 result = default;
             }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Reads a single position from the end of a list while the caller
+        /// controls synchronized access.
+        /// </summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="source">(Required.) The list to inspect.</param>
+        /// <param name="index">(Required.) The zero-based offset from the last element.</param>
+        /// <returns>
+        /// The requested element, or its default value when the offset is outside
+        /// the list.
+        /// </returns>
+        private static T ReadFromEnd<T>(IList<T> source, int index)
+        {
+            T result = default;
+            if (source == null) return result;
+            if (index < 0) return result;
+
+            var position = source.Count - 1 - index;
+            if (position < 0) return result;
+
+            result = source[position];
 
             return result;
         }
@@ -477,12 +576,17 @@ namespace xyLOGIX.Core.Extensions
                 if (list == null) return;
                 if (list.IsReadOnly) return;
                 if (index < 0) return;
-                if (index >= list.Count) return;
                 if (count <= 0) return;
-                if (count > list.Count - index) return;
 
-                for (var i = index + count - 1; i >= index; i--)
-                    list.RemoveAt(i);
+                ApplyChange(
+                    list, () =>
+                    {
+                        if (count > list.Count - index) return;
+
+                        for (var i = index + count - 1; i >= index; i--)
+                            list.RemoveAt(i);
+                    }
+                );
             }
             catch (Exception ex)
             {
@@ -492,55 +596,26 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Returns a new collection that contains every element of
-        /// <paramref name="source" /><b>except</b> the last <paramref name="count" />
-        /// element(s).
+        /// Copies the prefix that remains after omitting a specified number of
+        /// trailing elements.
         /// </summary>
-        /// <typeparam name="TSource">
-        /// The element type of the <paramref name="source" />
-        /// collection.
-        /// </typeparam>
-        /// <param name="source">
-        /// (Required.) The input list. If it is
-        /// <see langword="null" /> or empty, the method returns an empty collection.
-        /// </param>
+        /// <typeparam name="TSource">The element type.</typeparam>
+        /// <param name="source">(Required.) The list to copy.</param>
         /// <param name="count">
-        /// (Required.) The number of trailing elements to omit. If
-        /// <paramref name="count" /> is less than or equal to zero, the method returns a
-        /// copy of the entire <paramref name="source" /> collection. If
-        /// <paramref name="count" /> is greater than or equal to <c>source.Count</c>, the
-        /// method returns an empty collection.
+        /// (Required.) The number of trailing positions to omit. A
+        /// nonpositive count keeps every position.
         /// </param>
         /// <param name="includeNulls">
-        /// (Optional.) If <see langword="true" />, the method
-        /// copies <see langword="null" /> value(s) that may be present in the specified
-        /// <paramref name="source" /> collection to the resulting collection; if
-        /// <see langword="false" />, the method skips <see langword="null" /> value(s) in
-        /// the specified <paramref name="source" /> collection.
-        /// <para />
-        /// The default value of this parameter is <see langword="true" />.
+        /// (Optional.) Set to false to skip null entries in the
+        /// retained prefix. The default is true.
         /// </param>
         /// <remarks>
-        ///     <list type="bullet">
-        ///         <item>
-        ///             <description>
-        ///             The method never throws; on any unexpected failure it
-        ///             logs the exception and returns an empty
-        ///             <see cref="T:AdvisableCollection{TSource}" />.
-        ///             </description>
-        ///         </item>
-        ///         <item>
-        ///         The implementation avoids LINQ and allocates exactly one result
-        ///         collection. It is thread-safe because it works against a snapshot of
-        ///         <paramref name="source" /> taken at the moment of invocation.
-        ///         </item>
-        ///     </list>
+        /// The method copies the source before filtering. Callers must coordinate
+        /// writers to ordinary lists while the copy is made.
         /// </remarks>
         /// <returns>
-        /// A new <see cref="T:AdvisableCollection{TSource}" /> that contains all
-        /// elements of <paramref name="source" /> except the last
-        /// <paramref name="count" />; or an empty collection under the conditions noted
-        /// above.
+        /// A new list, even when no positions are omitted. A missing input, an
+        /// empty prefix or a failed copy produces an empty list.
         /// </returns>
         [return: NotLogged]
         public static IList<TSource> TakeAllButLast<TSource>(
@@ -556,22 +631,10 @@ namespace xyLOGIX.Core.Extensions
                 // Validate the source collection.
                 if (source == null) return result;
 
-                var sourceArray = source.ToArray();
+                var sourceArray = source.Snapshot();
+                if (count >= sourceArray.Length) return result;
 
-                if (sourceArray == null) return result;
-                if (sourceArray.Length <= 0) return result;
-
-                // If the caller asked to omit zero elements, return a copy of the source.
-                if (count <= 0) return source;
-
-                // If the caller asked to omit more (or the same number of) elements than exist, the
-                // result is empty.
-                if (count >= sourceArray.Length)
-                    return result; // empty
-
-                // Snapshot the current state to avoid multi-thread interference.
-                var length = sourceArray.Length;
-                var takeUpToIndex = length - count; // exclusive upper bound
+                var takeUpToIndex = sourceArray.Length - Math.Max(0, count);
 
                 // Reserve capacity to avoid repeated reallocations.
                 result = new AdvisableCollection<TSource>(takeUpToIndex);
@@ -595,28 +658,16 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>
-        /// Adds the specified <paramref name="items" /> to an instance of
-        /// <see cref="T:xyLOGIX.Collections.Synchronized.ConcurrentList`1" />.
-        /// </summary>
-        /// <typeparam name="T">(Required.) Data type of each element.</typeparam>
-        /// <param name="items">
-        /// (Required.) Enumerable collection of items to be added to
-        /// the new list.
-        /// </param>
+        /// <summary>Copies the elements into a new synchronized list in enumeration order.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="items">(Required.) The source sequence.</param>
         /// <remarks>
-        /// If no <paramref name="items" /> are supplied, or the
-        /// <paramref name="items" /> parameter is set to a <see langword="null" />
-        /// reference, then this method returns the empty collection.
-        /// <para />
-        /// The collection to be returned has its excess memory storage reduced to match
-        /// the actual number of items in the collection, and the garbage collector is run,
-        /// prior to being returned by this method.
+        /// The method reads the source once and trims unused capacity after the
+        /// copy.
         /// </remarks>
         /// <returns>
-        /// Adds the provided <paramref name="items" /> to a new instance of
-        /// <see cref="T:xyLOGIX.Collections.Synchronized.ConcurrentList`1" />, and returns
-        /// a reference to it.
+        /// A new synchronized list, or an empty list if the input is missing or
+        /// the copy fails.
         /// </returns>
         public static IList<T> ToConcurrentList<T>(this IEnumerable<T> items)
         {
@@ -626,12 +677,10 @@ namespace xyLOGIX.Core.Extensions
             {
                 if (items == null) return result;
 
-                foreach (var element in items) result.Add(element);
+                var elements = items.ReadOnce();
+                foreach (var element in elements) result.Add(element);
 
-                /* NOTE: We must pierce the IList<T> interface and call the TrimExcess() method of
-                 the concrete class here, in order to avoid an exception. */
-
-                ((ConcurrentList<T>)result).TrimExcess();
+                if (result is ConcurrentList<T> concurrent) concurrent.TrimExcess();
             }
             catch (Exception ex)
             {
@@ -644,218 +693,88 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>
-        /// Writes a list variable out in “Pythonic” notation, e.g.,
-        /// <c>[ 1, 2, 3 ]</c>.
-        /// </summary>
-        /// <typeparam name="T">The type of each element of the list.</typeparam>
-        /// <param name="list">List to be written.</param>
+        /// <summary>Formats the non-null entries of a list for logging.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="list">(Required.) The list to format.</param>
         /// <param name="max">
-        /// Maximum number of items to include before appending an
-        /// ellipsis; must be <c>&gt;= 1</c>. Default is <c>2</c>.
+        /// (Optional.) The maximum number of entries to display. The
+        /// default is two.
         /// </param>
-        /// <param name="all">
-        /// <see langword="true" /> to write **every** non-null item,
-        /// <see langword="false" /> (to write only the first <paramref name="max" />
-        /// items) is the default.
-        /// </param>
-        /// <returns>The list, formatted as a string for logging.</returns>
-        /// <remarks>
-        /// Per-item formatting is delegated to
-        /// <see cref="ObjectExtensions.ToLogRepresentation(object)" />, so any PostSharp
-        /// <c>Formatter&lt;T&gt;</c> you register is automatically applied.
-        /// </remarks>
+        /// <param name="all">(Optional.) Set to true to display all non-null entries.</param>
+        /// <returns>
+        /// A bracketed list with an ellipsis only when another non-null entry was
+        /// omitted. A formatting failure includes the error message.
+        /// </returns>
         [Log(AttributeExclude = true), DebuggerStepThrough]
         public static string ToSetString<T>(this IList<T> list, int max = 2, bool all = false)
         {
-            var result = "[ ";
+            var result = "[]";
 
             try
             {
-                // Validate arguments first.
-                if (max < 1)
-                    throw new ArgumentOutOfRangeException(
-                        nameof(max), max, "The value of the 'max' parameter must be ≥ 1."
-                    );
-
-                // Empty or null list → simple brackets.
-                if (list == null || list.Count <= 0)
-                    return "[]";
-
-                var sb = new StringBuilder();
-
-                var limit = all ? list.Count : max;
-                if (limit < 1) return "[]"; // assume no items to write
-
-                var itemsWritten = 0;
-
-                for (var i = 0;
-                     i < list.Count && itemsWritten < limit;
-                     Interlocked.Increment(ref i))
-                {
-                    var item = list[i];
-                    if (item == null) continue; // skip nulls
-
-                    sb.Append(item.ToLogRepresentation());
-                    sb.Append(", ");
-
-                    Interlocked.Increment(ref itemsWritten);
-                }
-
-                if (sb.Length >= 2)
-                    sb.Length -= 2; // trim trailing ", "
-
-                if (!all && list.Count > max)
-                    sb.Append(", ...");
-
-                result += sb.ToString();
+                result = FormatSet(list, max, true, all);
             }
             catch (Exception ex)
             {
-                result += $"<error: '{ex.Message}'>";
+                result = $"[ <error: '{ex.Message}'> ]";
             }
-
-            result += " ]";
 
             return result;
         }
 
-        /// <summary>
-        /// Converts an <see cref="T:System.Collections.Generic.ICollection`1" />
-        /// to a concise, Pythonic, set-style string (e.g., <c>[ 1, 2, 3, ... ]</c>) for
-        /// logging.
-        /// </summary>
-        /// <typeparam name="T">Type of the collection item.</typeparam>
-        /// <param name="collection">The collection to format.</param>
+        /// <summary>Formats the non-null entries of a collection for logging.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="collection">(Required.) The collection to format.</param>
         /// <param name="max">
-        /// Maximum number of items to include before appending an
-        /// ellipsis; must be <c>&gt;= 1</c>. Defaults to <see langword="2" />.
+        /// (Optional.) The maximum number of entries to display. The
+        /// default is two.
         /// </param>
-        /// <remarks>
-        /// Uses <see cref="ObjectExtensions.ToLogRepresentation(object)" /> for
-        /// per-item formatting, so any <c>Formatter&lt;T&gt;</c> you register with
-        /// PostSharp is automatically honored.
-        /// </remarks>
         /// <returns>
-        /// A string such as <c>[ 42, 99 ]</c>, <c>[ &lt;null&gt; ]</c>,
-        /// <c>[ person:Brian, ... ]</c>, etc.
+        /// A bracketed list with an ellipsis when more non-null entries are
+        /// available. A failed conversion returns an error marker.
         /// </returns>
         [DebuggerStepThrough]
         public static string ToSetString<T>(this ICollection<T> collection, int max = 2)
         {
-            var result = "[ ";
+            var result = "[]";
 
             try
             {
-                // Fail-fast validation of arguments.
-                if (max < 1)
-                    throw new ArgumentOutOfRangeException(
-                        nameof(max), max, "The value of the 'max' parameter must be ≥ 1."
-                    );
-
-                // Empty or null collection → simple brackets.
-                if (collection == null || collection.Count <= 0)
-                    return "[]";
-
-                // Take (max + 1) to know whether we truncated without double-enumerating.
-                var items = new AdvisableCollection<object>(collection.Count);
-
-                var itemsTaken = 0;
-                foreach (object item in collection)
-                {
-                    if (item == null) continue; // skip nulls
-                    items.Add(item);
-                    Interlocked.Increment(ref itemsTaken);
-
-                    // stop at the greater of max or collection.Count
-                    if (itemsTaken >= max + 1) break;
-                }
-
-                var sb = new StringBuilder();
-
-                foreach (var item in items.Take(max))
-                {
-                    sb.Append(item.ToLogRepresentation());
-                    sb.Append(", ");
-                }
-
-                if (sb.Length >= 2)
-                    sb.Length -= 2; // trim trailing ", "
-
-                if (items.Count > max)
-                    sb.Append(", ...");
-
-                result += sb.ToString();
+                result = FormatSet(collection, max, true, false);
             }
             catch (Exception ex)
             {
                 // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
-                result += "<error>";
+                result = "[ <error> ]";
             }
 
-            result += " ]";
             return result;
         }
 
-        /// <summary>
-        /// Writes a list variable out as a Pythonic list, [1,2,3,4] e.g. Stops
-        /// past the tenth item.
-        /// </summary>
-        /// <param name="source">Collection to be written.</param>
+        /// <summary>Formats a sequence for logging, including null entries.</summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="source">(Required.) The input sequence.</param>
         /// <param name="max">
-        /// (Optional.) Integer value specifying the max number of
-        /// element(s) of the collection to write.
-        /// <para />
-        /// Must be one or greater.
-        /// <para />
-        /// The default value of this parameter is 2.
+        /// (Optional.) The positive number of entries to display. The
+        /// default is two.
         /// </param>
-        /// <typeparam name="T">The type of each element of the list.</typeparam>
-        /// <returns>The <paramref name="source" />, formatted as a set string.</returns>
         /// <remarks>
-        /// This method is helpful for writing some of the members of a collection
-        /// to a log file.
+        /// A streaming source is read only through the first omitted item. An
+        /// invalid limit throws an <see cref="T:System.ArgumentOutOfRangeException" /> for
+        /// a non-null source.
         /// </remarks>
+        /// <returns>A bracketed list with an ellipsis when more entries are available.</returns>
         [DebuggerStepThrough]
         public static string ToSetString<T>(this IEnumerable<T> source, int max = 2)
         {
-            if (source == null) return "[]";
-            if (max < 1)
-                throw new ArgumentOutOfRangeException(
-                    nameof(max), max, "The value of the 'max' parameter must be ≥ 1."
-                );
+            var result = "[]";
+            if (source == null) return result;
 
-            // Take (max + 1) to know whether we truncated without double-enumerating.
-            var items = new AdvisableCollection<object>();
-            items.Clear();
+            result = FormatSet(source, max, false, false);
 
-            var itemsTaken = 0;
-            foreach (object item in source)
-            {
-                items.Add(item);
-                Interlocked.Increment(ref itemsTaken);
-
-                // stop at the greater of max or collection.Count
-                if (itemsTaken >= max + 1) break;
-            }
-
-            if (items.Count == 0) return "[]";
-
-            var sb = new StringBuilder("[ ");
-
-            foreach (var item in items.Take(max))
-            {
-                sb.Append(item.ToLogRepresentation());
-                sb.Append(", ");
-            }
-
-            if (sb.Length > 2) sb.Length -= 2; // Trim trailing comma/space.
-            if (items.Count > max) sb.Append(", ...");
-
-            sb.Append(" ]");
-            return sb.ToString();
+            return result;
         }
     }
 }

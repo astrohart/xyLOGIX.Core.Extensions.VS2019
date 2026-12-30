@@ -11,6 +11,10 @@ namespace xyLOGIX.Core.Extensions.Providers.Interfaces
     /// Closing a form, destroying a handle, disposing a control or detaching
     /// a subtree ends its registrations. Register the child again after attaching it
     /// to a new tree.
+    /// <para />
+    /// Make the first registration on the UI thread. An active registration remembers
+    /// that thread even when no handle is available. A worker cannot remove the
+    /// registration, change it or use it to find the form.
     /// </remarks>
     public interface IControlFormAssociationProvider
     {
@@ -31,8 +35,9 @@ namespace xyLOGIX.Core.Extensions.Providers.Interfaces
         /// </summary>
         /// <param name="control">(Optional.) The child whose registration to check.</param>
         /// <returns>
-        /// The current live form, or <see langword="null" /> if the registration
-        /// or form is unavailable.
+        /// The live form for a registered control on its UI thread, or
+        /// <see langword="null" /> when the association is unavailable or belongs to
+        /// another thread.
         /// </returns>
         Form GetFormFor(Control control);
 
@@ -42,8 +47,9 @@ namespace xyLOGIX.Core.Extensions.Providers.Interfaces
         /// </summary>
         /// <param name="control">(Optional.) The previously registered control.</param>
         /// <returns>
-        /// <see langword="true" /> if this call removed a registration. Repeating
-        /// the call returns <see langword="false" />.
+        /// <see langword="true" /> when the owner removed a registration. A
+        /// missing registration or a call from another thread returns
+        /// <see langword="false" />.
         /// </returns>
         bool Remove([NotLogged] Control control);
     }

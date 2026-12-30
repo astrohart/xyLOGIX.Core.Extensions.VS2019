@@ -41,9 +41,9 @@ namespace xyLOGIX.Core.Extensions
         /// <summary>A <see cref="T:System.String" /> that is set to the error prefix used by all debugging messages.</summary>
         private const string ErrorPrefix = "*** ERROR *** ";
 
-        /// <summary>A <see cref="T:System.String" /> containing a regular expression to match a GUID that is in all lowercase with no surrounding braces; e.g., for example, <c>b8f967ce-911d-4184-a0ba-b37e443b4541</c>.</summary>
+        /// <summary>Matches one lowercase GUID in hyphenated form, including both boundaries of the input.</summary>
         private const string GuidRegexLowercaseNoBraces =
-            @"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+            @"\A[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\z";
 
         /// <summary>Reference to an instance of <see cref="T:System.Globalization.TextInfo" /> that works for the <see cref="P:System.Globalization.CultureInfo.CurrentCulture" />.</summary>
         private static readonly TextInfo _textInfoFromCurrentCulture =
@@ -141,11 +141,10 @@ namespace xyLOGIX.Core.Extensions
         )
             => collection.Any(s => s.ContainsNoCase(value));
 
-        /// <summary>Determines if any of the <see cref="T:System.String" />s in <paramref name="targets" /> start with any of the specified <paramref name="values" />.</summary>
-        /// <param name="targets">(Required.) Collection of <see cref="T:System.String" /> value(s) that are to be searched.</param>
-        /// <param name="values">(Required.) One or more <see cref="T:System.String" /> value(s) that are to be used as search criteria.</param>
-        /// <remarks>If a <see langword="null" /> reference is passed as the argument of the <paramref name="targets" /> parameter, of if either of the <paramref name="targets" /> or <paramref name="values" /> parameter(s) refer to the empty collection, then this method returns <see langword="false" />.</remarks>
-        /// <returns><see langword="true" />if any of the <paramref name="targets" /> start with any of the <paramref name="values" />; <see langword="false" /> otherwise.</returns>
+        /// <summary>Searches the sequence once for a string that starts with any of the supplied prefixes.</summary>
+        /// <param name="targets">(Required.) The strings to search.</param>
+        /// <param name="values">(Required.) The prefixes to compare using the current culture and matching case.</param>
+        /// <returns><see langword="true" /> on the first match. The search ignores blank strings and prefixes and returns <see langword="false" /> if either input is missing or empty, no match exists, or the search fails.</returns>
         public static bool AnyStartWithAny(
             this IEnumerable<string> targets,
             params string[] values
@@ -156,11 +155,10 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (targets == null) return result;
-                if (targets.ToArray()
-                           .Length <= 0) return result;
+                if (values == null) return result;
                 if (values.Length <= 0) return result;
 
-                foreach (var target in targets.ToArray())
+                foreach (var target in targets.ReadOnce())
                 {
                     if (string.IsNullOrWhiteSpace(target)) continue;
                     if (!target.StartsWithAny(values)) continue;
@@ -196,9 +194,7 @@ namespace xyLOGIX.Core.Extensions
                 {
                     if (!char.IsLower(value[i])) continue;
 
-                    /*
-                     * If we are here, then we've encountered a lowercase letter.
-                     */
+                    /* If we are here, then we've encountered a lowercase letter. */
                     result = true;
                     break;
                 }
@@ -231,6 +227,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
                 result = text;
@@ -389,7 +386,9 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
+
                 result = string.Empty;
             }
 
@@ -444,14 +443,7 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                /*
-                 * For cybersecurity reasons, and to defeat reverse-engineering, check the value of
-                 * the 'comparisonType' parameter to ensure that it is not set to a value outside
-                 * the set of valid values defined by the System.StringComparison enumeration. In
-                 * principle, since all C# enums devolve to integer values, a hacker could insert a
-                 * different value into the CPU register that the 'comparisonType' parameter is read
-                 * from and thereby make this application do something it's not intended to do.
-                 */
+                /* For cybersecurity reasons, and to defeat reverse-engineering, check the value of the 'comparisonType' parameter to ensure that it is not set to a value outside the set of valid values defined by the System.StringComparison enumeration. In principle, since all C# enums devolve to integer values, a hacker could insert a different value into the CPU register that the 'comparisonType' parameter is read from and thereby make this application do something it's not intended to do. */
 
                 // Check to see whether the specified string comparison is within the defined value set.
                 if (!Enum.IsDefined(typeof(StringComparison), comparisonType))
@@ -479,6 +471,7 @@ namespace xyLOGIX.Core.Extensions
             catch (Exception ex)
             {
                 // dump all the exception info to the Debug output.
+
                 System.Diagnostics.Debug.WriteLine(ex);
 
                 result = false;
@@ -627,10 +620,10 @@ namespace xyLOGIX.Core.Extensions
                          .ToLowerInvariant()
                 );
 
-        /// <summary>Case-insensitive version of the collection Contains method.</summary>
-        /// <param name="collection">Collection to search.</param>
-        /// <param name="value">Value to compare.</param>
-        /// <returns>TRUE if the indicated value is in the specified collection, regardless of case; FALSE otherwise.</returns>
+        /// <summary>Searches the sequence once for a whole string that matches the requested value, ignoring case.</summary>
+        /// <param name="collection">(Required.) The strings to search.</param>
+        /// <param name="value">(Required.) The text to match. The comparison treats null, empty and whitespace-only strings as equivalent.</param>
+        /// <returns><see langword="true" /> on the first match or <see langword="false" /> if the sequence is missing, empty, has no match or cannot be read.</returns>
         public static bool ContainsNoCase(
             [NotLogged] this IEnumerable<string> collection,
             string value
@@ -641,9 +634,8 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 if (collection == null) return result;
-                if (!collection.Any()) return result;
 
-                foreach (var current in collection.ToArray())
+                foreach (var current in collection.ReadOnce())
                 {
                     if (!current.EqualsNoCase(
                             value, StringComparison.OrdinalIgnoreCase
@@ -660,7 +652,6 @@ namespace xyLOGIX.Core.Extensions
 
                 result = false;
             }
-
             DebugUtils.WriteLine(
                 DebugLevel.Debug,
                 $"StringExtensions.ContainsNoCase: Result = {result}"
@@ -704,10 +695,7 @@ namespace xyLOGIX.Core.Extensions
             {
                 if (string.IsNullOrWhiteSpace(value)) return result;
 
-                /*
-                 * reset the default return value to false, returning true only if a search of the
-                 * string, as a character array, turns up any whitespace character.
-                 */
+                /* reset the default return value to false, returning true only if a search of the string, as a character array, turns up any whitespace character. */
 
                 result = false;
 
@@ -986,10 +974,7 @@ namespace xyLOGIX.Core.Extensions
 
                 foreach (var item in list)
                 {
-                    /*
-                     * special case: if the current item is null or blank, and so is the value, then
-                     * return true immediately
-                     */
+                    /* special case: if the current item is null or blank, and so is the value, then return true immediately */
                     if (string.IsNullOrWhiteSpace(item) &&
                         string.IsNullOrWhiteSpace(value)) return true;
 
@@ -1029,17 +1014,11 @@ namespace xyLOGIX.Core.Extensions
 
                 foreach (var item in list)
                 {
-                    /*
-                     * special case: if the current item is null or blank, and so is the value, then
-                     * return true immediately
-                     */
+                    /* special case: if the current item is null or blank, and so is the value, then return true immediately */
                     if (string.IsNullOrWhiteSpace(item) &&
                         string.IsNullOrWhiteSpace(value)) return true;
 
-                    /*
-                     * otherwise, skip the current item if it isn't equal to the value, regardless
-                     * of case.
-                     */
+                    /* otherwise, skip the current item if it isn't equal to the value, regardless of case. */
                     if (!item.Equals(
                             value, StringComparison.OrdinalIgnoreCase
                         )) continue;
@@ -1087,7 +1066,6 @@ namespace xyLOGIX.Core.Extensions
 
                 result = false;
             }
-
             DebugUtils.WriteLine(
                 DebugLevel.Debug,
                 $"StringExtensions.EqualsNoCase: Result = {result}"
@@ -1185,9 +1163,7 @@ namespace xyLOGIX.Core.Extensions
             {
                 if (string.IsNullOrWhiteSpace(value)) return result;
 
-                /*
-                 * Extract up to the FIRST occurrence of a colon.
-                 */
+                /* Extract up to the FIRST occurrence of a colon. */
 
                 var colonIndex = value.IndexOf(':');
                 if (colonIndex <= 0) return value;
@@ -1196,7 +1172,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
-                // Log exception details
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
                 result = value;
@@ -1566,6 +1542,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(path))
                 {
                     // The parameter, 'path' was either passed a null value, or it is blank.  This is not desirable.
+
                     DebugUtils.WriteLine(
                         DebugLevel.Error,
                         "StringExtensions.IsAbsolutePath: *** ERROR *** The parameter, 'path', was either passed a null value, or it is blank. Stopping..."
@@ -1579,7 +1556,6 @@ namespace xyLOGIX.Core.Extensions
                     // stop.
                     return result;
                 }
-
                 DebugUtils.WriteLine(
                     DebugLevel.Info,
                     "*** SUCCESS *** The parameter, 'path', is not blank.  Proceeding..."
@@ -1594,6 +1570,7 @@ namespace xyLOGIX.Core.Extensions
                 if (!Path.IsPathRooted(path))
                 {
                     // The specified pathname is NOT rooted.  This is not desirable.
+
                     DebugUtils.WriteLine(
                         DebugLevel.Error,
                         "*** ERROR *** The specified pathname is NOT rooted.  Stopping..."
@@ -1607,7 +1584,6 @@ namespace xyLOGIX.Core.Extensions
                     // stop.
                     return result;
                 }
-
                 DebugUtils.WriteLine(
                     DebugLevel.Info,
                     "StringExtensions.IsAbsolutePath: *** SUCCESS *** The specified pathname is rooted.  Proceeding..."
@@ -1626,6 +1602,7 @@ namespace xyLOGIX.Core.Extensions
                         ))
                 {
                     // The path root is equal to the directory-separator character.  This is not desirable.
+
                     DebugUtils.WriteLine(
                         DebugLevel.Error,
                         "*** ERROR *** The path root is equal to the directory-separator character.  Stopping..."
@@ -1639,16 +1616,12 @@ namespace xyLOGIX.Core.Extensions
                     // stop.
                     return result;
                 }
-
                 DebugUtils.WriteLine(
                     DebugLevel.Info,
                     "StringExtensions.IsAbsolutePath: *** SUCCESS *** The path root does NOT equal the directory-separator character.  Proceeding..."
                 );
 
-                /*
-                 * If we made it this far with no Exception(s) getting caught, then assume that the
-                 * operation(s) succeeded.
-                 */
+                /* If we made it this far with no Exception(s) getting caught, then assume that the operation(s) succeeded. */
 
                 result = true;
             }
@@ -1659,7 +1632,6 @@ namespace xyLOGIX.Core.Extensions
 
                 result = false;
             }
-
             DebugUtils.WriteLine(
                 DebugLevel.Debug,
                 $"StringExtensions.IsAbsolutePath: Result = {result}"
@@ -1709,10 +1681,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(valueExcludingWhiteSpace))
                     return result;
 
-                /*
-                 * This method must return TRUE even if the string contains whitespace characters,
-                 * yet it still fits the criteria otherwise.
-                 */
+                /* This method must return TRUE even if the string contains whitespace characters, yet it still fits the criteria otherwise. */
 
                 result = valueExcludingWhiteSpace.All(char.IsLetterOrDigit);
             }
@@ -1742,10 +1711,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(valueExcludingWhiteSpace))
                     return result;
 
-                /*
-                 * This method must return TRUE even if the string contains whitespace characters,
-                 * yet it still fits the criteria otherwise.
-                 */
+                /* This method must return TRUE even if the string contains whitespace characters, yet it still fits the criteria otherwise. */
 
                 result = valueExcludingWhiteSpace.All(char.IsLetterOrDigit) &&
                          valueExcludingWhiteSpace.Where(char.IsLetter)
@@ -1777,10 +1743,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(valueExcludingWhiteSpace))
                     return result;
 
-                /*
-                 * This method must return TRUE even if the string contains whitespace characters,
-                 * yet it still fits the criteria otherwise.
-                 */
+                /* This method must return TRUE even if the string contains whitespace characters, yet it still fits the criteria otherwise. */
 
                 result = valueExcludingWhiteSpace.All(char.IsLetterOrDigit) &&
                          valueExcludingWhiteSpace.Where(char.IsLetter)
@@ -1825,7 +1788,6 @@ namespace xyLOGIX.Core.Extensions
 
                 result = false;
             }
-
             DebugUtils.WriteLine(
                 DebugLevel.Debug,
                 $"StringExtensions.IsBooleanValue: Result = {result}"
@@ -1848,9 +1810,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch
             {
-                /*
-                 * silence!
-                 */
+                /* silence! */
                 result = false;
             }
 
@@ -1931,10 +1891,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(valueExcludingWhiteSpace))
                     return result;
 
-                /*
-                 * This method must return TRUE even if the string contains whitespace characters,
-                 * yet it still fits the criteria otherwise.
-                 */
+                /* This method must return TRUE even if the string contains whitespace characters, yet it still fits the criteria otherwise. */
 
                 result = value.All(char.IsLower);
             }
@@ -1965,9 +1922,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch
             {
-                /*
-                 * silence!
-                 */
+                /* silence! */
                 result = false;
             }
 
@@ -1990,9 +1945,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch
             {
-                /*
-                 * silence!
-                 */
+                /* silence! */
                 result = false;
             }
 
@@ -2017,6 +1970,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(value))
                 {
                     // The parameter, 'value' was either passed a null value, or it is blank.  This is not desirable.
+
                     DebugUtils.WriteLine(
                         DebugLevel.Error,
                         "StringExtensions.IsNumericVerbose: *** ERROR *** The parameter, 'value', was either passed a null value, or it is blank. Stopping..."
@@ -2030,7 +1984,6 @@ namespace xyLOGIX.Core.Extensions
                     // stop.
                     return result;
                 }
-
                 DebugUtils.WriteLine(
                     DebugLevel.Info,
                     "*** SUCCESS *** The parameter 'value', is not blank.  Proceeding..."
@@ -2045,9 +1998,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch
             {
-                /*
-                 * silence!
-                 */
+                /* silence! */
                 result = false;
             }
 
@@ -2107,10 +2058,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(valueExcludingWhiteSpace))
                     return result;
 
-                /*
-                 * This method must return TRUE even if the string contains whitespace characters,
-                 * yet it still fits the criteria otherwise.
-                 */
+                /* This method must return TRUE even if the string contains whitespace characters, yet it still fits the criteria otherwise. */
 
                 result = valueExcludingWhiteSpace.All(char.IsUpper);
             }
@@ -2161,6 +2109,7 @@ namespace xyLOGIX.Core.Extensions
             try
             {
                 // Dump the parameter value to the log
+
                 DebugUtils.WriteLine(
                     DebugLevel.Debug,
                     $"StringExtensions.IsValidEmail: value = '{value}'"
@@ -2194,7 +2143,6 @@ namespace xyLOGIX.Core.Extensions
             {
                 IsEmailAddressInvalid = !result;
             }
-
             DebugUtils.WriteLine(
                 DebugLevel.Debug,
                 $"StringExtensions.IsValidEmail: Result = {result}"
@@ -2203,10 +2151,9 @@ namespace xyLOGIX.Core.Extensions
             return result;
         }
 
-        /// <summary>Determines if the specified <paramref name="value" /> is a string that contains a globally-unique identifier (GUID) that is in all lowercase with no surrounding curly braces; e.g., for example, <c>b68d770b-8e37-4a20-b2cc-6cbc2ef4f136</c>.</summary>
-        /// <param name="value">(Required.) A <see cref="T:System.String" /> containing the data to be validated.</param>
-        /// <remarks>This method returns <see langword="false" /> if the argument of the <paramref name="value" /> parameter is a <see langword="null" /> reference or consists of only whitespace characters, or is the <see cref="F:System.String.Empty" /> value.</remarks>
-        /// <returns><see langword="true" /> if the contents of <paramref name="value" /> consists of a single GUID that is in all lowercase with no surrounding curly braces; <see langword="false" /> otherwise.</returns>
+        /// <summary>Checks whether the entire string is one lowercase GUID in the hyphenated <c>D</c> format.</summary>
+        /// <param name="value">(Required.) The text to validate, such as <c>b68d770b-8e37-4a20-b2cc-6cbc2ef4f136</c>.</param>
+        /// <returns><see langword="true" /> for an exact match. Braces, uppercase letters, surrounding whitespace and additional text cause the check to return <see langword="false" />.</returns>
         [Log(AttributeExclude = true)]
         public static bool IsValidLowercaseGuidWithNoBraces(this string value)
         {
@@ -2251,7 +2198,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
-                // Dump the exception details to the log.
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
                 result = string.Empty;
@@ -2790,11 +2737,11 @@ namespace xyLOGIX.Core.Extensions
             catch (Exception ex)
             {
                 // dump all the exception info to the Debug output.
+
                 System.Diagnostics.Debug.WriteLine(ex);
 
                 result = message;
             }
-
             System.Diagnostics.Debug.WriteLine(
                 $"StringExtensions.RemoveErrorPrefix: Result = '{result}'"
             );
@@ -2863,7 +2810,9 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
+
                 result = text;
             }
 
@@ -2971,14 +2920,7 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                /*
-                 * For cybersecurity reasons, and to defeat reverse-engineering, check the value of
-                 * the 'comparisonType' parameter to ensure that it is not set to a value outside
-                 * the set of valid values defined by the System.StringComparison enumeration. In
-                 * principle, since all C# enums devolve to integer values, a hacker could insert a
-                 * different value into the CPU register that the 'comparisonType' parameter is read
-                 * from and thereby make this application do something it's not intended to do.
-                 */
+                /* For cybersecurity reasons, and to defeat reverse-engineering, check the value of the 'comparisonType' parameter to ensure that it is not set to a value outside the set of valid values defined by the System.StringComparison enumeration. In principle, since all C# enums devolve to integer values, a hacker could insert a different value into the CPU register that the 'comparisonType' parameter is read from and thereby make this application do something it's not intended to do. */
 
                 System.Diagnostics.Debug.WriteLine(
                     $"*** StringExtensions.Replace: Checking whether the string comparison, '{comparisonType}', is within the defined value set..."
@@ -2988,6 +2930,7 @@ namespace xyLOGIX.Core.Extensions
                 if (!Enum.IsDefined(typeof(StringComparison), comparisonType))
                 {
                     // The specified string comparison type is NOT within the defined value set.  This is not desirable.
+
                     System.Diagnostics.Debug.WriteLine(
                         $"*** ERROR *** The string comparison, '{comparisonType}', is NOT within the defined value set.  Stopping..."
                     );
@@ -2999,7 +2942,6 @@ namespace xyLOGIX.Core.Extensions
                     // stop.
                     return result;
                 }
-
                 System.Diagnostics.Debug.WriteLine(
                     $"StringExtensions.Replace: *** SUCCESS *** The string comparison, '{comparisonType}', is within the defined value set.  Proceeding..."
                 );
@@ -3012,6 +2954,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(source))
                 {
                     // The parameter, 'source' was either passed a null value, or it is blank.  This is not desirable.
+
                     System.Diagnostics.Debug.WriteLine(
                         "StringExtensions.Replace: The parameter, 'source' was either passed a null value, or it is blank. Stopping..."
                     );
@@ -3023,7 +2966,6 @@ namespace xyLOGIX.Core.Extensions
                     // stop.
                     return result;
                 }
-
                 System.Diagnostics.Debug.WriteLine(
                     "*** SUCCESS *** The parameter 'source' is not blank.  Proceeding..."
                 );
@@ -3036,6 +2978,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(oldValue))
                 {
                     // The parameter, 'oldValue' was either passed a null value, or it is blank.  This is not desirable.
+
                     System.Diagnostics.Debug.WriteLine(
                         "StringExtensions.Replace: The parameter, 'oldValue' was either passed a null value, or it is blank. Stopping..."
                     );
@@ -3047,7 +2990,6 @@ namespace xyLOGIX.Core.Extensions
                     // stop.
                     return result;
                 }
-
                 System.Diagnostics.Debug.WriteLine(
                     "*** SUCCESS *** The parameter 'oldValue' is not blank.  Proceeding..."
                 );
@@ -3078,11 +3020,11 @@ namespace xyLOGIX.Core.Extensions
             catch (Exception ex)
             {
                 // dump all the exception info to the Debug output.
+
                 System.Diagnostics.Debug.WriteLine(ex);
 
                 result = source;
             }
-
             System.Diagnostics.Debug.WriteLine(
                 $"StringExtensions.Replace: Result = '{result}'"
             );
@@ -3109,11 +3051,7 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                /*
-                 * NOTE: It is not necessary to carry out the anti-reverse-engineering check on the
-                 * value of the 'comparisonType' parameter, since the parameter is ignored.
-                 * StringComparison.Ordinal is used by default.
-                 */
+                /* NOTE: It is not necessary to carry out the anti-reverse-engineering check on the value of the 'comparisonType' parameter, since the parameter is ignored. StringComparison.Ordinal is used by default. */
 
                 System.Diagnostics.Debug.WriteLine(
                     "StringExtensions.Replace *** INFO: Checking whether the value of the parameter, 'source', is blank..."
@@ -3123,6 +3061,7 @@ namespace xyLOGIX.Core.Extensions
                 if (string.IsNullOrWhiteSpace(source))
                 {
                     // The parameter, 'source' was either passed a null value, or it is blank.  This is not desirable.
+
                     System.Diagnostics.Debug.WriteLine(
                         "StringExtensions.Replace: The parameter, 'source' was either passed a null value, or it is blank. Stopping..."
                     );
@@ -3134,7 +3073,6 @@ namespace xyLOGIX.Core.Extensions
                     // stop.
                     return result;
                 }
-
                 System.Diagnostics.Debug.WriteLine(
                     "*** SUCCESS *** The parameter 'source' is not blank.  Proceeding..."
                 );
@@ -3148,9 +3086,9 @@ namespace xyLOGIX.Core.Extensions
             catch (Exception ex)
             {
                 // dump all the exception info to the Debug output.
+
                 System.Diagnostics.Debug.WriteLine(ex);
             }
-
             System.Diagnostics.Debug.WriteLine(
                 $"StringExtensions.Replace: Result = '{result}'"
             );
@@ -3176,10 +3114,7 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                /*
-                 * NOTE: A conscious choice has been deliberately made to NOT add logging statements
-                 * to this method, since it may be called very frequently.
-                 */
+                /* NOTE: A conscious choice has been deliberately made to NOT add logging statements to this method, since it may be called very frequently. */
 
                 if (string.IsNullOrWhiteSpace(source)) return result;
                 if (findWhatValues == null) return result;
@@ -3376,6 +3311,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
                 result = phrase;
@@ -3521,12 +3457,7 @@ namespace xyLOGIX.Core.Extensions
             {
                 if (string.IsNullOrWhiteSpace(value)) return result;
 
-                /*
-                 * If we are here, assume that the string, 'value', has a length that is greater
-                 * than, or equal to, one. If it has a length of one, simply check whether it begins
-                 * with a dash. If it has a length greater than one, check whether it begins with a
-                 * dash and that the following character is not also a dash.
-                 */
+                /* If we are here, assume that the string, 'value', has a length that is greater than, or equal to, one. If it has a length of one, simply check whether it begins with a dash. If it has a length greater than one, check whether it begins with a dash and that the following character is not also a dash. */
 
                 result = value.Length == 1
                     ? value.StartsWith("-", StringComparison.OrdinalIgnoreCase)
@@ -3632,12 +3563,7 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                /*
-                 * Obviously, the result of running this method in the event that the method is
-                 * passed the blank or empty string for the argument of the 'value' parameter, or
-                 * the blank or empty string for the argument of the 'suffix' parameter, is just the
-                 * suffix itself.
-                 */
+                /* Obviously, the result of running this method in the event that the method is passed the blank or empty string for the argument of the 'value' parameter, or the blank or empty string for the argument of the 'suffix' parameter, is just the suffix itself. */
 
                 if (string.IsNullOrWhiteSpace(value))
                     return suffix;
@@ -3654,7 +3580,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
-                // Ship the full exception details to the diagnostic log.
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
                 result = string.Empty;
@@ -3785,7 +3711,9 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
+
                 result = text;
             }
 
@@ -4115,7 +4043,7 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
-                // Log the exception
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
 
                 result = value;
@@ -4531,7 +4459,9 @@ namespace xyLOGIX.Core.Extensions
             }
             catch (Exception ex)
             {
+                // dump all the exception info to the log
                 DebugUtils.LogException(ex);
+
                 result = false;
             }
 

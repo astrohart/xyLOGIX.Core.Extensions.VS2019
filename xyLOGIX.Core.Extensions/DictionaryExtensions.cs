@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Linq;
 using xyLOGIX.Core.Debug;
 
 namespace xyLOGIX.Core.Extensions
@@ -26,12 +25,9 @@ namespace xyLOGIX.Core.Extensions
         static DictionaryExtensions() { }
 
         /// <summary>
-        /// Adds the specified <paramref name="key" /> and
-        /// <paramref name="value" /> to the specified <paramref name="dictionary" />, but
-        /// only if the specified <paramref name="key" /> is not already in the dictionary.
-        /// <para />
-        /// Otherwise, the entry having the specified <paramref name="key" /> will have its
-        /// value updated to be <paramref name="value" />.
+        /// Stores <paramref name="value" /> under <paramref name="key" /> in
+        /// <paramref name="dictionary" />. If the key already exists, the new value
+        /// replaces the previous one.
         /// </summary>
         /// <typeparam name="K">(Required.) Data type of the key.</typeparam>
         /// <typeparam name="V">(Required.) Data type of the value.</typeparam>
@@ -55,37 +51,29 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Adds all the elements of the <paramref name="quote" /> dictionary to
-        /// the <paramref name="target" /> dictionary.
-        /// <para />
-        /// Dupes are ignored.
+        /// Copies entries from the source dictionary into the destination,
+        /// replacing existing values for matching keys.
         /// </summary>
-        /// <typeparam name="K">(Required.) Data type of the key.</typeparam>
-        /// <typeparam name="V">(Required.) Data type of the value.</typeparam>
-        /// <param name="target">
-        /// (Required.) The dictionary that is to be the target of the
-        /// merge.
-        /// </param>
-        /// <param name="quote">
-        /// (Required.) A dictionary that has the items to be merged
-        /// in.
-        /// <para />
-        /// If this is the <see langword="null" /> or otherwise the default value of the
-        /// key's data type, then this method will do nothing.
-        /// </param>
+        /// <typeparam name="K">The key type.</typeparam>
+        /// <typeparam name="V">The value type.</typeparam>
+        /// <param name="target">(Required.) The destination dictionary.</param>
+        /// <param name="quote">(Required.) The source dictionary.</param>
         /// <remarks>
-        /// If a key in the <paramref name="quote" /> dictionary matches a key in
-        /// the <paramref name="target" /> dictionary, then the corresponding value is
-        /// overwritten.
+        /// A missing dictionary or a merge into the same instance does nothing.
+        /// Entries with a default key are skipped.
+        /// <para />
+        /// A failed write is logged and can leave earlier updates in place. Coordinate
+        /// writes to an ordinary destination dictionary for the duration of the merge.
         /// </remarks>
         public static void MergeWith<K, V>(this IDictionary<K, V> target, IDictionary<K, V> quote)
         {
             try
             {
                 if (target == null) return;
-                if (quote == null || !quote.Any()) return;
+                if (quote == null) return;
+                if (ReferenceEquals(target, quote)) return;
 
-                foreach (var kvp in quote)
+                foreach (var kvp in quote.ReadOnce())
                     target.AddDistinct(kvp.Key, kvp.Value);
             }
             catch (Exception ex)
@@ -95,49 +83,20 @@ namespace xyLOGIX.Core.Extensions
             }
         }
 
-        /// <summary>
-        /// Crates a
-        /// <see cref="T:System.Collections.Concurrent.ConcurrentDictionary`2" /> from an
-        /// <see cref="T:System.Collections.Generic.IEnumerable`1" /> according to the
-        /// specified <paramref name="keySelector" /> and
-        /// <paramref name="elementSelector" /> functions.
-        /// </summary>
-        /// <typeparam name="TSource">
-        /// (Required.) The type of the elements of
-        /// <paramref name="quote" />.
-        /// </typeparam>
-        /// <typeparam name="TKey">
-        /// (Required.) The type of the key returned by
-        /// <paramref name="keySelector" />.
-        /// </typeparam>
-        /// <typeparam name="TElement">
-        /// (Required.) The type of the value returned by
-        /// <paramref name="elementSelector" />.
-        /// </typeparam>
-        /// <param name="quote">
-        /// (Required.) An
-        /// <see cref="T:System.Collections.Generic.IEnumerable`1" /> to create a
-        /// <see cref="T:System.Collections.Concurrent.ConcurrentDictionary`2" /> from.
-        /// </param>
-        /// <param name="keySelector">
-        /// (Required.) A function to extract a key from each
-        /// element of <paramref name="quote" />.
-        /// </param>
-        /// <param name="elementSelector">
-        /// (Required.) A transform function to produce a
-        /// result element value from each element of <paramref name="quote" />.
-        /// </param>
+        /// <summary>Builds a concurrent dictionary from one pass over the input.</summary>
+        /// <typeparam name="TSource">The input element type.</typeparam>
+        /// <typeparam name="TKey">The key type.</typeparam>
+        /// <typeparam name="TElement">The stored value type.</typeparam>
+        /// <param name="quote">(Required.) The sequence to convert.</param>
+        /// <param name="keySelector">(Required.) Selects the key for each element.</param>
+        /// <param name="elementSelector">(Required.) Selects the value for each element.</param>
         /// <remarks>
-        /// If any of the inputs are invalid values, i.e., <see langword="null" />
-        /// reference and the like, or if an issue occurs during the generation of the
-        /// requested <c>Dictionary</c> object, then the method returns the empty
-        /// collection.
+        /// The last value for each key wins. Collection inputs are copied before
+        /// the selectors run. Other sequences can be single-use iterators.
         /// </remarks>
         /// <returns>
-        /// A
-        /// <see cref="T:System.Collections.Concurrent.ConcurrentDictionary`2" /> that
-        /// contains values of type <typeparamref name="TElement" /> selected from the
-        /// input sequence.
+        /// A concurrent dictionary, or an empty dictionary if an input is missing
+        /// or conversion fails.
         /// </returns>
         public static IDictionary<TKey, TElement> ToConcurrentDictionary<TSource, TKey, TElement>(
             this IEnumerable<TSource> quote,
@@ -149,11 +108,11 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                if (quote == null || !quote.Any()) return result;
+                if (quote == null) return result;
                 if (keySelector == null) return result;
                 if (elementSelector == null) return result;
 
-                foreach (var value in quote)
+                foreach (var value in quote.ReadForCallbacks())
                     result[keySelector(value)] = elementSelector(value);
             }
             catch (Exception ex)

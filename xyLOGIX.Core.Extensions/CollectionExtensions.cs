@@ -1,5 +1,7 @@
 ﻿using PostSharp.Patterns.Diagnostics;
 using System;
+using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -73,13 +75,13 @@ namespace xyLOGIX.Core.Extensions
         /// <param name="values">(Required.) The sequence to search.</param>
         /// <param name="predicate">(Required.) The test to apply to each non-null element.</param>
         /// <remarks>
-        /// The method copies a collection once before running user code so the
-        /// predicate can change that collection. Other sequences are read once as needed.
-        /// Synchronize concurrent writes while copying or enumerating.
+        /// The predicate can change the original collection because it runs
+        /// against a copy after the collection lock is released. Other sequences are read
+        /// once as needed. Coordinate any writers that do not share a collection lock.
         /// </remarks>
         /// <returns>
-        /// True if an element passes the test. Missing inputs, an empty sequence
-        /// or a failed search return false.
+        /// True when an element passes the test. Missing inputs, an empty
+        /// sequence or a failed search return false.
         /// </returns>
         public static bool AnyAre<T>(this IEnumerable<T> values, Func<T, bool> predicate)
         {
@@ -90,7 +92,7 @@ namespace xyLOGIX.Core.Extensions
                 if (values == null) return result;
                 if (predicate == null) return result;
 
-                var candidates = values is ICollection<T> ? values.ToArray() : values;
+                var candidates = values.ReadForCallbacks();
                 foreach (var value in candidates)
                 {
                     if (value == null) continue;
@@ -107,6 +109,24 @@ namespace xyLOGIX.Core.Extensions
 
                 result = false;
             }
+
+            return result;
+        }
+
+        /// <summary>Finds the lock a synchronized collection shares with its writers.</summary>
+        /// <param name="source">(Required.) The object to inspect.</param>
+        /// <returns>
+        /// The shared lock, or null when the source does not advertise
+        /// synchronized access.
+        /// </returns>
+        internal static object GetSynchronizationRoot(object source)
+        {
+            object result = null;
+
+            if (!(source is ICollection collection)) return result;
+            if (!collection.IsSynchronized) return result;
+
+            result = collection.SyncRoot;
 
             return result;
         }
@@ -220,6 +240,91 @@ namespace xyLOGIX.Core.Extensions
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Copies collections before a callback can change their contents. Other
+        /// sequences retain their streaming behavior.
+        /// </summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="source">(Required.) The input sequence.</param>
+        /// <returns>
+        /// A private copy of a collection or the original sequence for a single
+        /// pass.
+        /// </returns>
+        internal static IEnumerable<T> ReadForCallbacks<T>(this IEnumerable<T> source)
+        {
+            if (source == null) throw new ArgumentNullException(nameof(source));
+            if (source is ICollection<T> || source is ICollection) return source.Snapshot();
+
+            return source;
+        }
+
+        /// <summary>
+        /// Prepares a single pass without holding a collection lock while the
+        /// caller reads the elements.
+        /// </summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="source">(Required.) The sequence to read.</param>
+        /// <returns>
+        /// An array for synchronized collections or the original sequence
+        /// otherwise.
+        /// </returns>
+        /// <remarks>
+        /// Writers to an ordinary mutable collection must coordinate with the
+        /// caller throughout enumeration.
+        /// </remarks>
+        internal static IEnumerable<T> ReadOnce<T>(this IEnumerable<T> source)
+        {
+            if (source == null) throw new ArgumentNullException(nameof(source));
+
+            var syncRoot = GetSynchronizationRoot(source);
+            if (syncRoot == null) return source;
+
+            lock (syncRoot)
+            {
+                return source.ToArray();
+            }
+        }
+
+        /// <summary>
+        /// Copies the input before the caller starts changing a collection or
+        /// invoking application code.
+        /// </summary>
+        /// <typeparam name="T">The element type.</typeparam>
+        /// <param name="source">(Required.) The elements to copy.</param>
+        /// <returns>A shallow copy in enumeration order.</returns>
+        /// <remarks>
+        /// For synchronized collections the same lock covers both reading the
+        /// count and copying the elements.
+        /// <para />
+        /// A concurrent dictionary supplies a safe traversal that can include changes made
+        /// during the copy. Use its own snapshot operation when all entries must reflect
+        /// one instant. Coordinate writers to ordinary collections throughout the copy.
+        /// </remarks>
+        internal static T[] Snapshot<T>(this IEnumerable<T> source)
+        {
+            if (source == null) throw new ArgumentNullException(nameof(source));
+            if (source is IProducerConsumerCollection<T> concurrent) return concurrent.ToArray();
+
+            var syncRoot = GetSynchronizationRoot(source);
+            if (syncRoot != null)
+            {
+                lock (syncRoot)
+                {
+                    return source.ToArray();
+                }
+            }
+
+            if (source is T[] || source is List<T> || !(source is ICollection<T>))
+                return source.ToArray();
+
+            // A concurrent dictionary can change between Count and CopyTo. Follow its enumerator
+            // instead.
+            var items = new List<T>();
+            foreach (var item in source) items.Add(item);
+
+            return items.ToArray();
         }
     }
 }

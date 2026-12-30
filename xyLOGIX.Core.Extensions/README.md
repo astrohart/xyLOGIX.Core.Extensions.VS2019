@@ -43,9 +43,13 @@
 - [CollectionExtensions](#T-xyLOGIX-Core-Extensions-CollectionExtensions 'xyLOGIX.Core.Extensions.CollectionExtensions')
   - [AddMultiple\`\`1(collection,items)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-AddMultiple``1-System-Collections-Generic-ICollection{``0},``0[]- 'xyLOGIX.Core.Extensions.CollectionExtensions.AddMultiple``1(System.Collections.Generic.ICollection{``0},``0[])')
   - [AnyAre\`\`1(values,predicate)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-AnyAre``1-System-Collections-Generic-IEnumerable{``0},System-Func{``0,System-Boolean}- 'xyLOGIX.Core.Extensions.CollectionExtensions.AnyAre``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean})')
+  - [GetSynchronizationRoot(source)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-GetSynchronizationRoot-System-Object- 'xyLOGIX.Core.Extensions.CollectionExtensions.GetSynchronizationRoot(System.Object)')
   - [IsEmpty\`\`1(collection)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-IsEmpty``1-System-Collections-Generic-ICollection{``0}- 'xyLOGIX.Core.Extensions.CollectionExtensions.IsEmpty``1(System.Collections.Generic.ICollection{``0})')
   - [IsNullOrEmpty\`\`1(collection)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-IsNullOrEmpty``1-System-Collections-Generic-ICollection{``0}- 'xyLOGIX.Core.Extensions.CollectionExtensions.IsNullOrEmpty``1(System.Collections.Generic.ICollection{``0})')
   - [IsOneOf\`\`1(obj)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-IsOneOf``1-System-Object- 'xyLOGIX.Core.Extensions.CollectionExtensions.IsOneOf``1(System.Object)')
+  - [ReadForCallbacks\`\`1(source)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-ReadForCallbacks``1-System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.CollectionExtensions.ReadForCallbacks``1(System.Collections.Generic.IEnumerable{``0})')
+  - [ReadOnce\`\`1(source)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-ReadOnce``1-System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.CollectionExtensions.ReadOnce``1(System.Collections.Generic.IEnumerable{``0})')
+  - [Snapshot\`\`1(source)](#M-xyLOGIX-Core-Extensions-CollectionExtensions-Snapshot``1-System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.CollectionExtensions.Snapshot``1(System.Collections.Generic.IEnumerable{``0})')
 - [ComboBoxExtensions](#T-xyLOGIX-Core-Extensions-ComboBoxExtensions 'xyLOGIX.Core.Extensions.ComboBoxExtensions')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-ComboBoxExtensions-#cctor 'xyLOGIX.Core.Extensions.ComboBoxExtensions.#cctor')
   - [BindToEnum\`\`1(comboBox,defaultSelection)](#M-xyLOGIX-Core-Extensions-ComboBoxExtensions-BindToEnum``1-System-Windows-Forms-ComboBox,``0- 'xyLOGIX.Core.Extensions.ComboBoxExtensions.BindToEnum``1(System.Windows.Forms.ComboBox,``0)')
@@ -112,9 +116,8 @@
   - [ForEach\`\`1(collection,action)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-ForEach``1-System-Collections-Generic-IList{``0},System-Action{``0}- 'xyLOGIX.Core.Extensions.EnumerableExtensions.ForEach``1(System.Collections.Generic.IList{``0},System.Action{``0})')
   - [ForEach\`\`1(collection,action)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-ForEach``1-System-Collections-Generic-IEnumerable{``0},System-Action{``0}- 'xyLOGIX.Core.Extensions.EnumerableExtensions.ForEach``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0})')
   - [IsAnyOf\`\`1(value,testObjects)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-IsAnyOf``1-``0,``0[]- 'xyLOGIX.Core.Extensions.EnumerableExtensions.IsAnyOf``1(``0,``0[])')
-  - [ShuffleIterator\`\`1(quote,rng)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-ShuffleIterator``1-System-Collections-Generic-IEnumerable{``0},System-Random- 'xyLOGIX.Core.Extensions.EnumerableExtensions.ShuffleIterator``1(System.Collections.Generic.IEnumerable{``0},System.Random)')
+  - [ShuffleIterator\`\`1(quote)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-ShuffleIterator``1-System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.EnumerableExtensions.ShuffleIterator``1(System.Collections.Generic.IEnumerable{``0})')
   - [Shuffle\`\`1(quote)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-Shuffle``1-System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.EnumerableExtensions.Shuffle``1(System.Collections.Generic.IEnumerable{``0})')
-  - [Shuffle\`\`1(quote,rng)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-Shuffle``1-System-Collections-Generic-IEnumerable{``0},System-Random- 'xyLOGIX.Core.Extensions.EnumerableExtensions.Shuffle``1(System.Collections.Generic.IEnumerable{``0},System.Random)')
   - [TakeAllButLast\`\`1(quote)](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-TakeAllButLast``1-System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.EnumerableExtensions.TakeAllButLast``1(System.Collections.Generic.IEnumerable{``0})')
 - [FormExtensions](#T-xyLOGIX-Core-Extensions-FormExtensions 'xyLOGIX.Core.Extensions.FormExtensions')
   - [#cctor()](#M-xyLOGIX-Core-Extensions-FormExtensions-#cctor 'xyLOGIX.Core.Extensions.FormExtensions.#cctor')
@@ -505,12 +508,15 @@
   - [AddDistinct\`\`1(list,item)](#M-xyLOGIX-Core-Extensions-ListExtensions-AddDistinct``1-System-Collections-Generic-IList{``0},``0- 'xyLOGIX.Core.Extensions.ListExtensions.AddDistinct``1(System.Collections.Generic.IList{``0},``0)')
   - [AddDistinct\`\`1(collection,item)](#M-xyLOGIX-Core-Extensions-ListExtensions-AddDistinct``1-System-Collections-Generic-ICollection{``0},``0- 'xyLOGIX.Core.Extensions.ListExtensions.AddDistinct``1(System.Collections.Generic.ICollection{``0},``0)')
   - [AddRange\`\`1(list,items)](#M-xyLOGIX-Core-Extensions-ListExtensions-AddRange``1-System-Collections-Generic-IList{``0},System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.ListExtensions.AddRange``1(System.Collections.Generic.IList{``0},System.Collections.Generic.IEnumerable{``0})')
+  - [ApplyChange(collection,change)](#M-xyLOGIX-Core-Extensions-ListExtensions-ApplyChange-System-Object,System-Action- 'xyLOGIX.Core.Extensions.ListExtensions.ApplyChange(System.Object,System.Action)')
   - [Clone\`\`1(source)](#M-xyLOGIX-Core-Extensions-ListExtensions-Clone``1-System-Collections-Generic-ICollection{``0}- 'xyLOGIX.Core.Extensions.ListExtensions.Clone``1(System.Collections.Generic.ICollection{``0})')
   - [DumpToLog\`\`1(list)](#M-xyLOGIX-Core-Extensions-ListExtensions-DumpToLog``1-System-Collections-Generic-IList{``0}- 'xyLOGIX.Core.Extensions.ListExtensions.DumpToLog``1(System.Collections.Generic.IList{``0})')
   - [FindIndex\`\`1(list,predicate)](#M-xyLOGIX-Core-Extensions-ListExtensions-FindIndex``1-System-Collections-Generic-IList{``0},System-Predicate{``0}- 'xyLOGIX.Core.Extensions.ListExtensions.FindIndex``1(System.Collections.Generic.IList{``0},System.Predicate{``0})')
+  - [FormatSet\`\`1(source,max,skipNulls,all)](#M-xyLOGIX-Core-Extensions-ListExtensions-FormatSet``1-System-Collections-Generic-IEnumerable{``0},System-Int32,System-Boolean,System-Boolean- 'xyLOGIX.Core.Extensions.ListExtensions.FormatSet``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Boolean,System.Boolean)')
   - [IsIdenticalTo\`\`1(left,right)](#M-xyLOGIX-Core-Extensions-ListExtensions-IsIdenticalTo``1-System-Collections-Generic-IList{``0},System-Collections-Generic-IList{``0}- 'xyLOGIX.Core.Extensions.ListExtensions.IsIdenticalTo``1(System.Collections.Generic.IList{``0},System.Collections.Generic.IList{``0})')
   - [IsOneOf(value,valueSet)](#M-xyLOGIX-Core-Extensions-ListExtensions-IsOneOf-System-Int32,System-Collections-Generic-IEnumerable{System-Int32}- 'xyLOGIX.Core.Extensions.ListExtensions.IsOneOf(System.Int32,System.Collections.Generic.IEnumerable{System.Int32})')
   - [NthLast\`\`1(source,index)](#M-xyLOGIX-Core-Extensions-ListExtensions-NthLast``1-System-Collections-Generic-IList{``0},System-Int32- 'xyLOGIX.Core.Extensions.ListExtensions.NthLast``1(System.Collections.Generic.IList{``0},System.Int32)')
+  - [ReadFromEnd\`\`1(source,index)](#M-xyLOGIX-Core-Extensions-ListExtensions-ReadFromEnd``1-System-Collections-Generic-IList{``0},System-Int32- 'xyLOGIX.Core.Extensions.ListExtensions.ReadFromEnd``1(System.Collections.Generic.IList{``0},System.Int32)')
   - [RemoveRange\`\`1(list,index,count)](#M-xyLOGIX-Core-Extensions-ListExtensions-RemoveRange``1-System-Collections-Generic-IList{``0},System-Int32,System-Int32- 'xyLOGIX.Core.Extensions.ListExtensions.RemoveRange``1(System.Collections.Generic.IList{``0},System.Int32,System.Int32)')
   - [TakeAllButLast\`\`1(source,count,includeNulls)](#M-xyLOGIX-Core-Extensions-ListExtensions-TakeAllButLast``1-System-Collections-Generic-IList{``0},System-Int32,System-Boolean- 'xyLOGIX.Core.Extensions.ListExtensions.TakeAllButLast``1(System.Collections.Generic.IList{``0},System.Int32,System.Boolean)')
   - [ToConcurrentList\`\`1(items)](#M-xyLOGIX-Core-Extensions-ListExtensions-ToConcurrentList``1-System-Collections-Generic-IEnumerable{``0}- 'xyLOGIX.Core.Extensions.ListExtensions.ToConcurrentList``1(System.Collections.Generic.IEnumerable{``0})')
@@ -1724,8 +1730,8 @@ Tests non-null elements in order and stops at the first match.
 
 ##### Returns
 
-True if an element passes the test. Missing inputs, an empty sequence
-or a failed search return false.
+True when an element passes the test. Missing inputs, an empty
+sequence or a failed search return false.
 
 ##### Parameters
 
@@ -1742,9 +1748,27 @@ or a failed search return false.
 
 ##### Remarks
 
-The method copies a collection once before running user code so the
-predicate can change that collection. Other sequences are read once as needed.
-Synchronize concurrent writes while copying or enumerating.
+The predicate can change the original collection because it runs
+against a copy after the collection lock is released. Other sequences are read
+once as needed. Coordinate any writers that do not share a collection lock.
+
+<a name='M-xyLOGIX-Core-Extensions-CollectionExtensions-GetSynchronizationRoot-System-Object-'></a>
+### GetSynchronizationRoot(source) `method`
+
+##### Summary
+
+Finds the lock a synchronized collection shares with its writers.
+
+##### Returns
+
+The shared lock, or null when the source does not advertise
+synchronized access.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| source | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | (Required.) The object to inspect. |
 
 <a name='M-xyLOGIX-Core-Extensions-CollectionExtensions-IsEmpty``1-System-Collections-Generic-ICollection{``0}-'></a>
 ### IsEmpty\`\`1(collection) `method`
@@ -1843,6 +1867,96 @@ This method is useful for checking, say, if a
 
 To perform that check, you would pass
 `Tuple<Button, CheckBox, Label>` as this method's type parameter.
+
+<a name='M-xyLOGIX-Core-Extensions-CollectionExtensions-ReadForCallbacks``1-System-Collections-Generic-IEnumerable{``0}-'></a>
+### ReadForCallbacks\`\`1(source) `method`
+
+##### Summary
+
+Copies collections before a callback can change their contents. Other
+sequences retain their streaming behavior.
+
+##### Returns
+
+A private copy of a collection or the original sequence for a single
+pass.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| source | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The input sequence. |
+
+##### Generic Types
+
+| Name | Description |
+| ---- | ----------- |
+| T | The element type. |
+
+<a name='M-xyLOGIX-Core-Extensions-CollectionExtensions-ReadOnce``1-System-Collections-Generic-IEnumerable{``0}-'></a>
+### ReadOnce\`\`1(source) `method`
+
+##### Summary
+
+Prepares a single pass without holding a collection lock while the
+caller reads the elements.
+
+##### Returns
+
+An array for synchronized collections or the original sequence
+otherwise.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| source | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to read. |
+
+##### Generic Types
+
+| Name | Description |
+| ---- | ----------- |
+| T | The element type. |
+
+##### Remarks
+
+Writers to an ordinary mutable collection must coordinate with the
+caller throughout enumeration.
+
+<a name='M-xyLOGIX-Core-Extensions-CollectionExtensions-Snapshot``1-System-Collections-Generic-IEnumerable{``0}-'></a>
+### Snapshot\`\`1(source) `method`
+
+##### Summary
+
+Copies the input before the caller starts changing a collection or
+invoking application code.
+
+##### Returns
+
+A shallow copy in enumeration order.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| source | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The elements to copy. |
+
+##### Generic Types
+
+| Name | Description |
+| ---- | ----------- |
+| T | The element type. |
+
+##### Remarks
+
+For synchronized collections the same lock covers both reading the
+count and copying the elements.
+
+
+
+A concurrent dictionary supplies a safe traversal that can include changes made
+during the copy. Use its own snapshot operation when all entries must reflect
+one instant. Coordinate writers to ordinary collections throughout the copy.
 
 <a name='T-xyLOGIX-Core-Extensions-ComboBoxExtensions'></a>
 ## ComboBoxExtensions `type`
@@ -2709,48 +2823,40 @@ method.
 
 ##### Summary
 
-Expresses the specified `date` value as a
-[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') in `RFC 3339` format.
-
-
-
-The specified `date` is adjusted to be in UTC if it is not
-already.
+Formats an instant as a UTC timestamp for interchange using RFC 3339.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') is returned expressing
-the supplied `date` in `RFC 3339` format; otherwise, the
-[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is returned.
+A culture-independent timestamp with seven fractional digits and a
+trailing `Z`, such as `2026-12-29T22:05:02.7860000Z`, or
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') if formatting fails.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| date | [System.DateTime](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.DateTime 'System.DateTime') | (Required.) The [DateTime](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.DateTime 'System.DateTime') value that
-is to be formatted as a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'). |
+| date | [System.DateTime](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.DateTime 'System.DateTime') | (Required.) The instant to format. If the kind is
+unspecified, conversion to UTC treats the value as local time. |
 
 <a name='M-xyLOGIX-Core-Extensions-DateTimeExtensions-ToSentencePart-System-DateTime-'></a>
 ### ToSentencePart(dateTime) `method`
 
 ##### Summary
 
-Emits a string, based on the value of the specified
-`dateTime`, and in local time, that says, e.g.,
-`on 10/16/2024 at 4:59:02 PM`.
+Formats the local date and time of the same instant as part of a
+sentence, such as `on 10/16/2024 at 4:59:02 PM`.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
-required text; otherwise, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is
-returned.
+A phrase using the current culture's short date and a twelve-hour
+clock, or [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') if formatting fails.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| dateTime | [System.DateTime](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.DateTime 'System.DateTime') | (Required.) A [DateTime](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.DateTime 'System.DateTime') value
-that is to be expressed as part of a sentence. |
+| dateTime | [System.DateTime](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.DateTime 'System.DateTime') | (Required.) The instant to format. If the kind is
+unspecified, conversion to local time treats the value as UTC. |
 
 <a name='T-xyLOGIX-Core-Extensions-DateTimeOffsetExtensions'></a>
 ## DateTimeOffsetExtensions `type`
@@ -2904,14 +3010,9 @@ attribute in order to simplify the logging output.
 
 ##### Summary
 
-Adds the specified `key` and
-`value` to the specified `dictionary`, but
-only if the specified `key` is not already in the dictionary.
-
-
-
-Otherwise, the entry having the specified `key` will have its
-value updated to be `value`.
+Stores `value` under `key` in
+`dictionary`. If the key already exists, the new value
+replaces the previous one.
 
 ##### Parameters
 
@@ -2939,87 +3040,65 @@ key's data type, then this method will do nothing. |
 
 ##### Summary
 
-Adds all the elements of the `quote` dictionary to
-the `target` dictionary.
-
-
-
-Dupes are ignored.
+Copies entries from the source dictionary into the destination,
+replacing existing values for matching keys.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| target | [System.Collections.Generic.IDictionary{\`\`0,\`\`1}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IDictionary 'System.Collections.Generic.IDictionary{``0,``1}') | (Required.) The dictionary that is to be the target of the
-merge. |
-| quote | [System.Collections.Generic.IDictionary{\`\`0,\`\`1}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IDictionary 'System.Collections.Generic.IDictionary{``0,``1}') | (Required.) A dictionary that has the items to be merged
-in.
-
-
-
-If this is the `null` or otherwise the default value of the
-key's data type, then this method will do nothing. |
+| target | [System.Collections.Generic.IDictionary{\`\`0,\`\`1}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IDictionary 'System.Collections.Generic.IDictionary{``0,``1}') | (Required.) The destination dictionary. |
+| quote | [System.Collections.Generic.IDictionary{\`\`0,\`\`1}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IDictionary 'System.Collections.Generic.IDictionary{``0,``1}') | (Required.) The source dictionary. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| K | (Required.) Data type of the key. |
-| V | (Required.) Data type of the value. |
+| K | The key type. |
+| V | The value type. |
 
 ##### Remarks
 
-If a key in the `quote` dictionary matches a key in
-the `target` dictionary, then the corresponding value is
-overwritten.
+A missing dictionary or a merge into the same instance does nothing.
+Entries with a default key are skipped.
+
+
+
+A failed write is logged and can leave earlier updates in place. Coordinate
+writes to an ordinary destination dictionary for the duration of the merge.
 
 <a name='M-xyLOGIX-Core-Extensions-DictionaryExtensions-ToConcurrentDictionary``3-System-Collections-Generic-IEnumerable{``0},System-Func{``0,``1},System-Func{``0,``2}-'></a>
 ### ToConcurrentDictionary\`\`3(quote,keySelector,elementSelector) `method`
 
 ##### Summary
 
-Crates a
-[ConcurrentDictionary\`2](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Concurrent.ConcurrentDictionary`2 'System.Collections.Concurrent.ConcurrentDictionary`2') from an
-[IEnumerable\`1](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable`1 'System.Collections.Generic.IEnumerable`1') according to the
-specified `keySelector` and
-`elementSelector` functions.
+Builds a concurrent dictionary from one pass over the input.
 
 ##### Returns
 
-A
-[ConcurrentDictionary\`2](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Concurrent.ConcurrentDictionary`2 'System.Collections.Concurrent.ConcurrentDictionary`2') that
-contains values of type `TElement` selected from the
-input sequence.
+A concurrent dictionary, or an empty dictionary if an input is missing
+or conversion fails.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) An
-[IEnumerable\`1](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable`1 'System.Collections.Generic.IEnumerable`1') to create a
-[ConcurrentDictionary\`2](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Concurrent.ConcurrentDictionary`2 'System.Collections.Concurrent.ConcurrentDictionary`2') from. |
-| keySelector | [System.Func{\`\`0,\`\`1}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0,``1}') | (Required.) A function to extract a key from each
-element of `quote`. |
-| elementSelector | [System.Func{\`\`0,\`\`2}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0,``2}') | (Required.) A transform function to produce a
-result element value from each element of `quote`. |
+| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to convert. |
+| keySelector | [System.Func{\`\`0,\`\`1}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0,``1}') | (Required.) Selects the key for each element. |
+| elementSelector | [System.Func{\`\`0,\`\`2}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0,``2}') | (Required.) Selects the value for each element. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| TSource | (Required.) The type of the elements of
-`quote`. |
-| TKey | (Required.) The type of the key returned by
-`keySelector`. |
-| TElement | (Required.) The type of the value returned by
-`elementSelector`. |
+| TSource | The input element type. |
+| TKey | The key type. |
+| TElement | The stored value type. |
 
 ##### Remarks
 
-If any of the inputs are invalid values, i.e., `null`
-reference and the like, or if an issue occurs during the generation of the
-requested `Dictionary` object, then the method returns the empty
-collection.
+The last value for each key wins. Collection inputs are copied before
+the selectors run. Other sequences can be single-use iterators.
 
 <a name='M-xyLOGIX-Core-Extensions-DictionaryExtensions-ToObject``1-System-Collections-Generic-Dictionary{System-String,System-String}-'></a>
 ### ToObject\`\`1(quote) `method`
@@ -3357,64 +3436,47 @@ method logs the failure and keeps that element.
 
 ##### Summary
 
-Runs the specified `action` for each element of the
-specified `collection`.
+Invokes an action for each item in a copy of the list.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) Reference to an instance of a collection
-of elements, each of which are of type `T`. |
-| action | [System.Action{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action{``0}') | (Required.) Reference to an instance of a
-[Action\`1](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action`1 'System.Action`1')`delegate` that is executed
-for each of the elements in the collection, with the corresponding element
-passed as its input. |
+| collection | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The list to copy. |
+| action | [System.Action{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action{``0}') | (Required.) The action to run after releasing any list
+lock. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Name of the type of each element of the
-`collection`. |
-
-##### Remarks
-
-If the `collection` is empty, or if the
-`action` is `null`, then this method does
-nothing.
+| T | The element type. |
 
 <a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-ForEach``1-System-Collections-Generic-IEnumerable{``0},System-Action{``0}-'></a>
 ### ForEach\`\`1(collection,action) `method`
 
 ##### Summary
 
-Runs the specified `action` for each element of the
-specified `collection`.
+Invokes an action once for each element in order.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) Reference to an instance of a collection
-of elements, each of which are of type `T`. |
-| action | [System.Action{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action{``0}') | (Required.) Reference to an instance of a
-[Action\`1](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action`1 'System.Action`1')`delegate` that is executed
-for each of the elements in the collection, with the corresponding element
-passed as its input. |
+| collection | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The input sequence. |
+| action | [System.Action{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action{``0}') | (Required.) The action to perform on each element. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Name of the type of each element of the
-`collection`. |
+| T | The element type. |
 
 ##### Remarks
 
-If the `collection` is empty, or if the
-`action` is `null`, then this method does
-nothing.
+The action can modify a collection because it runs against a copy.
+Other sequences are consumed as they produce elements. If enumeration or an
+action fails, earlier actions remain in effect.
 
 <a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-IsAnyOf``1-``0,``0[]-'></a>
 ### IsAnyOf\`\`1(value,testObjects) `method`
@@ -3444,126 +3506,77 @@ with the [Equals](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l
 | ---- | ----------- |
 | T | Type of the object to be tested. |
 
-<a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-ShuffleIterator``1-System-Collections-Generic-IEnumerable{``0},System-Random-'></a>
-### ShuffleIterator\`\`1(quote,rng) `method`
+<a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-ShuffleIterator``1-System-Collections-Generic-IEnumerable{``0}-'></a>
+### ShuffleIterator\`\`1(quote) `method`
 
 ##### Summary
 
-Shuffles the elements of the sequence into a random order, and then
-returns the resulting sequence. From the Fisher-Yates-Durstenfeld shuffle. Uses
-the random-number generator passed in the `rng` parameter.
-Behaves like the
-[Shuffle](#M-xyLOGIX-Core-Extensions-EnumerableExtensions-Shuffle 'xyLOGIX.Core.Extensions.EnumerableExtensions.Shuffle') method,
-although this method can be utilized as an iterator.
+Selects each remaining element with equal probability using a
+Fisher-Yates shuffle.
 
 ##### Returns
 
-A new sequence, with the order of the elements randomized, according
-to the Fisher-Yates-Durstenfeld shuffle.
+Each input element once, including any duplicates.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | Sequence to be shuffled. |
-| rng | [System.Random](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Random 'System.Random') | A [Random](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Random 'System.Random') instance with which to
-generate new random values for the shuffle operation. |
+| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to copy before shuffling. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | Type of the elements of the sequence. |
-
-##### Remarks
-
-see, e.g.,
+| T | The element type. |
 
 <a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-Shuffle``1-System-Collections-Generic-IEnumerable{``0}-'></a>
 ### Shuffle\`\`1(quote) `method`
 
 ##### Summary
 
-Shuffles the elements of the sequence into a random order, and then
-returns the resulting sequence. From the Fisher-Yates-Durstenfeld shuffle.
+Returns the elements in random order without rearranging the input.
 
 ##### Returns
 
-A new sequence, with the order of the elements randomized, according
-to the Fisher-Yates-Durstenfeld shuffle.
+A deferred sequence that uses a separate buffer and random number
+generator for each enumeration.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | Sequence to be shuffled. |
+| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to shuffle. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | Type of the elements of the sequence. |
-
-##### Remarks
-
-see, e.g.,
-
-<a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-Shuffle``1-System-Collections-Generic-IEnumerable{``0},System-Random-'></a>
-### Shuffle\`\`1(quote,rng) `method`
-
-##### Summary
-
-Shuffles the elements of the sequence into a random order, and then
-returns the resulting sequence. From the Fisher-Yates-Durstenfeld shuffle. Uses
-the random-number generator passed in the `rng` parameter.
-
-##### Returns
-
-A new sequence, with the order of the elements randomized, according
-to the Fisher-Yates-Durstenfeld shuffle.
-
-##### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | Sequence to be shuffled. |
-| rng | [System.Random](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Random 'System.Random') | A [Random](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Random 'System.Random') instance with which to
-generate new random values for the shuffle operation. |
-
-##### Generic Types
-
-| Name | Description |
-| ---- | ----------- |
-| T | Type of the elements of the sequence. |
-
-##### Remarks
-
-see, e.g.,
+| T | The element type. |
 
 <a name='M-xyLOGIX-Core-Extensions-EnumerableExtensions-TakeAllButLast``1-System-Collections-Generic-IEnumerable{``0}-'></a>
 ### TakeAllButLast\`\`1(quote) `method`
 
 ##### Summary
 
-Returns all the elements of the `quote` enumerable
-object, except for the last.
+Yields each element only after confirming another element follows it.
 
 ##### Returns
 
-Enumerable iterator over the collection that yields every item in the
-collection, except for the last.
+A deferred sequence that omits the last element. Empty and
+single-element inputs yield no elements.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | Reference to an enumerable collection. |
+| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The input sequence. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | Name of the type of item in the collection. |
+| T | The element type. |
 
 <a name='T-xyLOGIX-Core-Extensions-FormExtensions'></a>
 ## FormExtensions `type`
@@ -9471,27 +9484,25 @@ respectively, are set to a `null` reference.
 
 ##### Summary
 
-Adds an `item` to a `collection`,
-but only if the item is not already present in the collection. If the
-`item` is already a member of the
-`collection` , then this method does nothing.
+Adds an item only if the collection does not already contain it.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.ICollection{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection 'System.Collections.Generic.ICollection{``0}') | Reference to a list that implements the
-[ICollection\`1](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection`1 'System.Collections.Generic.ICollection`1') interface for items
-of type `T`. |
-| item | [\`\`0](#T-``0 '``0') | Element to be added to the collection, unless it's in the
-collection already. |
+| collection | [System.Collections.Generic.ICollection{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection 'System.Collections.Generic.ICollection{``0}') | (Required.) The collection to update. |
+| item | [\`\`0](#T-``0 '``0') | (Required.) The item to add. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | Type of the elements of the `collection`
-. |
+| T | The element type. |
+
+##### Remarks
+
+The membership check and insertion share one lock for synchronized
+collections. Callers must coordinate writers to other collections.
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-AddRange``1-System-Collections-Generic-IList{``0},System-Collections-Generic-IEnumerable{``0}-'></a>
 ### AddRange\`\`1(list,items) `method`
@@ -9518,6 +9529,27 @@ Appends a snapshot of the supplied items to a writable list.
 The source can be the destination itself or a query over it. If the
 source cannot be read, the destination remains unchanged. A failing insertion
 can leave earlier insertions in place.
+
+<a name='M-xyLOGIX-Core-Extensions-ListExtensions-ApplyChange-System-Object,System-Action-'></a>
+### ApplyChange(collection,change) `method`
+
+##### Summary
+
+Keeps a compound collection edit within the synchronization boundary
+used by its writers.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| collection | [System.Object](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object 'System.Object') | (Required.) The destination collection. |
+| change | [System.Action](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Action 'System.Action') | (Required.) An internal edit that touches only the
+destination and previously copied data. |
+
+##### Remarks
+
+Read the source before calling this method. Never pass a
+caller-supplied callback or acquire another collection lock inside the edit.
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-Clone``1-System-Collections-Generic-ICollection{``0}-'></a>
 ### Clone\`\`1(source) `method`
@@ -9585,39 +9617,55 @@ element(s).
 
 ##### Summary
 
-Searches the provided `list`, trying to locate the
-element that satisfies the Boolean conditions imposed by the specified
-`predicate`.
-
-
-
-The zero-based index into the list at which the first matching element exists
-is returned, or `-1` if no matching element can be found.
+Tests a snapshot in order so the predicate can safely change the
+original list.
 
 ##### Returns
 
-Zero-based index of the first element of the specified
-`list` for which the specified `predicate`
-evaluates to `true`; or `-1` if no such element can be
-located.
+The first matching index in the snapshot, or -1 if the search fails or
+no element matches.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| list | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) Reference to an instance of the collection of
-items that is to be searched. |
-| predicate | [System.Predicate{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Predicate 'System.Predicate{``0}') | (Required.) A predicate that evaluates to
-`true` or `false` for each element of the
-specified `list`, specifying the conditions by which a match
-is to be identified. |
+| list | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The list to search. |
+| predicate | [System.Predicate{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Predicate 'System.Predicate{``0}') | (Required.) The test to run on each element until a
+match is found. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of each `list`
-element. |
+| T | The element type. |
+
+<a name='M-xyLOGIX-Core-Extensions-ListExtensions-FormatSet``1-System-Collections-Generic-IEnumerable{``0},System-Int32,System-Boolean,System-Boolean-'></a>
+### FormatSet\`\`1(source,max,skipNulls,all) `method`
+
+##### Summary
+
+Writes the preview in one pass and checks for an omitted entry without
+adding one to the limit.
+
+##### Returns
+
+The formatted preview, or empty brackets when there are no eligible
+entries.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| source | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The sequence to display. |
+| max | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) A positive preview limit. |
+| skipNulls | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Required.) Whether to ignore null entries. |
+| all | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Required.) Whether to display every eligible entry. |
+
+##### Generic Types
+
+| Name | Description |
+| ---- | ----------- |
+| T | The element type. |
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-IsIdenticalTo``1-System-Collections-Generic-IList{``0},System-Collections-Generic-IList{``0}-'></a>
 ### IsIdenticalTo\`\`1(left,right) `method`
@@ -9704,6 +9752,32 @@ collection. |
 The method never throws; on any error it returns
 `default()` after logging the exception.
 
+<a name='M-xyLOGIX-Core-Extensions-ListExtensions-ReadFromEnd``1-System-Collections-Generic-IList{``0},System-Int32-'></a>
+### ReadFromEnd\`\`1(source,index) `method`
+
+##### Summary
+
+Reads a single position from the end of a list while the caller
+controls synchronized access.
+
+##### Returns
+
+The requested element, or its default value when the offset is outside
+the list.
+
+##### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| source | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The list to inspect. |
+| index | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The zero-based offset from the last element. |
+
+##### Generic Types
+
+| Name | Description |
+| ---- | ----------- |
+| T | The element type. |
+
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-RemoveRange``1-System-Collections-Generic-IList{``0},System-Int32,System-Int32-'></a>
 ### RemoveRange\`\`1(list,index,count) `method`
 
@@ -9737,195 +9811,147 @@ element.
 
 ##### Summary
 
-Returns a new collection that contains every element of
-`source`the last `count`
-element(s).
+Copies the prefix that remains after omitting a specified number of
+trailing elements.
 
 ##### Returns
 
-A new [AdvisableCollection{TSource}](#T-AdvisableCollection{TSource} 'AdvisableCollection{TSource}') that contains all
-elements of `source` except the last
-`count`; or an empty collection under the conditions noted
-above.
+A new list, even when no positions are omitted. A missing input, an
+empty prefix or a failed copy produces an empty list.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The input list. If it is
-`null` or empty, the method returns an empty collection. |
-| count | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number of trailing elements to omit. If
-`count` is less than or equal to zero, the method returns a
-copy of the entire `source` collection. If
-`count` is greater than or equal to `source.Count`, the
-method returns an empty collection. |
-| includeNulls | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) If `true`, the method
-copies `null` value(s) that may be present in the specified
-`source` collection to the resulting collection; if
-`false`, the method skips `null` value(s) in
-the specified `source` collection.
-
-
-
-The default value of this parameter is `true`. |
+| source | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The list to copy. |
+| count | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number of trailing positions to omit. A
+nonpositive count keeps every position. |
+| includeNulls | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) Set to false to skip null entries in the
+retained prefix. The default is true. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| TSource | The element type of the `source`
-collection. |
+| TSource | The element type. |
 
 ##### Remarks
 
-
+The method copies the source before filtering. Callers must coordinate
+writers to ordinary lists while the copy is made.
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-ToConcurrentList``1-System-Collections-Generic-IEnumerable{``0}-'></a>
 ### ToConcurrentList\`\`1(items) `method`
 
 ##### Summary
 
-Adds the specified `items` to an instance of
-[ConcurrentList\`1](#T-xyLOGIX-Collections-Synchronized-ConcurrentList`1 'xyLOGIX.Collections.Synchronized.ConcurrentList`1').
+Copies the elements into a new synchronized list in enumeration order.
 
 ##### Returns
 
-Adds the provided `items` to a new instance of
-[ConcurrentList\`1](#T-xyLOGIX-Collections-Synchronized-ConcurrentList`1 'xyLOGIX.Collections.Synchronized.ConcurrentList`1'), and returns
-a reference to it.
+A new synchronized list, or an empty list if the input is missing or
+the copy fails.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| items | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) Enumerable collection of items to be added to
-the new list. |
+| items | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The source sequence. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | (Required.) Data type of each element. |
+| T | The element type. |
 
 ##### Remarks
 
-If no `items` are supplied, or the
-`items` parameter is set to a `null`
-reference, then this method returns the empty collection.
-
-
-
-The collection to be returned has its excess memory storage reduced to match
-the actual number of items in the collection, and the garbage collector is run,
-prior to being returned by this method.
+The method reads the source once and trims unused capacity after the
+copy.
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-ToSetString``1-System-Collections-Generic-IList{``0},System-Int32,System-Boolean-'></a>
 ### ToSetString\`\`1(list,max,all) `method`
 
 ##### Summary
 
-Writes a list variable out in “Pythonic” notation, e.g.,
-`[ 1, 2, 3 ]`.
+Formats the non-null entries of a list for logging.
 
 ##### Returns
 
-The list, formatted as a string for logging.
+A bracketed list with an ellipsis only when another non-null entry was
+omitted. A formatting failure includes the error message.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| list | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | List to be written. |
-| max | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Maximum number of items to include before appending an
-ellipsis; must be `>= 1`. Default is `2`. |
-| all | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | `true` to write **every** non-null item,
-`false` (to write only the first `max`
-items) is the default. |
+| list | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The list to format. |
+| max | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Optional.) The maximum number of entries to display. The
+default is two. |
+| all | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) Set to true to display all non-null entries. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | The type of each element of the list. |
-
-##### Remarks
-
-Per-item formatting is delegated to
-[ToLogRepresentation](#M-xyLOGIX-Core-Extensions-ObjectExtensions-ToLogRepresentation-System-Object- 'xyLOGIX.Core.Extensions.ObjectExtensions.ToLogRepresentation(System.Object)'), so any PostSharp
-`Formatter<T>` you register is automatically applied.
+| T | The element type. |
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-ToSetString``1-System-Collections-Generic-ICollection{``0},System-Int32-'></a>
 ### ToSetString\`\`1(collection,max) `method`
 
 ##### Summary
 
-Converts an [ICollection\`1](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection`1 'System.Collections.Generic.ICollection`1')
-to a concise, Pythonic, set-style string (e.g., `[ 1, 2, 3, ... ]`) for
-logging.
+Formats the non-null entries of a collection for logging.
 
 ##### Returns
 
-A string such as `[ 42, 99 ]`, `[ <null> ]`,
-`[ person:Brian, ... ]`, etc.
+A bracketed list with an ellipsis when more non-null entries are
+available. A failed conversion returns an error marker.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.ICollection{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection 'System.Collections.Generic.ICollection{``0}') | The collection to format. |
-| max | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Maximum number of items to include before appending an
-ellipsis; must be `>= 1`. Defaults to `2`. |
+| collection | [System.Collections.Generic.ICollection{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection 'System.Collections.Generic.ICollection{``0}') | (Required.) The collection to format. |
+| max | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Optional.) The maximum number of entries to display. The
+default is two. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | Type of the collection item. |
-
-##### Remarks
-
-Uses [ToLogRepresentation](#M-xyLOGIX-Core-Extensions-ObjectExtensions-ToLogRepresentation-System-Object- 'xyLOGIX.Core.Extensions.ObjectExtensions.ToLogRepresentation(System.Object)') for
-per-item formatting, so any `Formatter<T>` you register with
-PostSharp is automatically honored.
+| T | The element type. |
 
 <a name='M-xyLOGIX-Core-Extensions-ListExtensions-ToSetString``1-System-Collections-Generic-IEnumerable{``0},System-Int32-'></a>
 ### ToSetString\`\`1(source,max) `method`
 
 ##### Summary
 
-Writes a list variable out as a Pythonic list, [1,2,3,4] e.g. Stops
-past the tenth item.
+Formats a sequence for logging, including null entries.
 
 ##### Returns
 
-The `source`, formatted as a set string.
+A bracketed list with an ellipsis when more entries are available.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | Collection to be written. |
-| max | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Optional.) Integer value specifying the max number of
-element(s) of the collection to write.
-
-
-
-Must be one or greater.
-
-
-
-The default value of this parameter is 2. |
+| source | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | (Required.) The input sequence. |
+| max | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Optional.) The positive number of entries to display. The
+default is two. |
 
 ##### Generic Types
 
 | Name | Description |
 | ---- | ----------- |
-| T | The type of each element of the list. |
+| T | The element type. |
 
 ##### Remarks
 
-This method is helpful for writing some of the members of a collection
-to a log file.
+A streaming source is read only through the first omitted item. An
+invalid limit throws an [ArgumentOutOfRangeException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentOutOfRangeException 'System.ArgumentOutOfRangeException') for
+a non-null source.
 
 <a name='T-xyLOGIX-Core-Extensions-LongExtensions'></a>
 ## LongExtensions `type`
@@ -11514,20 +11540,30 @@ is to be rounded. |
 
 ##### Summary
 
-Takes a value of type decimal and truncates it to the specified number
-of places.
+Discards fractional digits beyond the requested precision, moving both
+positive and negative values toward zero.
 
 ##### Returns
 
-New decimal value with all the digits removed except places digits
-following the decimal point.
+The truncated value. For example, keeping two fractional digits
+converts `-1.239` to `-1.23` and leaves `1.23` unchanged.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| val | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | Value to be truncated. |
-| places | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | Number of digits following the decimal point. |
+| val | [System.Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') | (Required.) The decimal value to truncate. |
+| places | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number of fractional digits to keep, from
+0 through 28. |
+
+##### Exceptions
+
+| Name | Description |
+| ---- | ----------- |
+| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | The specified
+`places` is negative. |
+| [System.ArgumentOutOfRangeException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentOutOfRangeException 'System.ArgumentOutOfRangeException') | The specified
+`places` exceeds 28. |
 
 <a name='M-xyLOGIX-Core-Extensions-NumberExtensions-ZeroFloor-System-Int32-'></a>
 ### ZeroFloor(value) `method`
@@ -12383,7 +12419,7 @@ A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&
 
 ##### Summary
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing a regular expression to match a GUID that is in all lowercase with no surrounding braces; e.g., for example, `b8f967ce-911d-4184-a0ba-b37e443b4541`.
+Matches one lowercase GUID in hyphenated form, including both boundaries of the input.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-NamesOfStreetsThatShouldBeCapitalized'></a>
 ### NamesOfStreetsThatShouldBeCapitalized `constants`
@@ -12490,22 +12526,18 @@ Asks if the search text, in `value`, is a substring of the strings in `collectio
 
 ##### Summary
 
-Determines if any of the [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')s in `targets` start with any of the specified `values`.
+Searches the sequence once for a string that starts with any of the supplied prefixes.
 
 ##### Returns
 
-`true`if any of the `targets` start with any of the `values`; `false` otherwise.
+`true` on the first match. The search ignores blank strings and prefixes and returns `false` if either input is missing or empty, no match exists, or the search fails.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| targets | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) Collection of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s) that are to be searched. |
-| values | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s) that are to be used as search criteria. |
-
-##### Remarks
-
-If a `null` reference is passed as the argument of the `targets` parameter, of if either of the `targets` or `values` parameter(s) refer to the empty collection, then this method returns `false`.
+| targets | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) The strings to search. |
+| values | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) The prefixes to compare using the current culture and matching case. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-AreAnyLettersLowercase-System-String-'></a>
 ### AreAnyLettersLowercase(value) `method`
@@ -12897,18 +12929,18 @@ Returns true if the stringToSearch contains the substring value, regardless of c
 
 ##### Summary
 
-Case-insensitive version of the collection Contains method.
+Searches the sequence once for a whole string that matches the requested value, ignoring case.
 
 ##### Returns
 
-TRUE if the indicated value is in the specified collection, regardless of case; FALSE otherwise.
+`true` on the first match or `false` if the sequence is missing, empty, has no match or cannot be read.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| collection | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | Collection to search. |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Value to compare. |
+| collection | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) The strings to search. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The text to match. The comparison treats null, empty and whitespace-only strings as equivalent. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsNumbers-System-String-'></a>
 ### ContainsNumbers(value) `method`
@@ -14156,21 +14188,17 @@ true if the string contains a valid email address value; false otherwise.
 
 ##### Summary
 
-Determines if the specified `value` is a string that contains a globally-unique identifier (GUID) that is in all lowercase with no surrounding curly braces; e.g., for example, `b68d770b-8e37-4a20-b2cc-6cbc2ef4f136`.
+Checks whether the entire string is one lowercase GUID in the hyphenated `D` format.
 
 ##### Returns
 
-`true` if the contents of `value` consists of a single GUID that is in all lowercase with no surrounding curly braces; `false` otherwise.
+`true` for an exact match. Braces, uppercase letters, surrounding whitespace and additional text cause the check to return `false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the data to be validated. |
-
-##### Remarks
-
-This method returns `false` if the argument of the `value` parameter is a `null` reference or consists of only whitespace characters, or is the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value.
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The text to validate, such as `b68d770b-8e37-4a20-b2cc-6cbc2ef4f136`. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsVowelSound-System-String-'></a>
 ### IsVowelSound(text) `method`

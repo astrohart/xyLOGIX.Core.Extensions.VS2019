@@ -1,5 +1,6 @@
 ﻿using PostSharp.Patterns.Diagnostics;
 using System;
+using System.Globalization;
 using xyLOGIX.Core.Debug;
 
 namespace xyLOGIX.Core.Extensions
@@ -242,21 +243,15 @@ namespace xyLOGIX.Core.Extensions
         public static bool IsStrictlyBefore(this DateTime dateTime1, DateTime dateTime2)
             => dateTime1.IsBefore(dateTime2);
 
-        /// <summary>
-        /// Expresses the specified <paramref name="date" /> value as a
-        /// <see cref="T:System.String" /> in <c>RFC 3339</c> format.
-        /// <para />
-        /// The specified <paramref name="date" /> is adjusted to be in UTC if it is not
-        /// already.
-        /// </summary>
+        /// <summary>Formats an instant as a UTC timestamp for interchange using RFC 3339.</summary>
         /// <param name="date">
-        /// (Required.) The <see cref="T:System.DateTime" /> value that
-        /// is to be formatted as a <see cref="T:System.String" />.
+        /// (Required.) The instant to format. If the kind is
+        /// unspecified, conversion to UTC treats the value as local time.
         /// </param>
         /// <returns>
-        /// If successful, a <see cref="T:System.String" /> is returned expressing
-        /// the supplied <paramref name="date" /> in <c>RFC 3339</c> format; otherwise, the
-        /// <see cref="F:System.String.Empty" /> value is returned.
+        /// A culture-independent timestamp with seven fractional digits and a
+        /// trailing <c>Z</c>, such as <c>2026-12-29T22:05:02.7860000Z</c>, or
+        /// <see cref="F:System.String.Empty" /> if formatting fails.
         /// </returns>
         [Log(AttributeExclude = true)]
         public static string ToRFC3339(this DateTime date)
@@ -265,10 +260,9 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                result = date.Kind == DateTimeKind.Utc
-                    ? date.ToString("yyyy-MM-dd'T'HH:mm:ss.8efb9587-8309-4d74-b807-d02ecb2ce152K")
-                    : date.ToUniversalTime()
-                          .ToString("yyyy-MM-dd'T'HH:mm:ss.8efb9587-8309-4d74-b807-d02ecb2ce152K");
+                var utcTime = date.ToUniversalTime();
+
+                result = utcTime.ToString("O", CultureInfo.InvariantCulture);
             }
             catch (Exception ex)
             {
@@ -282,18 +276,16 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Emits a string, based on the value of the specified
-        /// <paramref name="dateTime" />, and in local time, that says, e.g.,
-        /// <c>on 10/16/2024 at 4:59:02 PM</c>.
+        /// Formats the local date and time of the same instant as part of a
+        /// sentence, such as <c>on 10/16/2024 at 4:59:02 PM</c>.
         /// </summary>
         /// <param name="dateTime">
-        /// (Required.) A <see cref="T:System.DateTime" /> value
-        /// that is to be expressed as part of a sentence.
+        /// (Required.) The instant to format. If the kind is
+        /// unspecified, conversion to local time treats the value as UTC.
         /// </param>
         /// <returns>
-        /// If successful, a <see cref="T:System.String" /> containing the
-        /// required text; otherwise, the <see cref="F:System.String.Empty" /> value is
-        /// returned.
+        /// A phrase using the current culture's short date and a twelve-hour
+        /// clock, or <see cref="F:System.String.Empty" /> if formatting fails.
         /// </returns>
         [Log(AttributeExclude = true)]
         public static string ToSentencePart(this DateTime dateTime)
@@ -302,8 +294,9 @@ namespace xyLOGIX.Core.Extensions
 
             try
             {
-                result =
-                    $"on {dateTime.Date.ToLocalTime().ToShortDateString()} at {dateTime.ToLocalTime():h:mm:ss tt}";
+                var localTime = dateTime.ToLocalTime();
+
+                result = $"on {localTime:d} at {localTime:h:mm:ss tt}";
             }
             catch (Exception ex)
             {

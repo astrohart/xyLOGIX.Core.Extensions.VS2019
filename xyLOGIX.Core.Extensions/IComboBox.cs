@@ -122,7 +122,7 @@ namespace xyLOGIX.Core.Extensions
         /// </exception>
         ComboBoxStyle DropDownStyle { [DebuggerStepThrough] get; [DebuggerStepThrough] set; }
 
-        /// <summary>Gets or sets the width of the of the drop-down portion of a combo box.</summary>
+        /// <summary>Gets or sets the width of the drop-down portion of a combo box.</summary>
         /// <returns>The width, in pixels, of the drop-down box.</returns>
         /// <exception cref="T:System.ArgumentException">
         /// The specified value is less than
@@ -335,7 +335,7 @@ namespace xyLOGIX.Core.Extensions
         /// <summary>
         /// Returns the index of the first item in the
         /// <see cref="T:System.Windows.Forms.ComboBox" /> beyond the specified index that
-        /// contains the specified string. The search is not case sensitive.
+        /// contains the specified string. The search is not case-sensitive.
         /// </summary>
         /// <param name="s">The <see cref="T:System.String" /> to search for.</param>
         /// <param name="startIndex">

@@ -239,11 +239,9 @@ namespace xyLOGIX.Core.Extensions
         /// generator for each enumeration.
         /// </returns>
         public static IEnumerable<T> Shuffle<T>(this IEnumerable<T> quote)
-        {
-            if (quote == null) throw new ArgumentNullException(nameof(quote));
-
-            return quote.ShuffleIterator();
-        }
+            => quote == null
+                ? throw new ArgumentNullException(nameof(quote))
+                : quote.ShuffleIterator();
 
         /// <summary>
         /// Selects each remaining element with equal probability using a

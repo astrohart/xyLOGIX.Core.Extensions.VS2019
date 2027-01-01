@@ -100,7 +100,7 @@ namespace xyLOGIX.Core.Extensions
                         if (Regex.IsMatch(match.Value, AcronymPattern))
                             output += match.Value + " ";
                         else
-                            output += match.Value.ToLower() + " ";
+                            output += match.Value.ToLowerInvariant() + " ";
                     }
 
                     // Trim trailing space

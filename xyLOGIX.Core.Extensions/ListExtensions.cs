@@ -606,8 +606,8 @@ namespace xyLOGIX.Core.Extensions
         /// nonpositive count keeps every position.
         /// </param>
         /// <param name="includeNulls">
-        /// (Optional.) Set to false to skip null entries in the
-        /// retained prefix. The default is true.
+        /// (Optional.) Set to <see langword="false" /> in order to skip null entries in
+        /// the retained prefix. The default is true.
         /// </param>
         /// <remarks>
         /// The method copies the source before filtering. Callers must coordinate

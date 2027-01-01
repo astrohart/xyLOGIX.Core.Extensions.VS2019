@@ -1120,7 +1120,7 @@ namespace xyLOGIX.Core.Extensions
         /// <summary>Occurs when the control is clicked by the mouse.</summary>
         event MouseEventHandler MouseClick;
 
-        /// <summary>Occurs when the control is double clicked by the mouse.</summary>
+        /// <summary>Occurs when the control is double-clicked by the mouse.</summary>
         event MouseEventHandler MouseDoubleClick;
 
         /// <summary>
@@ -1398,7 +1398,7 @@ namespace xyLOGIX.Core.Extensions
         void Scale(SizeF factor);
 
         /// <summary>
-        /// Scales a logical bitmap value to it's equivalent device unit value
+        /// Scales a logical bitmap value to its equivalent device unit value
         /// when a DPI change occurs.
         /// </summary>
         /// <param name="logicalBitmap">The bitmap to scale.</param>

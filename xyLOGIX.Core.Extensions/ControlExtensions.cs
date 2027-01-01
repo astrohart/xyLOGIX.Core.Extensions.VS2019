@@ -49,8 +49,7 @@ namespace xyLOGIX.Core.Extensions
         /// </summary>
         private static IControlFormAssociationProvider ControlFormAssociationProvider
         {
-            [DebuggerStepThrough]
-            get;
+            [DebuggerStepThrough] get;
         } = GetControlFormAssociationProvider.SoleInstance();
 
         /// <summary>
@@ -562,19 +561,20 @@ namespace xyLOGIX.Core.Extensions
 
                 T response = default;
                 var completed = false;
-                Action dispatch = () =>
+
+                target.Invoke(new Action(OnDispatch), Array.Empty<object>());
+                if (!completed) return result;
+
+                value = response;
+                result = completed;
+
+                void OnDispatch()
                 {
                     started = true;
                     target.RecordDispatchThread();
                     response = operation();
                     completed = true;
-                };
-
-                target.Invoke(dispatch, Array.Empty<object>());
-                if (!completed) return result;
-
-                value = response;
-                result = completed;
+                }
             }
             catch (InvalidOperationException) when (!started)
             {

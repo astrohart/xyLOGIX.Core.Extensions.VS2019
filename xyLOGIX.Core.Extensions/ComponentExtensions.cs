@@ -67,7 +67,7 @@ namespace xyLOGIX.Core.Extensions
                 if (component is ISynchronizeInvoke target)
                 {
                     if (!target.TryInvokeOnUIThread(
-                            () => component.IsUnavailableOnOwnerThread(), out var unavailable
+                            component.IsUnavailableOnOwnerThread, out var unavailable
                         )) return result;
 
                     result = unavailable;

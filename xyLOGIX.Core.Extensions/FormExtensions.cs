@@ -143,7 +143,7 @@ namespace xyLOGIX.Core.Extensions
         }
 
         /// <summary>
-        /// Runs work immediately on a verified owner with a handle. Otherwise
+        /// Runs work immediately on a verified owner with a handle. Otherwise,
         /// queues it and returns without waiting.
         /// </summary>
         /// <param name="form">

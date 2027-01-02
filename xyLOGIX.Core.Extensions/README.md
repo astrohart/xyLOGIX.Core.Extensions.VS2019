@@ -3698,7 +3698,7 @@ guaranteed cleanup.
 
 ##### Summary
 
-Runs work immediately on a verified owner with a handle. Otherwise
+Runs work immediately on a verified owner with a handle. Otherwise,
 queues it and returns without waiting.
 
 ##### Parameters
@@ -4152,7 +4152,7 @@ assigned value is not one of the
 
 ##### Summary
 
-Gets or sets the width of the of the drop-down portion of a combo box.
+Gets or sets the width of the drop-down portion of a combo box.
 
 ##### Returns
 
@@ -4448,7 +4448,7 @@ is found.
 
 Returns the index of the first item in the
 [ComboBox](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Windows.Forms.ComboBox 'System.Windows.Forms.ComboBox') beyond the specified index that
-contains the specified string. The search is not case sensitive.
+contains the specified string. The search is not case-sensitive.
 
 ##### Returns
 
@@ -6345,7 +6345,7 @@ horizontal and vertical scaling factors. |
 
 ##### Summary
 
-Scales a logical bitmap value to it's equivalent device unit value
+Scales a logical bitmap value to its equivalent device unit value
 when a DPI change occurs.
 
 ##### Parameters
@@ -9826,8 +9826,8 @@ empty prefix or a failed copy produces an empty list.
 | source | [System.Collections.Generic.IList{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{``0}') | (Required.) The list to copy. |
 | count | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) The number of trailing positions to omit. A
 nonpositive count keeps every position. |
-| includeNulls | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) Set to false to skip null entries in the
-retained prefix. The default is true. |
+| includeNulls | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) Set to `false` in order to skip null entries in
+the retained prefix. The default is true. |
 
 ##### Generic Types
 
@@ -12375,7 +12375,8 @@ xyLOGIX.Core.Extensions
 
 ##### Summary
 
-Provides methods and properties to assist with manipulating strings of text.
+Provides methods and properties to assist with manipulating strings of
+text.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-AcronymList'></a>
 ### AcronymList `constants`
@@ -12389,107 +12390,134 @@ Collection of strings that are commonly-used acronyms.
 
 ##### Summary
 
-A regular expression pattern that matches an entire string consisting only of uppercase letters. This pattern is useful for identifying acronyms (e.g., "NASA", "AI", "RADAR") that appear as standalone words without any lowercase letters.
+A regular expression pattern that matches an entire string consisting only of
+uppercase letters. This pattern is useful for identifying acronyms (e.g.,
+"NASA", "AI", "RADAR") that appear as standalone words without any lowercase
+letters.
 
-This pattern ensures that the input string contains only uppercase letters from A to Z and does not include numbers, spaces, or lowercase characters.
+This pattern ensures that the input string contains only uppercase
+letters from A to Z and does not include numbers, spaces, or lowercase
+characters.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-AlwaysCapitalizeIfFirstWord'></a>
 ### AlwaysCapitalizeIfFirstWord `constants`
 
 ##### Summary
 
-Collection of strings that should always be capitalized if they are the first word of a phrase.
+Collection of strings that should always be capitalized if they are
+the first word of a phrase.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-CapitalizeableAsFirstWords'></a>
 ### CapitalizeableAsFirstWords `constants`
 
 ##### Summary
 
-Collection of strings that are potentially needing to be capitalized if they are the first word of a phrase or a name.
+Collection of strings that are potentially needing to be capitalized
+if they are the first word of a phrase or a name.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-ErrorPrefix'></a>
 ### ErrorPrefix `constants`
 
 ##### Summary
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is set to the error prefix used by all debugging messages.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is set to the error prefix used
+by all debugging messages.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-GuidRegexLowercaseNoBraces'></a>
 ### GuidRegexLowercaseNoBraces `constants`
 
 ##### Summary
 
-Matches one lowercase GUID in hyphenated form, including both boundaries of the input.
+Matches one lowercase GUID in hyphenated form, including both
+boundaries of the input.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-NamesOfStreetsThatShouldBeCapitalized'></a>
 ### NamesOfStreetsThatShouldBeCapitalized `constants`
 
 ##### Summary
 
-Collection of strings that contain words commonly found in the name of a street, and that need to be capitalized.
+Collection of strings that contain words commonly found in the name of
+a street, and that need to be capitalized.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-ShortWordsThatAreNotAcronyms'></a>
 ### ShortWordsThatAreNotAcronyms `constants`
 
 ##### Summary
 
-Collection of strings which are short words but are not acronyms per se.
+Collection of strings which are short words but are not acronyms per
+se.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-StateAbbrList'></a>
 ### StateAbbrList `constants`
 
 ##### Summary
 
-Collection of strings that are the two-letter abbreviations of the 50 U.S. states.
+Collection of strings that are the two-letter abbreviations of the 50
+U.S. states.
 
 <a name='F-xyLOGIX-Core-Extensions-StringExtensions-_textInfoFromCurrentCulture'></a>
 ### _textInfoFromCurrentCulture `constants`
 
 ##### Summary
 
-Reference to an instance of [TextInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.TextInfo 'System.Globalization.TextInfo') that works for the [CurrentCulture](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo.CurrentCulture 'System.Globalization.CultureInfo.CurrentCulture').
+Reference to an instance of
+[TextInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.TextInfo 'System.Globalization.TextInfo') that works for the
+[CurrentCulture](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo.CurrentCulture 'System.Globalization.CultureInfo.CurrentCulture').
 
 <a name='P-xyLOGIX-Core-Extensions-StringExtensions-EndsWithColonAndNumberRegex'></a>
 ### EndsWithColonAndNumberRegex `property`
 
 ##### Summary
 
-Gets a reference to an instance of [Regex](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.Regex 'System.Text.RegularExpressions.Regex') that is compiled to match a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that ends with a colon (`:`) and then a natural number.
+Gets a reference to an instance of
+[Regex](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.Regex 'System.Text.RegularExpressions.Regex') that is compiled to match
+a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that ends with a colon (`:`) and then a
+natural number.
 
 <a name='P-xyLOGIX-Core-Extensions-StringExtensions-IsEmailAddressInvalid'></a>
 ### IsEmailAddressInvalid `property`
 
 ##### Summary
 
-Gets or sets a value that indicates whether the string most recently checked for whether it contains a valid email address, does in fact contain such a valid address.
+Gets or sets a value that indicates whether the string most recently
+checked for whether it contains a valid email address, does in fact contain
+such a valid address.
 
 <a name='P-xyLOGIX-Core-Extensions-StringExtensions-LanguageArticleTypeValidator'></a>
 ### LanguageArticleTypeValidator `property`
 
 ##### Summary
 
-Gets a reference to the one and only instance of the object that implements the [ILanguageArticleTypeValidator](#T-xyLOGIX-Core-Extensions-ILanguageArticleTypeValidator 'xyLOGIX.Core.Extensions.ILanguageArticleTypeValidator') interface.
+Gets a reference to the one and only instance of the object that
+implements the
+[ILanguageArticleTypeValidator](#T-xyLOGIX-Core-Extensions-ILanguageArticleTypeValidator 'xyLOGIX.Core.Extensions.ILanguageArticleTypeValidator')
+interface.
 
 <a name='P-xyLOGIX-Core-Extensions-StringExtensions-PluralizationService'></a>
 ### PluralizationService `property`
 
 ##### Summary
 
-Gets a reference to an instance of [PluralizationService](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Data.Entity.Design.PluralizationServices.PluralizationService 'System.Data.Entity.Design.PluralizationServices.PluralizationService') for the current culture.
+Gets a reference to an instance of
+[PluralizationService](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Data.Entity.Design.PluralizationServices.PluralizationService 'System.Data.Entity.Design.PluralizationServices.PluralizationService')
+for the current culture.
 
 <a name='P-xyLOGIX-Core-Extensions-StringExtensions-WhiteSpaceRegex'></a>
 ### WhiteSpaceRegex `property`
 
 ##### Summary
 
-Gets a [Regex](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.Regex 'System.Text.RegularExpressions.Regex') that matches all whitespace characters.
+Gets a [Regex](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.Regex 'System.Text.RegularExpressions.Regex') that
+matches all whitespace characters.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-#cctor'></a>
 ### #cctor() `method`
 
 ##### Summary
 
-Initializes static data or performs actions that need to be performed once only for the [StringExtensions](#T-xyLOGIX-Core-Extensions-StringExtensions 'xyLOGIX.Core.Extensions.StringExtensions') class.
+Initializes static data or performs actions that need to be performed
+once only for the [StringExtensions](#T-xyLOGIX-Core-Extensions-StringExtensions 'xyLOGIX.Core.Extensions.StringExtensions')
+class.
 
 ##### Parameters
 
@@ -12497,22 +12525,26 @@ This method has no parameters.
 
 ##### Remarks
 
-This constructor is called automatically prior to the first instance being created or before any static members are referenced.
+This constructor is called automatically prior to the first instance
+being created or before any static members are referenced.
 
 
 
-We've decorated this constructor with the `[Log(AttributeExclude = true)]` attribute in order to simplify the logging output.
+We've decorated this constructor with the `[Log(AttributeExclude = true)]`
+attribute in order to simplify the logging output.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-AnyContainNoCase-System-Collections-Generic-IEnumerable{System-String},System-String-'></a>
 ### AnyContainNoCase(collection,value) `method`
 
 ##### Summary
 
-Asks if the search text, in `value`, is a substring of the strings in `collection`, ignoring case.
+Asks if the search text, in `value`, is a substring
+of the strings in `collection`, ignoring case.
 
 ##### Returns
 
-`true` if the indicated value is in the specified collection, regardless of case; `false` otherwise.
+`true` if the indicated value is in the specified
+collection, regardless of case; `false` otherwise.
 
 ##### Parameters
 
@@ -12526,46 +12558,57 @@ Asks if the search text, in `value`, is a substring of the strings in `collectio
 
 ##### Summary
 
-Searches the sequence once for a string that starts with any of the supplied prefixes.
+Searches the sequence once for a string that starts with any of the
+supplied prefixes.
 
 ##### Returns
 
-`true` on the first match. The search ignores blank strings and prefixes and returns `false` if either input is missing or empty, no match exists, or the search fails.
+`true` on the first match. The search ignores blank
+strings and prefixes and returns `false` if either input is
+missing or empty, no match exists, or the search fails.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | targets | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) The strings to search. |
-| values | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) The prefixes to compare using the current culture and matching case. |
+| values | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) The prefixes to compare using the current
+culture and matching case. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-AreAnyLettersLowercase-System-String-'></a>
 ### AreAnyLettersLowercase(value) `method`
 
 ##### Summary
 
-Determines if the specified `value` contains any letters that are recognized as lowercase.
+Determines if the specified `value` contains any
+letters that are recognized as lowercase.
 
 ##### Returns
 
-`true` if the specified `value` has at least one lowercase letter; `false` otherwise.
+`true` if the specified `value` has
+at least one lowercase letter; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') whose characters are to be checked. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') whose
+characters are to be checked. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-AsCodeElement-System-String-'></a>
 ### AsCodeElement(text) `method`
 
 ##### Summary
 
-Surrounds the specified `text` with XML documentation tags <c> and </c>, to indicate inline code formatting.
+Surrounds the specified `text` with XML
+documentation tags <c> and </c>, to indicate inline code
+formatting.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the input surrounded by <c> and </c> tags. If `text` is `null` or whitespace, the original value is returned.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the input surrounded by
+<c> and </c> tags. If `text` is
+`null` or whitespace, the original value is returned.
 
 ##### Parameters
 
@@ -12582,13 +12625,17 @@ Attempts to express the provided [String](http://msdn.microsoft.com/query/dev14.
 
 ##### Returns
 
-A [Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') value that corresponds to what is represented by the ASCII `value` specified; or [MinValue](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal.MinValue 'System.Decimal.MinValue') if an issue occurred in formatting the value.
+A [Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') value that corresponds to what is
+represented by the ASCII `value` specified; or
+[MinValue](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal.MinValue 'System.Decimal.MinValue') if an issue occurred in formatting the
+value.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the ASCII representation of a [Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') value. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+ASCII representation of a [Decimal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Decimal 'System.Decimal') value. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-AsDouble-System-String-'></a>
 ### AsDouble(value) `method`
@@ -12599,31 +12646,40 @@ Attempts to express the provided [String](http://msdn.microsoft.com/query/dev14.
 
 ##### Returns
 
-A [Double](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Double 'System.Double') value that corresponds to what is represented by the ASCII `value` specified; or [MinValue](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Double.MinValue 'System.Double.MinValue') if an issue occurred in formatting the value.
+A [Double](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Double 'System.Double') value that corresponds to what is
+represented by the ASCII `value` specified; or
+[MinValue](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Double.MinValue 'System.Double.MinValue') if an issue occurred in formatting the
+value.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the ASCII representation of a [Double](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Double 'System.Double') value. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+ASCII representation of a [Double](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Double 'System.Double') value. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-AsProseList``1-System-Collections-Generic-IEnumerable{``0},System-Func{``0,System-String}-'></a>
 ### AsProseList\`\`1(quote,selectorFunc) `method`
 
 ##### Summary
 
-Takes a quote and a selector function and exports a string that is comma-separated according to proper English grammar, i.e. `"dog, cat, and horse"` not just `"dog, cat, horse."`
+Takes a quote and a selector function and exports a string that is
+comma-separated according to proper English grammar, i.e.
+`"dog, cat, and horse"` not just `"dog, cat, horse."`
 
 ##### Returns
 
-String containing the strings selected by the selector, as illustrated above.
+String containing the strings selected by the selector, as illustrated
+above.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | Collection of `TSource` to iterate over. |
-| selectorFunc | [System.Func{\`\`0,System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0,System.String}') | Delegate specifying the way to represent each element of the collection `quote` as a string. |
+| quote | [System.Collections.Generic.IEnumerable{\`\`0}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{``0}') | Collection of `TSource` to iterate
+over. |
+| selectorFunc | [System.Func{\`\`0,System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Func 'System.Func{``0,System.String}') | Delegate specifying the way to represent each
+element of the collection `quote` as a string. |
 
 ##### Generic Types
 
@@ -12633,18 +12689,23 @@ String containing the strings selected by the selector, as illustrated above.
 
 ##### Remarks
 
-If this method is fed a `null` reference or the empty collection for `quote`, then the return value is the empty string.
+If this method is fed a `null` reference or the empty
+collection for `quote`, then the return value is the empty
+string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-BreakTextIntoLines-System-String-'></a>
 ### BreakTextIntoLines(text) `method`
 
 ##### Summary
 
-Breaks a large body of `text` into individual lines, on the newline character for the particular operating system. The result is a collection of strings, one for each line.
+Breaks a large body of `text` into individual lines,
+on the newline character for the particular operating system. The result is a
+collection of strings, one for each line.
 
 ##### Returns
 
-Collection of strings containing one string per line of `text`.
+Collection of strings containing one string per line of
+`text`.
 
 ##### Parameters
 
@@ -12654,18 +12715,21 @@ Collection of strings containing one string per line of `text`.
 
 ##### Remarks
 
-If this method is passed the empty string or a blank string as input, then it returns the empty collection.
+If this method is passed the empty string or a blank string as input,
+then it returns the empty collection.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-CleanLine-System-String-'></a>
 ### CleanLine(line) `method`
 
 ##### Summary
 
-Strips newlines from the text in `line`, and then calls [Trim](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Trim 'System.String.Trim()') on the results.
+Strips newlines from the text in `line`, and then
+calls [Trim](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Trim 'System.String.Trim()') on the results.
 
 ##### Returns
 
-Same as input, except all newline characters and whitespace has been removed.
+Same as input, except all newline characters and whitespace has been
+removed.
 
 ##### Parameters
 
@@ -12675,18 +12739,21 @@ Same as input, except all newline characters and whitespace has been removed.
 
 ##### Remarks
 
-If the empty string is provided as input, then the empty string is returned.
+If the empty string is provided as input, then the empty string is
+returned.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-CollapseNewlinesToSpaces-System-String-'></a>
 ### CollapseNewlinesToSpaces(value) `method`
 
 ##### Summary
 
-"Collapses" or "folds" the specified `value` so that all newlines are transformed to single whitespace characters.
+"Collapses" or "folds" the specified `value` so that
+all newlines are transformed to single whitespace characters.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value passed, but with all newlines transformed to single whitespace characters.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value passed, but with
+all newlines transformed to single whitespace characters.
 
 
 
@@ -12696,197 +12763,264 @@ Multiple newlines are removed.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value that is to be collapsed. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value that is to be collapsed. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-Concat-System-String,System-String[]-'></a>
 ### Concat(initialString,parts) `method`
 
 ##### Summary
 
-Takes the specified `initialString` and joins the provided [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`parts` array of strings onto it, in the order specified.
+Takes the specified `initialString` and joins the
+provided [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`parts` array of
+strings onto it, in the order specified.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') consisting of the `initialString` with the `parts` concatenated to it.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') consisting of the
+`initialString` with the `parts`
+concatenated to it.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| initialString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that specifies the initial value to have other [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s) concatenated to it. |
-| parts | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') values that are to be concatenated, in the order specified, to the `initialString`. |
+| initialString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that
+specifies the initial value to have other [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+value(s) concatenated to it. |
+| parts | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+values that are to be concatenated, in the order specified, to the
+`initialString`. |
 
 ##### Remarks
 
-This method does nothing if the `initialString` is blank or `null`, or if there are zero values in the `parts`.
+This method does nothing if the `initialString` is
+blank or `null`, or if there are zero values in the
+`parts`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-Contains-System-String,System-String,System-StringComparison-'></a>
 ### Contains(source,value,comparisonType) `method`
 
 ##### Summary
 
-Returns `true` if `source` contains `value`, using the chosen comparison rule.
+Returns `true` if `source` contains
+`value`, using the chosen comparison rule.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be searched for `value`. |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be searched for. |
-| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the [StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') values that dictates how the comparison is performed. |
+| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the text that is to be searched for `value`. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be searched for. |
+| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the
+[StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') values that dictates how the
+comparison is performed. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsAny-System-String,System-String[]-'></a>
 ### ContainsAny(value,searchStrings) `method`
 
 ##### Summary
 
-Returns `true` if the `value` has any of the strings in `searchStrings` as a substring.
+Returns `true` if the `value` has
+any of the strings in `searchStrings` as a substring.
 
 ##### Returns
 
-Value indicating whether any of the strings in `searchStrings` are substrings (case-insensitive) of `value`.
+Value indicating whether any of the strings in
+`searchStrings` are substrings (case-insensitive) of
+`value`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The value to be used as a filter. |
-| searchStrings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) Collection of strings, any of which might be substrings of `value`. |
+| searchStrings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) Collection of strings, any of which
+might be substrings of `value`. |
 
 ##### Remarks
 
-If `value` is the empty string or if the `searchStrings` collection is empty or is a `null` reference, then this method returns `false`.
+If `value` is the empty string or if the
+`searchStrings` collection is empty or is a
+`null` reference, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsAny-System-String,System-Collections-Generic-IEnumerable{System-String}-'></a>
 ### ContainsAny(value,searchStrings) `method`
 
 ##### Summary
 
-Returns `true` if the `value` has any of the strings in `searchStrings` as a substring.
+Returns `true` if the `value` has
+any of the strings in `searchStrings` as a substring.
 
 ##### Returns
 
-Value indicating whether any of the strings in `searchStrings` are substrings (case-insensitive) of `value`.
+Value indicating whether any of the strings in
+`searchStrings` are substrings (case-insensitive) of
+`value`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The value to be used as a filter. |
-| searchStrings | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) Collection of strings, any of which might be substrings of `value`. |
+| searchStrings | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) Collection of strings, any of which
+might be substrings of `value`. |
 
 ##### Remarks
 
-If `value` is the empty string or if the `searchStrings` collection is empty or is a `null` reference, then this method returns `false`.
+If `value` is the empty string or if the
+`searchStrings` collection is empty or is a
+`null` reference, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsAny-System-String,System-Char[]-'></a>
 ### ContainsAny(value,searchChars) `method`
 
 ##### Summary
 
-Returns `true` if the `value` contains any of the characters in `searchChars` (case-insensitive).
+Returns `true` if the `value`
+contains any of the characters in `searchChars`
+(case-insensitive).
 
 ##### Returns
 
-`true` if the string in `value` contains any of the characters (case-insensitive) in the `searchChars` array; `false` otherwise.
+`true` if the string in `value`
+contains any of the characters (case-insensitive) in the
+`searchChars` array; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String to be searched. |
-| searchChars | [System.Char[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char[] 'System.Char[]') | (Required.) Array of characters to look for in the `value`. |
+| searchChars | [System.Char[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char[] 'System.Char[]') | (Required.) Array of characters to look for in the
+`value`. |
 
 ##### Remarks
 
-If this method is passed the empty string for `value` or a `null` reference or an empty collection for `searchChars`, then this method returns `false`.
+If this method is passed the empty string for
+`value` or a `null` reference or an empty
+collection for `searchChars`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsAnyOf-System-String,System-Collections-Generic-IEnumerable{System-String}-'></a>
 ### ContainsAnyOf(value,searchStrings) `method`
 
 ##### Summary
 
-Returns `true` if the `value` has any of the strings in `searchStrings` as a substring.
+Returns `true` if the `value` has
+any of the strings in `searchStrings` as a substring.
 
 ##### Returns
 
-Value indicating whether any of the strings in `searchStrings` are substrings (case-insensitive) of `value`.
+Value indicating whether any of the strings in
+`searchStrings` are substrings (case-insensitive) of
+`value`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The value to be used as a filter. |
-| searchStrings | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) Collection of strings, any of which might be substrings of `value`. |
+| searchStrings | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) Collection of strings, any of which
+might be substrings of `value`. |
 
 ##### Remarks
 
-If `value` is the empty string or if the `searchStrings` collection is empty or is a `null` reference, then this method returns `false`.
+If `value` is the empty string or if the
+`searchStrings` collection is empty or is a
+`null` reference, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsAnyOf-System-String,System-String[]-'></a>
 ### ContainsAnyOf(value,searchStrings) `method`
 
 ##### Summary
 
-Returns `true` if the `value` has any of the strings in `searchStrings` as a substring.
+Returns `true` if the `value` has
+any of the strings in `searchStrings` as a substring.
 
 ##### Returns
 
-Value indicating whether any of the strings in `searchStrings` are substrings (case-insensitive) of `value`.
+Value indicating whether any of the strings in
+`searchStrings` are substrings (case-insensitive) of
+`value`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The value to be used as a filter. |
-| searchStrings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) Collection of strings, any of which might be substrings of `value`. |
+| searchStrings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) Collection of strings, any of which
+might be substrings of `value`. |
 
 ##### Remarks
 
-If `value` is the empty string or if the `searchStrings` collection is empty or is a `null` reference, then this method returns `false`.
+If `value` is the empty string or if the
+`searchStrings` collection is empty or is a
+`null` reference, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsAnyOf-System-String,System-Char[]-'></a>
 ### ContainsAnyOf(value,searchChars) `method`
 
 ##### Summary
 
-Returns `true` if the `value` contains any of the characters in `searchChars` (case-insensitive).
+Returns `true` if the `value`
+contains any of the characters in `searchChars`
+(case-insensitive).
 
 ##### Returns
 
-`true` if the string in `value` contains any of the characters (case-insensitive) in the `searchChars` array; `false` otherwise.
+`true` if the string in `value`
+contains any of the characters (case-insensitive) in the
+`searchChars` array; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String to be searched. |
-| searchChars | [System.Char[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char[] 'System.Char[]') | (Required.) Array of characters to look for in the `value`. |
+| searchChars | [System.Char[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char[] 'System.Char[]') | (Required.) Array of characters to look for in the
+`value`. |
 
 ##### Remarks
 
-If this method is passed the empty string for `value` or a `null` reference or an empty collection for `searchChars`, then this method returns `false`.
+If this method is passed the empty string for
+`value` or a `null` reference or an empty
+collection for `searchChars`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsNamespaceSeparator-System-String-'></a>
 ### ContainsNamespaceSeparator(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` contains a namespace separator character, which in C# and VB is a period (`.`).
+Determines whether the specified `value` contains a
+namespace separator character, which in C# and VB is a period (`.`).
 
 ##### Returns
 
-`true` if the specified `value` contains a namespace separator character, which in C# or VB is a period ( `.`); `false` otherwise.
+`true` if the specified `value`
+contains a namespace separator character, which in C# or VB is a period (
+`.`); `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value that is to be checked. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value that is to be checked. |
 
 ##### Remarks
 
-If a `null`, blank, or [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed for the argument of the `value` parameter, then the method returns `false`.
+If a `null`, blank, or
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed for the argument of the
+`value` parameter, then the method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsNoCase-System-String,System-String-'></a>
 ### ContainsNoCase(stringToSearch,value) `method`
@@ -12897,7 +13031,8 @@ Searches one string for another. Case-insensitive.
 
 ##### Returns
 
-Returns true if the stringToSearch contains the substring value, regardless of case; false otherwise.
+Returns true if the stringToSearch contains the substring value,
+regardless of case; false otherwise.
 
 ##### Parameters
 
@@ -12915,7 +13050,8 @@ Searches one string for another. Case-insensitive.
 
 ##### Returns
 
-Returns true if the stringToSearch contains the substring value, regardless of case; false otherwise.
+Returns true if the stringToSearch contains the substring value,
+regardless of case; false otherwise.
 
 ##### Parameters
 
@@ -12929,56 +13065,67 @@ Returns true if the stringToSearch contains the substring value, regardless of c
 
 ##### Summary
 
-Searches the sequence once for a whole string that matches the requested value, ignoring case.
+Searches the sequence once for a whole string that matches the
+requested value, ignoring case.
 
 ##### Returns
 
-`true` on the first match or `false` if the sequence is missing, empty, has no match or cannot be read.
+`true` on the first match or `false`
+if the sequence is missing, empty, has no match or cannot be read.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | collection | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) The strings to search. |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The text to match. The comparison treats null, empty and whitespace-only strings as equivalent. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The text to match. The comparison treats null,
+empty and whitespace-only strings as equivalent. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsNumbers-System-String-'></a>
 ### ContainsNumbers(value) `method`
 
 ##### Summary
 
-Ascertains whether the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), provided as the argument to the `value` parameter, contains any digits.
+Ascertains whether the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'),
+provided as the argument to the `value` parameter, contains
+any digits.
 
 ##### Returns
 
-`true`q if the [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') passed contains any digits.
+`true`q if the [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') passed
+contains any digits.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be checked. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be
+checked. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ContainsWhitespace-System-String-'></a>
 ### ContainsWhitespace(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` contains a whitespace character.
+Determines whether the specified `value` contains a
+whitespace character.
 
 ##### Returns
 
-`true` if the specified `value` contains a whitespace character; otherwise, `false`.
+`true` if the specified `value`
+contains a whitespace character; otherwise, `false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be examined. |
 
 ##### Remarks
 
-The text in the argument of the `value` parameter is expressed as an array of [Char](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char 'System.Char') element(s).
+The text in the argument of the `value` parameter is
+expressed as an array of [Char](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char 'System.Char') element(s).
 
 
 
@@ -12986,55 +13133,69 @@ This method then iterates over said array, element-by-element.
 
 
 
-The method stops iteration, and returns `true`, the first time any whitespace character is encountered.
+The method stops iteration, and returns `true`, the first time
+any whitespace character is encountered.
 
 
 
-If the argument of the `value` parameter is `null`, blank, or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method returns `true`.
+If the argument of the `value` parameter is
+`null`, blank, or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty')
+value, then this method returns `true`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-CountNumberOfOccurrences-System-String,System-String,System-StringComparison-'></a>
 ### CountNumberOfOccurrences(target,text,comparison) `method`
 
 ##### Summary
 
-Counts the number of times that the specified `text` appears in the specified `target`[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String').
+Counts the number of times that the specified `text`
+appears in the specified `target`[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String').
 
 ##### Returns
 
-The number of times that the specified `text` appears in the specified `target`; otherwise, zero.
+The number of times that the specified `text`
+appears in the specified `target`; otherwise, zero.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| target | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') in which to search for the specified `text`. |
-| text | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text for which to search in the `target`. |
-| comparison | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Optional.) One of the [StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that defines how to perform the comparison of the `target` and `text`.
+| target | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') in which to
+search for the specified `text`. |
+| text | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text for which to search in the `target`. |
+| comparison | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Optional.) One of the
+[StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that defines how to perform
+the comparison of the `target` and `text`.
 
 
 
-The default value of this parameter is [Ordinal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison.Ordinal 'System.StringComparison.Ordinal'). |
+The default value of this parameter is
+[Ordinal](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison.Ordinal 'System.StringComparison.Ordinal'). |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-DoInitialCaps-System-String-'></a>
 ### DoInitialCaps(value) `method`
 
 ##### Summary
 
-Helper method to aid in transforming text casing of a string to Initial Caps.
+Helper method to aid in transforming text casing of a string to
+Initial Caps.
 
 ##### Returns
 
-Word provided in `value` with its first letter replaced with a capital letter and all the remaining letters as lowercase.
+Word provided in `value` with its first letter
+replaced with a capital letter and all the remaining letters as lowercase.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the word that needs to be initial-capitalized. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the word that needs to be
+initial-capitalized. |
 
 ##### Remarks
 
-If this method is provided with the empty or whitespace string, then this method returns the empty string.
+If this method is provided with the empty or whitespace string, then
+this method returns the empty string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-DomainMapper-System-Text-RegularExpressions-Match-'></a>
 ### DomainMapper(match) `method`
@@ -13051,195 +13212,258 @@ Correctly-formatted domain-name matching value.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| match | [System.Text.RegularExpressions.Match](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.Match 'System.Text.RegularExpressions.Match') | Reference to an instance of [Match](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.Match 'System.Text.RegularExpressions.Match') that resulted from a regex search. |
+| match | [System.Text.RegularExpressions.Match](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.Match 'System.Text.RegularExpressions.Match') | Reference to an instance of
+[Match](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.Match 'System.Text.RegularExpressions.Match') that resulted from a
+regex search. |
 
 ##### Remarks
 
-This method also sets the value of the [IsEmailAddressInvalid](#P-xyLOGIX-Core-Extensions-StringExtensions-IsEmailAddressInvalid 'xyLOGIX.Core.Extensions.StringExtensions.IsEmailAddressInvalid') property to `true` in the event that an error occurs.
+This method also sets the value of the
+[IsEmailAddressInvalid](#P-xyLOGIX-Core-Extensions-StringExtensions-IsEmailAddressInvalid 'xyLOGIX.Core.Extensions.StringExtensions.IsEmailAddressInvalid')
+property to `true` in the event that an error occurs.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EndsWithAny-System-String,System-String[]-'></a>
 ### EndsWithAny(value,endings) `method`
 
 ##### Summary
 
-Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified `endings`.
+Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified
+`endings`.
 
 ##### Returns
 
-`true` if the specified `value` ends with any of the specified `endings`; `false` otherwise.
+`true` if the specified `value`
+ends with any of the specified `endings`;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to be checked. |
-| endings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') elements, each of which is to be assessed against the specified `value` as being what it ends with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to be checked. |
+| endings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+elements, each of which is to be assessed against the specified
+`value` as being what it ends with. |
 
 ##### Remarks
 
-This method returns `false` if no values are passed for `endings`.
+This method returns `false` if no values
+are passed for `endings`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EndsWithAny-System-String,System-StringComparison,System-String[]-'></a>
 ### EndsWithAny(value,comparisonType,endings) `method`
 
 ##### Summary
 
-Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified `endings`.
+Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified
+`endings`.
 
 ##### Returns
 
-`true` if the specified `value` ends with any of the specified `endings`; `false` otherwise.
+`true` if the specified `value`
+ends with any of the specified `endings`;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to be checked. |
-| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the [StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that specifies how the comparison is to be performed. |
-| endings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') elements, each of which is to be assessed against the specified `value` as being what it ends with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to be checked. |
+| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the
+[StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that specifies how the
+comparison is to be performed. |
+| endings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+elements, each of which is to be assessed against the specified
+`value` as being what it ends with. |
 
 ##### Remarks
 
-This method returns `false` if no values are passed for `endings`.
+This method returns `false` if no values
+are passed for `endings`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EndsWithAny-System-String,System-Collections-Generic-IEnumerable{System-String}-'></a>
 ### EndsWithAny(value,endings) `method`
 
 ##### Summary
 
-Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified `endings`.
+Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified
+`endings`.
 
 ##### Returns
 
-`true` if the specified `value` ends with any of the specified `endings`; `false` otherwise.
+`true` if the specified `value`
+ends with any of the specified `endings`;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to be checked. |
-| endings | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') elements, each of which is to be assessed against the specified `value` as being what it ends with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to be checked. |
+| endings | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+elements, each of which is to be assessed against the specified
+`value` as being what it ends with. |
 
 ##### Remarks
 
-This method returns `false` if no values are passed for `endings`.
+This method returns `false` if no values
+are passed for `endings`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EndsWithAny-System-String,System-StringComparison,System-Collections-Generic-IEnumerable{System-String}-'></a>
 ### EndsWithAny(value,comparisonType,endings) `method`
 
 ##### Summary
 
-Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified `endings`.
+Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified
+`endings`.
 
 ##### Returns
 
-`true` if the specified `value` ends with any of the specified `endings`; `false` otherwise.
+`true` if the specified `value`
+ends with any of the specified `endings`;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to be checked. |
-| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the [StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that specifies how the comparison is to be performed. |
-| endings | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') elements, each of which is to be assessed against the specified `value` as being what it ends with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to be checked. |
+| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the
+[StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that specifies how the
+comparison is to be performed. |
+| endings | [System.Collections.Generic.IEnumerable{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IEnumerable 'System.Collections.Generic.IEnumerable{System.String}') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+elements, each of which is to be assessed against the specified
+`value` as being what it ends with. |
 
 ##### Remarks
 
-This method returns `false` if no values are passed for `endings`.
+This method returns `false` if no values
+are passed for `endings`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EndsWithAnyOf-System-String,System-String[]-'></a>
 ### EndsWithAnyOf(value,endings) `method`
 
 ##### Summary
 
-Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified `endings`.
+Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified
+`endings`.
 
 ##### Returns
 
-`true` if the specified `value` ends with any of the specified `endings`; `false` otherwise.
+`true` if the specified `value`
+ends with any of the specified `endings`;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to be checked. |
-| endings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') elements, each of which is to be assessed against the specified `value` as being what it ends with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to be checked. |
+| endings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+elements, each of which is to be assessed against the specified
+`value` as being what it ends with. |
 
 ##### Remarks
 
-This method returns `false` if no values are passed for `endings`.
+This method returns `false` if no values
+are passed for `endings`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EndsWithAnyOf-System-String,System-StringComparison,System-String[]-'></a>
 ### EndsWithAnyOf(value,comparisonType,endings) `method`
 
 ##### Summary
 
-Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified `endings`.
+Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` ends with any of the specified
+`endings`.
 
 ##### Returns
 
-`true` if the specified `value` ends with any of the specified `endings`; `false` otherwise.
+`true` if the specified `value`
+ends with any of the specified `endings`;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to be checked. |
-| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the [StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that specifies how the comparison is to be performed. |
-| endings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') elements, each of which is to be assessed against the specified `value` as being what it ends with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to be checked. |
+| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the
+[StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that specifies how the
+comparison is to be performed. |
+| endings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+elements, each of which is to be assessed against the specified
+`value` as being what it ends with. |
 
 ##### Remarks
 
-This method returns `false` if no values are passed for `endings`.
+This method returns `false` if no values
+are passed for `endings`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EndsWithColonAndNumber-System-String-'></a>
 ### EndsWithColonAndNumber(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` ends with a colon and a number.
+Determines whether the specified `value` ends with a
+colon and a number.
 
 ##### Returns
 
-`true`if the specified `value` ends with a colon and a number; `false` otherwise.
+`true`if the specified `value` ends
+with a colon and a number; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is set to the value that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is set to
+the value that is to be examined. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EndsWithEqualsSign-System-String-'></a>
 ### EndsWithEqualsSign(value) `method`
 
 ##### Summary
 
-Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), `value`, ends with an equals sign.
+Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'),
+`value`, ends with an equals sign.
 
 ##### Returns
 
-`true` if the specified `value` ends with an equals sign; `false` otherwise.
+`true` if the specified `value`
+ends with an equals sign; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value that is
+to be examined. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `value`, then this method returns `false`.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `value`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EnsureAtIsInFront-System-String-'></a>
 ### EnsureAtIsInFront(twitterSite) `method`
 
 ##### Summary
 
-Double-checks a `twitterSite` (at-mention) string to make sure it begins with the character '@'.
+Double-checks a `twitterSite` (at-mention) string to
+make sure it begins with the character '@'.
 
 ##### Returns
 
-String containing the same value as in `twitterSite` , but one which is guaranteed to start with the '@' character.
+String containing the same value as in `twitterSite`
+, but one which is guaranteed to start with the '@' character.
 
 ##### Parameters
 
@@ -13249,70 +13473,93 @@ String containing the same value as in `twitterSite` , but one which is guarante
 
 ##### Remarks
 
-If this method is passed the empty string, then the result is the empty string.
+If this method is passed the empty string, then the result is the
+empty string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EqualsAnyOf-System-String,System-String[]-'></a>
 ### EqualsAnyOf(value,list) `method`
 
 ##### Summary
 
-Determines whether the specified `value` is equal to, respecting case, any of the item(s) in the specified `list`.
+Determines whether the specified `value` is equal
+to, respecting case, any of the item(s) in the specified
+`list`.
 
 ##### Returns
 
-`true` if one of the element(s) of the specified `list` matches the value, accounting for character casing; otherwise, `false`.
+`true` if one of the element(s) of the specified
+`list` matches the value, accounting for character casing;
+otherwise, `false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value that is to be examined. |
-| list | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s) that are to be checked for equality without regard to case. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value that is to be examined. |
+| list | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+value(s) that are to be checked for equality without regard to case. |
 
 ##### Remarks
 
-If nothing is passed for the `list` parameter, then the method returns `false`.
+If nothing is passed for the `list` parameter, then
+the method returns `false`.
 
 
 
-If the value is the `null`, blank, or [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, and one of the element(s) of the `list` is also, then this method returns `true`.
+If the value is the `null`, blank, or
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, and one of the element(s) of the
+`list` is also, then this method returns
+`true`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EqualsAnyOfNoCase-System-String,System-String[]-'></a>
 ### EqualsAnyOfNoCase(value,list) `method`
 
 ##### Summary
 
-Determines whether the specified `value` is equal to, regardless of case, any of the item(s) in the specified `list`.
+Determines whether the specified `value` is equal
+to, regardless of case, any of the item(s) in the specified
+`list`.
 
 
 
-A case-insensitive comparison is done of each of the element(s) in `list` to the specified `value`.
+A case-insensitive comparison is done of each of the element(s) in
+`list` to the specified `value`.
 
 ##### Returns
 
-`true` if one of the element(s) of the specified `list` matches the value, regardless of case; otherwise, `false`.
+`true` if one of the element(s) of the specified
+`list` matches the value, regardless of case; otherwise,
+`false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value that is to be examined. |
-| list | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s) that are to be checked for equality without regard to case. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value that is to be examined. |
+| list | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+value(s) that are to be checked for equality without regard to case. |
 
 ##### Remarks
 
-If nothing is passed for the `list` parameter, then the method returns `false`.
+If nothing is passed for the `list` parameter, then
+the method returns `false`.
 
 
 
-If the value is the `null`, blank, or [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, and one of the element(s) of the `list` is also, then this method returns `true`.
+If the value is the `null`, blank, or
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, and one of the element(s) of the
+`list` is also, then this method returns
+`true`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EqualsNoCase-System-String,System-String-'></a>
 ### EqualsNoCase(str1,str2) `method`
 
 ##### Summary
 
-A case-insensitive equality comparer for strings. Basically, converts each of its operands to lowercase before comparing.
+A case-insensitive equality comparer for strings. Basically, converts
+each of its operands to lowercase before comparing.
 
 ##### Returns
 
@@ -13330,7 +13577,8 @@ Whether the two strings are the same, regardless of case.
 
 ##### Summary
 
-A case-insensitive equality comparer for strings. Basically, converts each of its operands to lowercase before comparing.
+A case-insensitive equality comparer for strings. Basically, converts
+each of its operands to lowercase before comparing.
 
 ##### Returns
 
@@ -13342,132 +13590,180 @@ Whether the two strings are the same, regardless of case.
 | ---- | ---- | ----------- |
 | str1 | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | First string to compare. |
 | str2 | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Second string to compare. |
-| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | One of the [StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) saying how the strings are to be compared. |
+| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | One of the
+[StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) saying how the strings are to
+be compared. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EscapePowerShellNewline-System-String-'></a>
 ### EscapePowerShellNewline(value) `method`
 
 ##### Summary
 
-Escapes newlines (e.g., `\r\n`) in the provided `value`, assuming that it is destined to then be written to a PowerShell Script ( `*.ps1`) file.
+Escapes newlines (e.g., `\r\n`) in the provided
+`value`, assuming that it is destined to then be written to a
+PowerShell Script ( `*.ps1`) file.
 
 
 
-This method is useful when you need to write a string to a PowerShell script file, and you want to ensure that the newlines (e.g., `\r\n`), within a value to be sent somewhere else, are properly escaped.
+This method is useful when you need to write a string to a PowerShell script
+file, and you want to ensure that the newlines (e.g., `\r\n`), within a
+value to be sent somewhere else, are properly escaped.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the specified `value`, but altered to properly escape newline(s) so that they are sent properly to whichever command the PowerShell Script ( `*.ps1`) file is calling; otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+specified `value`, but altered to properly escape newline(s)
+so that they are sent properly to whichever command the PowerShell Script (
+`*.ps1`) file is calling; otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the original value. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+original value. |
 
 ##### Remarks
 
-If the `null` blank, or [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the `value` parameter, or if there is a problem completing the replacement, then the method is idempotent.
+If the `null` blank, or
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+`value` parameter, or if there is a problem completing the
+replacement, then the method is idempotent.
 
 
 
-This method is also idempotent when the text that is to be replaced is not present.
+This method is also idempotent when the text that is to be
+replaced is not present.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-EscapePowerShellQuotes-System-String-'></a>
 ### EscapePowerShellQuotes(value) `method`
 
 ##### Summary
 
-Escapes double-quotation marks in the provided `value`, assuming that it is destined to then be written to a PowerShell Script ( `*.ps1`) file.
+Escapes double-quotation marks in the provided
+`value`, assuming that it is destined to then be written to a
+PowerShell Script ( `*.ps1`) file.
 
 
 
-This method is useful when you need to write a string to a PowerShell script file, and you want to ensure that the double-quotation marks (`"`) are properly escaped.
+This method is useful when you need to write a string to a PowerShell script
+file, and you want to ensure that the double-quotation marks (`"`) are
+properly escaped.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the specified `value`, but altered to properly escape double-quotation mark(s) so that they are sent properly to whichever command the PowerShell Script (`*.ps1`) file is calling; otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+specified `value`, but altered to properly escape
+double-quotation mark(s) so that they are sent properly to whichever command
+the PowerShell Script (`*.ps1`) file is calling; otherwise, the method is
+idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the original value. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+original value. |
 
 ##### Remarks
 
-If the `null` blank, or [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the `value` parameter, or if there is a problem completing the replacement, then the method is idempotent.
+If the `null` blank, or
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+`value` parameter, or if there is a problem completing the
+replacement, then the method is idempotent.
 
 
 
-This method is also idempotent when the text that is to be replaced is not present.
+This method is also idempotent when the text that is to be
+replaced is not present.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ExcludingWhitespace-System-String-'></a>
 ### ExcludingWhitespace(value) `method`
 
 ##### Summary
 
-Excludes whitespace characters from the specified `value`.
+Excludes whitespace characters from the specified
+`value`.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that matches `value`, but with all whitespace characters removed.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that matches
+`value`, but with all whitespace characters removed.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') from which to exclude all whitespace characters. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') from which to
+exclude all whitespace characters. |
 
 ##### Remarks
 
-This method is useful for conducting whitespace-insensitive testing of strings.
+This method is useful for conducting whitespace-insensitive testing of
+strings.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ExtractUpToColon-System-String-'></a>
 ### ExtractUpToColon(value) `method`
 
 ##### Summary
 
-Extracts all characters of the specified `value` up to but not including the first occurrence of a colon (`:`).
+Extracts all characters of the specified `value` up
+to but not including the first occurrence of a colon (`:`).
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing all characters of the specified `value` up to but not including the first colon ( `:`), if present.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing all characters of the
+specified `value` up to but not including the first colon (
+`:`), if present.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is set to the value to be processed. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is set to
+the value to be processed. |
 
 ##### Remarks
 
-If the specified `value` is `null`, blank, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or does not contain a colon, then the method is idempotent.
+If the specified `value` is `null`,
+blank, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or does not contain a
+colon, then the method is idempotent.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-FirstOrNotEmpty-System-String,System-String-'></a>
 ### FirstOrNotEmpty(val1,val2) `method`
 
 ##### Summary
 
-Returns the specified `val2` if `val1` is `null` or a blank string; otherwise, `val1` is returned if both `val1` and `val2` are non-blank.
+Returns the specified `val2` if
+`val1` is `null` or a blank string;
+otherwise, `val1` is returned if both
+`val1` and `val2` are non-blank.
 
 ##### Returns
 
-Specified `val2` if `val1` is `null` or a blank string; otherwise, `val1` is returned if both `val1` and `val2` are non-blank.
+Specified `val2` if `val1` is
+`null` or a blank string; otherwise, `val1`
+is returned if both `val1` and `val2` are
+non-blank.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| val1 | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the preferred value to be returned. |
-| val2 | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') whose value is to be returned in the event that the argument of `val1` is `null`, whitespace, or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value. |
+| val1 | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the
+preferred value to be returned. |
+| val2 | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') whose value is
+to be returned in the event that the argument of `val1` is
+`null`, whitespace, or the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-FormatAsHtml-System-String-'></a>
 ### FormatAsHtml(content) `method`
 
 ##### Summary
 
-Formats the specified `content` as HTML by replacing certain characters with their corresponding HTML entities.
+Formats the specified `content` as HTML by replacing
+certain characters with their corresponding HTML entities.
 
 ##### Returns
 
@@ -13477,7 +13773,8 @@ A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| content | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be formatted as HTML. |
+| content | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the text to be formatted as HTML. |
 
 ##### Remarks
 
@@ -13485,40 +13782,52 @@ This method replaces the following characters in the input string:
 
 
 
-In addition, this method also transforms 'smart' quotes, i.e., "curly" quotes, to 'straight' quotes before performing the reformat of single and double quotation marks.
+In addition, this method also transforms 'smart' quotes, i.e., "curly" quotes,
+to 'straight' quotes before performing the reformat of single and double
+quotation marks.
 
 
 
-If an exception occurs during the formatting process, then this method is idempotent.
+If an exception occurs during the formatting process, then this method is
+idempotent.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-FormatLikePython-System-String,System-Object[]-'></a>
 ### FormatLikePython(value,args) `method`
 
 ##### Summary
 
-Provides a method to format a string in a more Pythonic manner, where we simply call `Format()` following the string to be formatted.
+Provides a method to format a string in a more Pythonic manner, where
+we simply call `Format()` following the string to be formatted.
 
 ##### Returns
 
-If successful, this method returns the specified `value`, with the format placeholders updated according to the specified `args`, if any; otherwise, the method is idempotent.
+If successful, this method returns the specified
+`value`, with the format placeholders updated according to
+the specified `args`, if any; otherwise, the method is
+idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value that is to be formatted. |
-| args | [System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'System.Object[]') | (Required.) Zero or more object(s) whose value(s) are to be substituted in for the format specifier(s) in the specified `value`. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value that is to be formatted. |
+| args | [System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'System.Object[]') | (Required.) Zero or more object(s) whose value(s) are to be
+substituted in for the format specifier(s) in the specified
+`value`. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-GetCompactedString-System-String,System-Drawing-Font,System-Int32-'></a>
 ### GetCompactedString(stringToCompact,font,maxWidth) `method`
 
 ##### Summary
 
-Re-expresses strings with ellipsis (...) if they are longer than a certain length.
+Re-expresses strings with ellipsis (...) if they are longer than a
+certain length.
 
 ##### Returns
 
-Version of the string that has ellipsis (...) so as to fit within the given length.
+Version of the string that has ellipsis (...) so as to fit within the
+given length.
 
 ##### Parameters
 
@@ -13533,22 +13842,34 @@ Version of the string that has ellipsis (...) so as to fit within the given leng
 
 ##### Summary
 
-Gets the suffix of a so-called string, i.e., `My.Dotted.String`, which is presumed to be passed as the argument of the `value` parameter.
+Gets the suffix of a so-called string, i.e.,
+`My.Dotted.String`, which is presumed to be passed as the argument of the
+`value` parameter.
 
 
 
-For the example above, `.String` or `String` is the result of calling this method, depending on the value of the `includingDot` parameter.
+For the example above, `.String` or `String` is the result of calling
+this method, depending on the value of the `includingDot`
+parameter.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the final part, or , of the dotted string supplied as the argument to the `value` parameter. The result includes the `.` character if `includingDot` is set to `true`; otherwise, the result does not include the `.` character. If the input is invalid, the `value` parameter is idempotently returned.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the final
+part, or , of the dotted string supplied as the argument to the
+`value` parameter. The result includes the `.` character
+if `includingDot` is set to `true`;
+otherwise, the result does not include the `.` character. If the input is
+invalid, the `value` parameter is idempotently returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be parsed. |
-| includingDot | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) `true` to make the resultant string include the `.` character at the start of the suffix; `false` to exclude the `.` character.
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be parsed. |
+| includingDot | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) `true` to make the
+resultant string include the `.` character at the start of the suffix;
+`false` to exclude the `.` character.
 
 
 
@@ -13559,167 +13880,230 @@ The default value of this parameter is `false`. |
 
 ##### Summary
 
-Gets the first `nChars` characters of the string `value` and returns them; returns the entire string `value` if the string is smaller than `nChars` characters in length.
+Gets the first `nChars` characters of the string
+`value` and returns them; returns the entire string
+`value` if the string is smaller than
+`nChars` characters in length.
 
 ##### Returns
 
-First `nChars` characters of the string in `value`; or, if `value` is shorter than `nChars` characters, the entire string that is passed in `value` is returned. If a problem occurred, the empty string is returned.
+First `nChars` characters of the string in
+`value`; or, if `value` is shorter than
+`nChars` characters, the entire string that is passed in
+`value` is returned. If a problem occurred, the empty string
+is returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | String to pull the first `nChars` characters from. |
-| nChars | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Must be a positive number.) Number of characters from the start of the string to get. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | String to pull the first `nChars`
+characters from. |
+| nChars | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Must be a positive number.) Number of characters from the
+start of the string to get. |
 
 ##### Exceptions
 
 | Name | Description |
 | ---- | ----------- |
-| [System.ArgumentOutOfRangeException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentOutOfRangeException 'System.ArgumentOutOfRangeException') | Thrown if `nChars` has a zero or negative number value. `nChars` must be a positive number. |
+| [System.ArgumentOutOfRangeException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentOutOfRangeException 'System.ArgumentOutOfRangeException') | Thrown if
+`nChars` has a zero or negative number value.
+`nChars` must be a positive number. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-GetFirstNonBlankLine-System-String-'></a>
 ### GetFirstNonBlankLine(value) `method`
 
 ##### Summary
 
-Gets the first non-blank line, if any, of a multi-line `value`, splitting on `CRLF`.
+Gets the first non-blank line, if any, of a multi-line
+`value`, splitting on `CRLF`.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value that corresponds to the first non-blank line of the specified `value`, splitting on `CRLF`; otherwise, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is returned.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value that corresponds
+to the first non-blank line of the specified `value`,
+splitting on `CRLF`; otherwise, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty')
+value is returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value for which the first line is to be obtained. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value for which the first line is to be obtained. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-GetFirstTwoNonBlankLines-System-String-'></a>
 ### GetFirstTwoNonBlankLines(value) `method`
 
 ##### Summary
 
-Gets the first two non-blank line(s), if any, of a multi-line `value`, splitting on `CRLF`.
+Gets the first two non-blank line(s), if any, of a multi-line
+`value`, splitting on `CRLF`.
 
 ##### Returns
 
-If the specified `value` has less than two non-blank line(s), then this method is idempotent.
+If the specified `value` has less than two non-blank
+line(s), then this method is idempotent.
 
 
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value that corresponds to the first two non-blank line(s) of the specified `value`, splitting on `CRLF`; otherwise, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is returned.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value that corresponds to the
+first two non-blank line(s) of the specified `value`,
+splitting on `CRLF`; otherwise, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty')
+value is returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value for which the first two non-blank line(s) are to be obtained. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value for which the first two non-blank line(s) are to be obtained. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-GetLanguageArticleText-xyLOGIX-Core-Extensions-LanguageArticleType,System-String-'></a>
 ### GetLanguageArticleText(type,text) `method`
 
 ##### Summary
 
-Determines whether the specified `text` starts with a vowel sound, and, if so, applies the specified `type` setting to determine the appropriate article, if any, to return.
+Determines whether the specified `text` starts with
+a vowel sound, and, if so, applies the specified `type`
+setting to determine the appropriate article, if any, to return.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the appropriate article, if any, based on the specified `type` setting and whether the specified `text` starts with a vowel sound; otherwise, the method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+appropriate article, if any, based on the specified `type`
+setting and whether the specified `text` starts with a vowel
+sound; otherwise, the method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty')
+value.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| type | [xyLOGIX.Core.Extensions.LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') | (Required.) One of the [LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') value(s) that indicates which article, if any, is to be returned. |
-| text | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be parsed. |
+| type | [xyLOGIX.Core.Extensions.LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') | (Required.) One of the
+[LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') value(s) that
+indicates which article, if any, is to be returned. |
+| text | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be parsed. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-GetLastWord-System-String-'></a>
 ### GetLastWord(input) `method`
 
 ##### Summary
 
-Extracts the last initial-capped word from a fully-qualified class name or string containing a name such as `FooBarBaz` (in which case, it would return `Baz`).
+Extracts the last initial-capped word from a fully-qualified class
+name or string containing a name such as `FooBarBaz` (in which case, it
+would return `Baz`).
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the last initial-capped word in the `input`; otherwise, this method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the last
+initial-capped word in the `input`; otherwise, this method is
+idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| input | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be parsed. |
+| input | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be parsed. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-GetNonBlankLineCount-System-String-'></a>
 ### GetNonBlankLineCount(value) `method`
 
 ##### Summary
 
-Gets the count of the number of non-blank line(s) in the specified `value`, splitting on `CRLF`, if any.
+Gets the count of the number of non-blank line(s) in the specified
+`value`, splitting on `CRLF`, if any.
 
 ##### Returns
 
-The count of non-blank line(s) in the specified `value`, splitting on `CRLF`, or zero if, e.g., the specified `value` is blank, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or `null`.
+The count of non-blank line(s) in the specified
+`value`, splitting on `CRLF`, or zero if, e.g., the
+specified `value` is blank, the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or `null`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value for which the non-blank line count is to be determined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value for which the non-blank line count is to be determined. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-GetPersonFirstName-System-String-'></a>
 ### GetPersonFirstName(fullName) `method`
 
 ##### Summary
 
-Very na?ve determination of person first name 99.9% of the time, persons' names are // given as <First Name> <Rest>.
+Very na?ve determination of person first name 99.9% of the time,
+persons' names are // given as <First Name> <Rest>.
 
 ##### Returns
 
-String containing the first name of the person. Empty string if this method is passed the empty string as input.
+String containing the first name of the person. Empty string if this
+method is passed the empty string as input.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| fullName | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String value containing the full name of the person. |
+| fullName | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String value containing the full name of the
+person. |
 
 ##### Remarks
 
-Therefore, we can assume that, if we break the name field up by spaces, then everything before the first space is word of the first name. This should even catch 'fancy' last name, such as "de la Haye." For instance, this method would read "Nathan de la Montoya" and return "Nathan," so our way of determining the last name is pretty safe, given the above assumptions and input patterns. If the empty string is passed as input to this method, then the empty string is returned.
+Therefore, we can assume that, if we break the name field up by
+spaces, then everything before the first space is word of the first name. 
+This should even catch 'fancy' last name, such as "de la Haye." For instance,
+this method would read "Nathan de la Montoya" and return "Nathan," so our way
+of determining the last name is pretty safe, given the above assumptions and
+input patterns. If the empty string is passed as input to this method, then the
+empty string is returned.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-GetPersonLastName-System-String-'></a>
 ### GetPersonLastName(fullName) `method`
 
 ##### Summary
 
-Very na?ve determination of person last name. In our software consulting and tutoring practice, new clients tend to given their first and last name only when signing up --- about 99.9% of the time.
+Very na?ve determination of person last name. In our software
+consulting and tutoring practice, new clients tend to given their first and
+last name only when signing up --- about 99.9% of the time.
 
 ##### Returns
 
-String containing the first name of the person. Empty string if this method is passed the empty string as input.
+String containing the first name of the person. Empty string if this
+method is passed the empty string as input.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| fullName | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String value containing the full name of the person. |
+| fullName | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String value containing the full name of the
+person. |
 
 ##### Remarks
 
-Therefore, we can assume that, if we break the name field up by spaces, then everything after the first space is word of the last name. This should even catch 'fancy' last name, such as "de la Haye." For instance, this method would read "Nathan de la Montoya" and return "de la Montoya," so our way of determining the last name is pretty safe, given the above assumptions and input patterns. If the empty string is passed as input, then the empty string is returned. If a string containing just one word is passed as input, a [InvalidDataException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.IO.InvalidDataException 'System.IO.InvalidDataException') is thrown.
+Therefore, we can assume that, if we break the name field up by
+spaces, then everything after the first space is word of the last name. 
+This should even catch 'fancy' last name, such as "de la Haye." For instance,
+this method would read "Nathan de la Montoya" and return "de la Montoya," so
+our way of determining the last name is pretty safe, given the above
+assumptions and input patterns. If the empty string is passed as input, then
+the empty string is returned. If a string containing just one word is passed as
+input, a [InvalidDataException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.IO.InvalidDataException 'System.IO.InvalidDataException') is thrown.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsAbsolutePath-System-String-'></a>
 ### IsAbsolutePath(path) `method`
 
 ##### Summary
 
-Determines whether the specified `path` is a fully-qualified, absolute path or not.
+Determines whether the specified `path` is a
+fully-qualified, absolute path or not.
 
 ##### Returns
 
-`true` if the `path` specified is a fully-qualified, absolute path; `false` otherwise.
+`true` if the `path` specified is a
+fully-qualified, absolute path; `false` otherwise.
 
 ##### Parameters
 
@@ -13732,11 +14116,13 @@ Determines whether the specified `path` is a fully-qualified, absolute path or n
 
 ##### Summary
 
-Determines whether the specified `path` is a fully-qualified, absolute path or not.
+Determines whether the specified `path` is a
+fully-qualified, absolute path or not.
 
 ##### Returns
 
-`true` if the `path` specified is a fully-qualified, absolute path; `false` otherwise.
+`true` if the `path` specified is a
+fully-qualified, absolute path; `false` otherwise.
 
 ##### Parameters
 
@@ -13749,7 +14135,8 @@ Determines whether the specified `path` is a fully-qualified, absolute path or n
 
 ##### Summary
 
-Determines whether the current word in the text being parsed for a character-casing operation is
+Determines whether the current word in the text being parsed for a
+character-casing operation is
 
 ##### Returns
 
@@ -13771,87 +14158,112 @@ Determines whether the specified [String](http://msdn.microsoft.com/query/dev14.
 
 ##### Returns
 
-`true` if every character of the specified `value` is a letter or a digit, excluding any whitespace characters; `false` otherwise.
+`true` if every character of the specified
+`value` is a letter or a digit, excluding any whitespace
+characters; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be
+examined. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsAlphaNumericLowercase-System-String-'></a>
 ### IsAlphaNumericLowercase(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` is an alphanumeric [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that consists solely of digits or lowercase letters (excluding whitespace).
+Determines whether the specified `value` is an
+alphanumeric [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that consists solely of digits or
+lowercase letters (excluding whitespace).
 
 ##### Returns
 
-`true` if the specified `value` consists solely of either digits or lowercase letters (excluding whitespace); `false` otherwise.
+`true` if the specified `value`
+consists solely of either digits or lowercase letters (excluding whitespace);
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be checked. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be checked. |
 
 ##### Remarks
 
-If a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') or a `null` reference is passed to this method, then this method returns `false`.
+If a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') or a `null`
+reference is passed to this method, then this method returns
+`false`.
 
 
 
-If an error occurs during the check, then this method returns `false`.
+If an error occurs during the check, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsAlphaNumericUppercase-System-String-'></a>
 ### IsAlphaNumericUppercase(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` is an alphanumeric [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that consists solely of digits or uppercase letters (excluding whitespace).
+Determines whether the specified `value` is an
+alphanumeric [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that consists solely of digits or
+uppercase letters (excluding whitespace).
 
 ##### Returns
 
-`true` if the specified `value` consists solely of either digits or uppercase letters (excluding whitespace); `false` otherwise.
+`true` if the specified `value`
+consists solely of either digits or uppercase letters (excluding whitespace);
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be checked. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be checked. |
 
 ##### Remarks
 
-If a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') or a `null` reference is passed to this method, then this method returns `false`.
+If a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') or a `null`
+reference is passed to this method, then this method returns
+`false`.
 
 
 
-If an error occurs during the check, then this method returns `false`.
+If an error occurs during the check, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsBlankOrNull-System-String-'></a>
 ### IsBlankOrNull(value) `method`
 
 ##### Summary
 
-Gets a value that indicates whether the specified `value` is blank, only consists of whitespace, or a `null` reference.
+Gets a value that indicates whether the specified
+`value` is blank, only consists of whitespace, or a
+`null` reference.
 
 ##### Returns
 
-`true` if the specified `value` is blank, only consists of whitespace, or a `null` reference.
+`true` if the specified `value` is
+blank, only consists of whitespace, or a `null` reference.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value that should be checked. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value that
+should be checked. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsBooleanValue-System-String-'></a>
 ### IsBooleanValue(value) `method`
 
 ##### Summary
 
-Determines whether the specified text `value` is equal to either of the words `TRUE` or `FALSE` while performing a case-insensitive comparison.
+Determines whether the specified text `value` is
+equal to either of the words `TRUE` or `FALSE` while performing a
+case-insensitive comparison.
 
 
 
@@ -13859,28 +14271,39 @@ Whitespace is ignored.
 
 ##### Returns
 
-`true` if the text is equal to either `TRUE` or `FALSE` without regards to whitespace or character casing; otherwise, `false`.
+`true` if the text is equal to either `TRUE` or
+`FALSE` without regards to whitespace or character casing; otherwise,
+`false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be examined. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `value`, then this method returns `false`.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `value`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsDecimal-System-String-'></a>
 ### IsDecimal(value) `method`
 
 ##### Summary
 
-Determines whether the `value` passed is a `decimal` number or not.
+Determines whether the `value` passed is a
+`decimal` number or not.
 
 ##### Returns
 
-`true` if the string passed in `value` is the string representation of a value that is in the range of the `decimal` data type; `false` otherwise. The method also returns `false` if it is passed the empty string.
+`true` if the string passed in
+`value` is the string representation of a value that is in
+the range of the `decimal` data type; `false` otherwise.
+The method also returns `false` if it is passed the empty
+string.
 
 ##### Parameters
 
@@ -13893,126 +14316,171 @@ Determines whether the `value` passed is a `decimal` number or not.
 
 ##### Summary
 
-Determines whether the specified text `value` is surrounded by double quotes.
+Determines whether the specified text `value` is
+surrounded by double quotes.
 
 ##### Returns
 
-`true` if the specified text `value` is surrounded by double quotes; `false` otherwise.
+`true` if the specified text
+`value` is surrounded by double quotes;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be examined. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `value`, then this method returns `false`.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `value`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsFolderPath-System-String-'></a>
 ### IsFolderPath(path) `method`
 
 ##### Summary
 
-Determines whether the specified `path` is the path to a folder or not.
+Determines whether the specified `path` is the path
+to a folder or not.
 
 ##### Returns
 
-`true` if the object at the specified pathname is a folder; `false` otherwise. If the specified pathname is blank, then this method simply returns `false`. If a file-system error occurs during the checking, `false` is also returned.
+`true` if the object at the specified pathname is a
+folder; `false` otherwise. If the specified pathname is blank,
+then this method simply returns `false`. If a file-system
+error occurs during the checking, `false` is also returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| path | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the fully-qualified pathname of the file-system entry to be checked. |
+| path | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the fully-qualified pathname
+of the file-system entry to be checked. |
 
 ##### Exceptions
 
 | Name | Description |
 | ---- | ----------- |
-| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if the required parameter, `path`, is passed a blank or `null` string for a value. |
+| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if the required parameter,
+`path`, is passed a blank or `null` string
+for a value. |
 
 ##### Remarks
 
-Note the exact words of the Returns statement: "if the object at the specified pathname is a folder." So if you pass in the phrase, "Hello, world," it will be rejected.
+Note the exact words of the Returns statement: "if the object at the
+specified pathname is a folder." So if you pass in the phrase, "Hello, world,"
+it will be rejected.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsLowercase-System-String-'></a>
 ### IsLowercase(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` is a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that consists solely of lowercase letters (excluding whitespace).
+Determines whether the specified `value` is a
+[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that consists solely of lowercase letters
+(excluding whitespace).
 
 ##### Returns
 
-`true` if the specified `value` consists solely of lowercase letters (excluding whitespace); `false` otherwise.
+`true` if the specified `value`
+consists solely of lowercase letters (excluding whitespace);
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be checked. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be checked. |
 
 ##### Remarks
 
-If a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') or a `null` reference is passed to this method, then this method returns `false`.
+If a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') or a `null`
+reference is passed to this method, then this method returns
+`false`.
 
 
 
-If an error occurs during the check, then this method returns `false`.
+If an error occurs during the check, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsNumeric-System-String-'></a>
 ### IsNumeric(value) `method`
 
 ##### Summary
 
-Determines whether the specified text `value` is a representation of a numeric quantity (using Arabic numerals) or not.
+Determines whether the specified text `value` is a
+representation of a numeric quantity (using Arabic numerals) or not.
 
 ##### Returns
 
-`true` if the specified text `value` is a representation of a numeric quantity (using Arabic numerals); `false` otherwise.
+`true` if the specified text
+`value` is a representation of a numeric quantity (using
+Arabic numerals); `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the text that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains
+the text that is to be examined. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `value`, then this method returns `false`.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `value`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsNumericValue-System-String-'></a>
 ### IsNumericValue(value) `method`
 
 ##### Summary
 
-Determines whether the `value` passed is the string representation of a 32-bit `int` or not.
+Determines whether the `value` passed is the string
+representation of a 32-bit `int` or not.
 
 ##### Returns
 
-`true` if the string passed in `value` is the string representation of a value that is in the range of the 32-bit `int` data type; `false` otherwise. The method also returns `false` if it is passed the empty string.
+`true` if the string passed in
+`value` is the string representation of a value that is in
+the range of the 32-bit `int` data type; `false`
+otherwise. The method also returns `false` if it is passed the
+empty string.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be examined. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `value`, then this method returns `false`.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `value`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsNumericVerbose-System-String-'></a>
 ### IsNumericVerbose(value) `method`
 
 ##### Summary
 
-Determines whether the `value` passed is the string representation of a 32-bit `int` or not.
+Determines whether the `value` passed is the string
+representation of a 32-bit `int` or not.
 
 ##### Returns
 
-`true` if the string passed in `value` is the string representation of a value that is in the range of the 32-bit `int` data type; `false` otherwise. The method also returns `false` if it is passed the empty string.
+`true` if the string passed in
+`value` is the string representation of a value that is in
+the range of the 32-bit `int` data type; `false`
+otherwise. The method also returns `false` if it is passed the
+empty string.
 
 ##### Parameters
 
@@ -14025,11 +14493,14 @@ Determines whether the `value` passed is the string representation of a 32-bit `
 
 ##### Summary
 
-Performs a culture-invariant, case-insensitive, OR match of the `value` against the `choices` provided.
+Performs a culture-invariant, case-insensitive, OR match of the
+`value` against the `choices` provided.
 
 ##### Returns
 
-`true` if the string `value` matches one or more of the `choices`; `false` otherwise.
+`true` if the string `value`
+matches one or more of the `choices`;
+`false` otherwise.
 
 ##### Parameters
 
@@ -14040,14 +14511,17 @@ Performs a culture-invariant, case-insensitive, OR match of the `value` against 
 
 ##### Remarks
 
-If `value` is the empty string, or if `choices` is the empty collection, then this method returns `false`.
+If `value` is the empty string, or if
+`choices` is the empty collection, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsRomanNumerals-System-String-'></a>
 ### IsRomanNumerals(value) `method`
 
 ##### Summary
 
-Determines whether the passed [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') contains Roman numerals.
+Determines whether the passed [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') contains Roman
+numerals.
 
 ##### Returns
 
@@ -14064,28 +14538,37 @@ TRUE if the value contains Roman numerals; FALSE otherwise.
 
 ##### Summary
 
-Determines whether the specified text `value` is surrounded by single quotes.
+Determines whether the specified text `value` is
+surrounded by single quotes.
 
 ##### Returns
 
-`true` if the specified text `value` is surrounded by single quotes; `false` otherwise.
+`true` if the specified text
+`value` is surrounded by single quotes;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be examined. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be examined. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `value`, then this method returns `false`.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `value`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsSpecialWordAtBeginningOfPhrase-System-String[],System-String-'></a>
 ### IsSpecialWordAtBeginningOfPhrase(words,currentWord) `method`
 
 ##### Summary
 
-Gets a value indicating whether a special word, such as 'The' or 'Dr.' or 'Mr.' or 'Ms.' or 'A' etc. is the first word of a word and still needs to be initial-capitalized.
+Gets a value indicating whether a special word, such as 'The' or 'Dr.'
+or 'Mr.' or 'Ms.' or 'A' etc. is the first word of a word and still needs to be
+initial-capitalized.
 
 ##### Returns
 
@@ -14103,79 +14586,102 @@ Gets a value indicating whether a special word, such as 'The' or 'Dr.' or 'Mr.' 
 
 ##### Summary
 
-Determines whether the current element in the list of words being parsed (as part of a character-casing operation) is the component of common names for US streets.
+Determines whether the current element in the list of words being
+parsed (as part of a character-casing operation) is the component of common
+names for US streets.
 
 ##### Returns
 
-`true` if the current word belongs as part of the name of common US streets; `false` otherwise.
+`true` if the current word belongs as part of the
+name of common US streets; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | array | [System.Collections.Generic.IReadOnlyList{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IReadOnlyList 'System.Collections.Generic.IReadOnlyList{System.String}') | (Required.) Collection of words from the text being parsed. |
-| i | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) Index into the `array` of the current word being parsed. |
+| i | [System.Int32](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Int32 'System.Int32') | (Required.) Index into the `array` of the
+current word being parsed. |
 
 ##### Remarks
 
-If this method is provided with the empty collection or an array index outside the bounds of the collection, then this method returns `false`.
+If this method is provided with the empty collection or an array index
+outside the bounds of the collection, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsUppercase-System-String-'></a>
 ### IsUppercase(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` is a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that consists solely of uppercase letters (excluding whitespace).
+Determines whether the specified `value` is a
+[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that consists solely of uppercase letters
+(excluding whitespace).
 
 ##### Returns
 
-`true` if the specified `value` consists solely of uppercase letters (excluding whitespace); `false` otherwise.
+`true` if the specified `value`
+consists solely of uppercase letters (excluding whitespace);
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be checked. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be checked. |
 
 ##### Remarks
 
-If a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') or a `null` reference is passed to this method, then this method returns `false`.
+If a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') or a `null`
+reference is passed to this method, then this method returns
+`false`.
 
 
 
-If an error occurs during the check, then this method returns `false`.
+If an error occurs during the check, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsValidAssetSymbol-System-String-'></a>
 ### IsValidAssetSymbol(symbol) `method`
 
 ##### Summary
 
-Determines whether the specified `symbol` string contains a properly-formatted asset symbol, such as `FB`, `00`, `1INCH`, `cBETH` etc.
+Determines whether the specified `symbol` string
+contains a properly-formatted asset symbol, such as `FB`, `00`,
+`1INCH`, `cBETH` etc.
 
 ##### Returns
 
-`true` if the specified `symbol` is of the proper format; `false` otherwise.
+`true` if the specified `symbol` is
+of the proper format; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| symbol | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text, whose format is to be validated. |
+| symbol | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the text, whose format is to be validated. |
 
 ##### Remarks
 
-If the `symbol` parameter is passed a `null` reference, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing only whitespace, then the method returns `false`.
+If the `symbol` parameter is passed a
+`null` reference, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty')
+value, or a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing only whitespace, then the
+method returns `false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsValidEmail-System-String-'></a>
 ### IsValidEmail(value) `method`
 
 ##### Summary
 
-Validates whether `value` is a valid email address or not.
+Validates whether `value` is a valid email address
+or not.
 
 ##### Returns
 
-true if the string contains a valid email address value; false otherwise.
+true if the string contains a valid email address value; false
+otherwise.
 
 ##### Parameters
 
@@ -14188,28 +14694,34 @@ true if the string contains a valid email address value; false otherwise.
 
 ##### Summary
 
-Checks whether the entire string is one lowercase GUID in the hyphenated `D` format.
+Checks whether the entire string is one lowercase GUID in the
+hyphenated `D` format.
 
 ##### Returns
 
-`true` for an exact match. Braces, uppercase letters, surrounding whitespace and additional text cause the check to return `false`.
+`true` for an exact match. Braces, uppercase letters,
+surrounding whitespace and additional text cause the check to return
+`false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The text to validate, such as `b68d770b-8e37-4a20-b2cc-6cbc2ef4f136`. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The text to validate, such as
+`b68d770b-8e37-4a20-b2cc-6cbc2ef4f136`. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-IsVowelSound-System-String-'></a>
 ### IsVowelSound(text) `method`
 
 ##### Summary
 
-Determines if the first word of the phrase begins with a vowel sound for the purposes of choosing between the indefinite articles 'a' or 'an'.
+Determines if the first word of the phrase begins with a vowel sound
+for the purposes of choosing between the indefinite articles 'a' or 'an'.
 
 ##### Returns
 
-`true` if the first word begins with a vowel sound; otherwise, `false`.
+`true` if the first word begins with a vowel sound;
+otherwise, `false`.
 
 ##### Parameters
 
@@ -14222,33 +14734,46 @@ Determines if the first word of the phrase begins with a vowel sound for the pur
 
 ##### Summary
 
-Concatenates each element of `values` using the specified `separator`.
+Concatenates each element of `values` using the
+specified `separator`.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') representing the concatenated result, or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value on failure.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') representing the concatenated result,
+or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value on failure.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| values | [System.Collections.Generic.IList{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{System.String}') | (Required.) A collection of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') instances to concatenate. |
-| separator | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') to insert between adjacent elements of `values`. If `null`, it is treated as the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value. |
+| values | [System.Collections.Generic.IList{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.IList 'System.Collections.Generic.IList{System.String}') | (Required.) A collection of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+instances to concatenate. |
+| separator | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') to
+insert between adjacent elements of `values`. If
+`null`, it is treated as the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value. |
 
 ##### Remarks
 
-The method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value if `values` is `null` or contains no elements.
+The method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value if
+`values` is `null` or contains no elements.
 
 
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `separator`, then this method assumes that the separator is the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `separator`, then this method assumes that the
+separator is the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-Left-System-String,System-Int32-'></a>
 ### Left(value,count) `method`
 
 ##### Summary
 
-Returns the first `count` characters of `value`. If the source string is `null`, empty, or shorter than `count`, the original string (or [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty')) is returned.
+Returns the first `count` characters of
+`value`. If the source string is `null`,
+empty, or shorter than `count`, the original string (or
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty')) is returned.
 
 ##### Returns
 
@@ -14270,108 +14795,143 @@ Must be a natural number and less than or equal to the length of the string. |
 
 ##### Summary
 
-Assuming that the specified `pluralWord` contains a plural pluralWord, this method will attempt to make it singular.
+Assuming that the specified `pluralWord` contains a
+plural pluralWord, this method will attempt to make it singular.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the singular version of the specified `pluralWord`; otherwise, the method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') pluralWord.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+singular version of the specified `pluralWord`; otherwise,
+the method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') pluralWord.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| pluralWord | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') contaiing the pluralWord to make singular. |
+| pluralWord | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') contaiing
+the pluralWord to make singular. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `pluralWord`, then this method is idempotent.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `pluralWord`, then this method is idempotent.
 
 
 
-This method is also idempotent if the operation cannot be completed successfully.
+This method is also idempotent if the operation cannot be completed
+successfully.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-MatchesNoCase-System-String,System-String-'></a>
 ### MatchesNoCase(stringToSearch,findWhat) `method`
 
 ##### Summary
 
-Determines whether the `stringToSearch` contains the text in the `findWhat` parameter, in a case-insensitive fashion.
+Determines whether the `stringToSearch` contains the
+text in the `findWhat` parameter, in a case-insensitive
+fashion.
 
 ##### Returns
 
-`true` if the case-insensitive search determines that the `stringToSearch` value(s) contains one or more instances of the `findWhat` text; `false` otherwise.
+`true` if the case-insensitive search determines that
+the `stringToSearch` value(s) contains one or more instances
+of the `findWhat` text; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| stringToSearch | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value containing the text that is to be searched. |
-| findWhat | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be located within the `stringToSearch`. |
+| stringToSearch | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value
+containing the text that is to be searched. |
+| findWhat | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the text that is to be located within the `stringToSearch`. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-MatchesWithCase-System-String,System-String-'></a>
 ### MatchesWithCase(stringToSearch,findWhat) `method`
 
 ##### Summary
 
-Determines whether the `stringToSearch` contains the text in the `findWhat` parameter, in a case-sensitive fashion.
+Determines whether the `stringToSearch` contains the
+text in the `findWhat` parameter, in a case-sensitive
+fashion.
 
 ##### Returns
 
-`true` if the case-sensitive search determines that the `stringToSearch` value(s) contains instances of the `findWhat` text; `false` otherwise.
+`true` if the case-sensitive search determines that
+the `stringToSearch` value(s) contains instances of the
+`findWhat` text; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| stringToSearch | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value containing the text that is to be searched. |
-| findWhat | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be located within the `stringToSearch`. |
+| stringToSearch | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value
+containing the text that is to be searched. |
+| findWhat | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the text that is to be located within the `stringToSearch`. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-NormalizeLineEndingsToWindows-System-String-'></a>
 ### NormalizeLineEndingsToWindows(content) `method`
 
 ##### Summary
 
-Normalizes all line ending(s) in the specified `content` to Windows-style line ending(s), i.e., `\r\n`.
+Normalizes all line ending(s) in the specified
+`content` to Windows-style line ending(s), i.e., `\r\n`.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the `content` with all line ending(s) normalized to Windows-style (`\r\n`) line ending(s); otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+`content` with all line ending(s) normalized to Windows-style
+(`\r\n`) line ending(s); otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| content | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text whose line ending(s) are to be normalized to Windows-style line ending(s). |
+| content | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the text whose line ending(s) are to be normalized to Windows-style line
+ending(s). |
 
 ##### Remarks
 
-This method first normalizes all line ending variants — including `\r\n` (Windows), `\r` (legacy Mac), and `\n` (Unix/Linux) — to a single `\n` character, and then replaces each `\n` with [NewLine](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Environment.NewLine 'System.Environment.NewLine'), which on Windows is `\r\n`.
+This method first normalizes all line ending variants — including
+`\r\n` (Windows), `\r` (legacy Mac), and `\n` (Unix/Linux) — to
+a single `\n` character, and then replaces each `\n` with
+[NewLine](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Environment.NewLine 'System.Environment.NewLine'), which on Windows is `\r\n`.
 
 
 
-If an exception is caught during the normalization process, then this method is idempotent; i.e., the original `content` value is returned unchanged.
+If an exception is caught during the normalization process, then this method is
+idempotent; i.e., the original `content` value is returned
+unchanged.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-PluralizeWord-System-String,System-Globalization-CultureInfo-'></a>
 ### PluralizeWord(word,culture) `method`
 
 ##### Summary
 
-Pluralizes the word passed in, applying language rules from the specified `culture`.
+Pluralizes the word passed in, applying language rules from the
+specified `culture`.
 
 ##### Returns
 
-The `word` if it is already plural; otherwise, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the plural version of the `word`.
+The `word` if it is already plural; otherwise, a
+[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the plural version of the
+`word`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | word | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | Word to be pluralized. |
-| culture | [System.Globalization.CultureInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo 'System.Globalization.CultureInfo') | Specifies the [CultureInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo 'System.Globalization.CultureInfo') value to use when applying language rules. |
+| culture | [System.Globalization.CultureInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo 'System.Globalization.CultureInfo') | Specifies the
+[CultureInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo 'System.Globalization.CultureInfo') value to use when applying
+language rules. |
 
 ##### Remarks
 
-If the empty string is passed for `word`, then this method returns the empty string.
+If the empty string is passed for `word`, then this
+method returns the empty string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-PluralizeWord-System-String-'></a>
 ### PluralizeWord(word) `method`
@@ -14382,7 +14942,9 @@ Pluralizes the word passed in, using the current UI culture.
 
 ##### Returns
 
-The `word` if it is already plural; otherwise, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the plural version of the `word`.
+The `word` if it is already plural; otherwise, a
+[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the plural version of the
+`word`.
 
 ##### Parameters
 
@@ -14392,103 +14954,138 @@ The `word` if it is already plural; otherwise, a [String](http://msdn.microsoft.
 
 ##### Remarks
 
-If the empty string is passed for `word`, then this method returns the empty string.
+If the empty string is passed for `word`, then this
+method returns the empty string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-PostfixFormat-System-String,System-Object[]-'></a>
 ### PostfixFormat(value,args) `method`
 
 ##### Summary
 
-More Pythonic version of the [FormatLikePython](#M-xyLOGIX-Core-Extensions-StringExtensions-FormatLikePython 'xyLOGIX.Core.Extensions.StringExtensions.FormatLikePython') method, which you can put after a string literal or [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') variable to format a string.
+More Pythonic version of the
+[FormatLikePython](#M-xyLOGIX-Core-Extensions-StringExtensions-FormatLikePython 'xyLOGIX.Core.Extensions.StringExtensions.FormatLikePython')
+method, which you can put after a string literal or
+[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') variable to format a string.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the result of the formatting operation, or idempotent if the format operation could not be carried out, or if no format values were provided in the `args` parameter.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the result of the formatting
+operation, or idempotent if the format operation could not be carried out, or
+if no format values were provided in the `args` parameter.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that optionally contains one or more format placeholder(s). |
-| args | [System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'System.Object[]') | (Optional.) One or more format values to be substituted in the corresponding locations in the specified `value`. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that
+optionally contains one or more format placeholder(s). |
+| args | [System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'System.Object[]') | (Optional.) One or more format values to be substituted in
+the corresponding locations in the specified `value`. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-PrependBang-System-String-'></a>
 ### PrependBang(value) `method`
 
 ##### Summary
 
-Prepends a bang (`!`) character before the specified `value`, and then returns the result.
+Prepends a bang (`!`) character before the specified
+`value`, and then returns the result.
 
 ##### Returns
 
-If successful, the argument of the `value` parameter, with a bang (`!`) character prepended; otherwise, the method is idempotent.
+If successful, the argument of the `value`
+parameter, with a bang (`!`) character prepended; otherwise, the method is
+idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to which a bang (`!`) character is to be prepended. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to which a bang (`!`) character is to be prepended. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-PrependLanguageArticle-System-String,xyLOGIX-Core-Extensions-LanguageArticleType-'></a>
 ### PrependLanguageArticle(value,type) `method`
 
 ##### Summary
 
-Prepends the specified `value` with the text of the language article specified by the `type` parameter.
+Prepends the specified `value` with the text of the
+language article specified by the `type` parameter.
 
 ##### Returns
 
-If successful, the argument of the `value` parameter, with the language article specified by the `type` parameter prepended; otherwise, the method is idempotent.
+If successful, the argument of the `value`
+parameter, with the language article specified by the `type`
+parameter prepended; otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to which the language article is to be prepended. |
-| type | [xyLOGIX.Core.Extensions.LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') | (Required.) One of the [LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') value(s) that specifies the type of language article to prepend. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to which the language article is to be prepended. |
+| type | [xyLOGIX.Core.Extensions.LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') | (Required.) One of the
+[LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') value(s) that
+specifies the type of language article to prepend. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RegexMatchesNoCase-System-String,System-String-'></a>
 ### RegexMatchesNoCase(stringToSearch,regex) `method`
 
 ##### Summary
 
-Determines whether the specified `stringToSearch` matches the regular expression specified by the `regex` parameter's value, without regards to upper- or lower-case.
+Determines whether the specified `stringToSearch`
+matches the regular expression specified by the `regex`
+parameter's value, without regards to upper- or lower-case.
 
 ##### Returns
 
-If even one match is found by the `regex`, returns `true`. Otherwise, if one or both of the required parameters are blank or `null`, or if no matches are found by the `regex`, then this method returns `false`.
+If even one match is found by the `regex`, returns
+`true`. Otherwise, if one or both of the required parameters
+are blank or `null`, or if no matches are found by the
+`regex`, then this method returns `false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| stringToSearch | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be searched for a match. |
-| regex | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the regular expression that expresses the criteria to be used for matching. |
+| stringToSearch | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be
+searched for a match. |
+| regex | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the regular expression that
+expresses the criteria to be used for matching. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RegexMatchesWithCase-System-String,System-String-'></a>
 ### RegexMatchesWithCase(stringToSearch,regex) `method`
 
 ##### Summary
 
-Determines whether the specified `stringToSearch` matches the regular expression specified by the `regex` parameter's value, respecting case.
+Determines whether the specified `stringToSearch`
+matches the regular expression specified by the `regex`
+parameter's value, respecting case.
 
 ##### Returns
 
-If even one match is found by the `regex`, returns `true`. Otherwise, if one or both of the required parameters are blank or `null`, or if no matches are found by the `regex`, then this method returns `false`.
+If even one match is found by the `regex`, returns
+`true`. Otherwise, if one or both of the required parameters
+are blank or `null`, or if no matches are found by the
+`regex`, then this method returns `false`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| stringToSearch | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be searched for a match. |
-| regex | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the regular expression that expresses the criteria to be used for matching. |
+| stringToSearch | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be
+searched for a match. |
+| regex | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the regular expression that
+expresses the criteria to be used for matching. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RegexReplaceNoCase-System-String,System-String,System-String-'></a>
 ### RegexReplaceNoCase(value,search,replacement) `method`
 
 ##### Summary
 
-Replaces the string specified by `search` by the `replacement` string in the `value` . The `search` parameter may contain a Regular Expression (regex). Case is ignored.
+Replaces the string specified by `search` by the
+`replacement` string in the `value` . The
+`search` parameter may contain a Regular Expression (regex).
+Case is ignored.
 
 ##### Returns
 
@@ -14498,22 +15095,31 @@ String containing the result.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search and replace operation is to be performed. |
-| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the string. May contain a regular expression. |
-| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found occurrences of `search` are to be substituted with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search
+and replace operation is to be performed. |
+| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the
+string. May contain a regular expression. |
+| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found
+occurrences of `search` are to be substituted with. |
 
 ##### Exceptions
 
 | Name | Description |
 | ---- | ----------- |
-| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required parameters, `value`, `search`, or `replacement`, are passed blank or `null` strings for values. |
+| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required
+parameters, `value`, `search`, or
+`replacement`, are passed blank or `null`
+strings for values. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RegexReplaceNoCase-System-String,System-String,System-String,System-Text-RegularExpressions-RegexOptions-'></a>
 ### RegexReplaceNoCase(value,search,replacement,options) `method`
 
 ##### Summary
 
-Replaces the string specified by `search` by the `replacement` string in the `value` . The `search` parameter may contain a Regular Expression (regex). Case is ignored.
+Replaces the string specified by `search` by the
+`replacement` string in the `value` . The
+`search` parameter may contain a Regular Expression (regex).
+Case is ignored.
 
 ##### Returns
 
@@ -14523,31 +15129,45 @@ String containing the result.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search and replace operation is to be performed. |
-| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the string. May contain a regular expression. |
-| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found occurrences of `search` are to be substituted with. |
-| options | [System.Text.RegularExpressions.RegexOptions](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions 'System.Text.RegularExpressions.RegexOptions') | (Required.) A bitwise combination of the [RegexOptions](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions 'System.Text.RegularExpressions.RegexOptions') enumeration values that provide options for matching. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search
+and replace operation is to be performed. |
+| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the
+string. May contain a regular expression. |
+| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found
+occurrences of `search` are to be substituted with. |
+| options | [System.Text.RegularExpressions.RegexOptions](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions 'System.Text.RegularExpressions.RegexOptions') | (Required.) A bitwise combination of the
+[RegexOptions](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions 'System.Text.RegularExpressions.RegexOptions') enumeration values
+that provide options for matching. |
 
 ##### Exceptions
 
 | Name | Description |
 | ---- | ----------- |
-| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required parameters, `value`, `search`, or `replacement`, are passed blank or `null` strings for values. |
+| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required
+parameters, `value`, `search`, or
+`replacement`, are passed blank or `null`
+strings for values. |
 
 ##### Remarks
 
-This overload allows specification of options in the `options` parameter.
+This overload allows specification of options in the
+`options` parameter.
 
 
 
-The [IgnoreCase](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions.IgnoreCase 'System.Text.RegularExpressions.RegexOptions.IgnoreCase') enumeration value is combined with whatever else is provided in the `options` parameter by default.
+The
+[IgnoreCase](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions.IgnoreCase 'System.Text.RegularExpressions.RegexOptions.IgnoreCase')
+enumeration value is combined with whatever else is provided in the
+`options` parameter by default.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RegexReplaceWithCase-System-String,System-String,System-String-'></a>
 ### RegexReplaceWithCase(value,search,replacement) `method`
 
 ##### Summary
 
-Replaces the string specified by `search` by the `replacement` string in the `value` . The `search` parameter may contain a Regular Expression (regex).
+Replaces the string specified by `search` by the
+`replacement` string in the `value` . The
+`search` parameter may contain a Regular Expression (regex).
 
 ##### Returns
 
@@ -14557,22 +15177,30 @@ String containing the result.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search and replace operation is to be performed. |
-| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the string. May contain a regular expression. |
-| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found occurrences of `search` are to be substituted with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search
+and replace operation is to be performed. |
+| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the
+string. May contain a regular expression. |
+| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found
+occurrences of `search` are to be substituted with. |
 
 ##### Exceptions
 
 | Name | Description |
 | ---- | ----------- |
-| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required parameters, `value`, `search`, or `replacement`, are passed blank or `null` strings for values. |
+| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required
+parameters, `value`, `search`, or
+`replacement`, are passed blank or `null`
+strings for values. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RegexReplaceWithCase-System-String,System-String,System-String,System-Text-RegularExpressions-RegexOptions-'></a>
 ### RegexReplaceWithCase(value,search,replacement,options) `method`
 
 ##### Summary
 
-Replaces the string specified by `search` by the `replacement` string in the `value` . The `search` parameter may contain a Regular Expression (regex).
+Replaces the string specified by `search` by the
+`replacement` string in the `value` . The
+`search` parameter may contain a Regular Expression (regex).
 
 ##### Returns
 
@@ -14582,31 +15210,44 @@ String containing the result.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search and replace operation is to be performed. |
-| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the string. May contain a regular expression. |
-| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found occurrences of `search` are to be substituted with. |
-| options | [System.Text.RegularExpressions.RegexOptions](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions 'System.Text.RegularExpressions.RegexOptions') | (Required.) A bitwise combination of the [RegexOptions](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions 'System.Text.RegularExpressions.RegexOptions') enumeration values that provide options for matching. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search
+and replace operation is to be performed. |
+| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the
+string. May contain a regular expression. |
+| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found
+occurrences of `search` are to be substituted with. |
+| options | [System.Text.RegularExpressions.RegexOptions](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions 'System.Text.RegularExpressions.RegexOptions') | (Required.) A bitwise combination of the
+[RegexOptions](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Text.RegularExpressions.RegexOptions 'System.Text.RegularExpressions.RegexOptions') enumeration values
+that provide options for matching. |
 
 ##### Exceptions
 
 | Name | Description |
 | ---- | ----------- |
-| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required parameters, `value`, `search`, or `replacement`, are passed blank or `null` strings for values. |
+| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required
+parameters, `value`, `search`, or
+`replacement`, are passed blank or `null`
+strings for values. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RemoveAmpersands-System-String-'></a>
 ### RemoveAmpersands(value) `method`
 
 ##### Summary
 
-Removes all ampersand (`&`) character(s) from the specified `value`.
+Removes all ampersand (`&`) character(s) from the specified
+`value`.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the same as the input `value`, but with all ampersand (`&`) character(s) removed.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the same as the input
+`value`, but with all ampersand (`&`) character(s)
+removed.
 
 
 
-If the input `value` is `null`, empty, or consists only of whitespace characters, then the return value is the same as the input `value`.
+If the input `value` is `null`, empty, or
+consists only of whitespace characters, then the return value is the same as
+the input `value`.
 
 
 
@@ -14616,14 +15257,16 @@ If another sort of issue occurs, then this method is also idempotent.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value from which the ampersand (`&`) character(s) are to be removed. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value from which the ampersand (`&`) character(s) are to be removed. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RemoveDigitsAndPunctuation-System-String-'></a>
 ### RemoveDigitsAndPunctuation(value) `method`
 
 ##### Summary
 
-Strips all punctuation and numeric digits from a string and trims the result.
+Strips all punctuation and numeric digits from a string and trims the
+result.
 
 ##### Returns
 
@@ -14637,45 +15280,55 @@ String after transformation.
 
 ##### Remarks
 
-If the empty string is passed to `value`, then the empty string is returned.
+If the empty string is passed to `value`, then the
+empty string is returned.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RemoveErrorPrefix-System-String-'></a>
 ### RemoveErrorPrefix(message) `method`
 
 ##### Summary
 
-Removes the `*** ERROR ***` prefix from the specified `message`, and then returns the altered content.
+Removes the `*** ERROR ***` prefix from the specified
+`message`, and then returns the altered content.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the specified `message` without the `*** ERROR ***` prefix; otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+specified `message` without the `*** ERROR ***` prefix;
+otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| message | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the message that is to be altered. |
+| message | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the message that is to be altered. |
 
 ##### Remarks
 
-If the specified `message` does not contain the `*** ERROR ***` prefix, then this method is idempotent.
+If the specified `message` does not contain the
+`*** ERROR ***` prefix, then this method is idempotent.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RemoveExtraEmptyLines-System-String-'></a>
 ### RemoveExtraEmptyLines(value) `method`
 
 ##### Summary
 
-Removes any extra blank lines from the end of the specified `value`.
+Removes any extra blank lines from the end of the specified
+`value`.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with extra blank lines removed from the end. If `value` is `null` or only whitespace, returns [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty').
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with extra blank lines removed from
+the end. If `value` is `null` or only
+whitespace, returns [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty').
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') to normalize trailing newlines in. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') to normalize
+trailing newlines in. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RemoveLastWord-System-String-'></a>
 ### RemoveLastWord(text) `method`
@@ -14686,7 +15339,10 @@ Removes the last word from the specified space-delimited phrase.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing all but the final word of `text`. If `text` contains only one word, the empty string is returned. If `text` is `null` or whitespace, the original value is returned.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing all but the final word of
+`text`. If `text` contains only one word,
+the empty string is returned. If `text` is
+`null` or whitespace, the original value is returned.
 
 ##### Parameters
 
@@ -14703,13 +15359,16 @@ Removes all period(s) from the specified `value`.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing none of the period(s) that were formerly in the specified `value`; otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing none of the
+period(s) that were formerly in the specified `value`;
+otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') from which to remove period(s). |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') from which to
+remove period(s). |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RemoveSpaces-System-String-'></a>
 ### RemoveSpaces(value) `method`
@@ -14720,138 +15379,186 @@ Removes all space(s) from the specified `value`.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing none of the space(s) that were formerly in the specified `value`; otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing none of the
+space(s) that were formerly in the specified `value`;
+otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') from which to remove space(s). |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') from which to
+remove space(s). |
 
 ##### Remarks
 
-If the specified `value` is `null`, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, devoid of space character(s), then this method is idempotent.
+If the specified `value` is `null`,
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, devoid of space character(s),
+then this method is idempotent.
 
 
 
-In the specific scenario where the string is not the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, not `null`, but otherwise consists only of whitespace, then this method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value.
+In the specific scenario where the string is not the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, not `null`, but
+otherwise consists only of whitespace, then this method returns the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RemoveTrailingBackslashes-System-String-'></a>
 ### RemoveTrailingBackslashes(value) `method`
 
 ##### Summary
 
-Removes any trailing `\` characters from the string provided in `value`.
+Removes any trailing `\` characters from the string provided in
+`value`.
 
 ##### Returns
 
-Same as `value`, but with no trailing backslash characters.
+Same as `value`, but with no trailing backslash
+characters.
 
 
 
-If the `value` parameter's argument has no trailing backslash characters to begin with, then this method is idempotent.
+If the `value` parameter's argument has no trailing backslash
+characters to begin with, then this method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the value to be stripped of trailing backslash characters. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the value to be stripped of
+trailing backslash characters. |
 
 ##### Remarks
 
-If the argument of the `value` parameter is blank or `null`, then the method is idempotent.
+If the argument of the `value` parameter is blank or
+`null`, then the method is idempotent.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-Replace-System-String,System-String,System-String,System-StringComparison-'></a>
 ### Replace(source,oldValue,newValue,comparisonType) `method`
 
 ##### Summary
 
-Replaces all occurrences of `oldValue` with `newValue`, using `comparisonType` to control the matching logic.
+Replaces all occurrences of `oldValue` with
+`newValue`, using `comparisonType` to
+control the matching logic.
 
 ##### Returns
 
-A new [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with all appropriate replacements applied, or the original `source` if no replacements were made or if validation failed.
+A new [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with all appropriate replacements
+applied, or the original `source` if no replacements were
+made or if validation failed.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The original [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') to operate on. |
+| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The original [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') to
+operate on. |
 | oldValue | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The substring to be replaced. |
 | newValue | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The replacement text. |
-| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the [StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') values that dictates how the comparison is performed. |
+| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the
+[StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') values that dictates how the
+comparison is performed. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-Replace-System-String,System-Char,System-Char,System-StringComparison-'></a>
 ### Replace(source,oldChar,newChar,comparisonType) `method`
 
 ##### Summary
 
-Replaces all occurrences of `oldChar` with `newChar`. The `comparisonType` parameter is accepted only to mirror the other overload; it is ignored because character‑for‑character replacement is culture‑invariant.
+Replaces all occurrences of `oldChar` with
+`newChar`. The `comparisonType` parameter
+is accepted only to mirror the other overload; it is ignored because
+character‑for‑character replacement is culture‑invariant.
 
 ##### Returns
 
-A new [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with all occurrences of `oldChar` replaced, or the original string if `source` is `null`.
+A new [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with all occurrences of
+`oldChar` replaced, or the original string if
+`source` is `null`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The original [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') to operate on. |
+| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The original [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') to
+operate on. |
 | oldChar | [System.Char](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char 'System.Char') | (Required.) The character to be replaced. |
 | newChar | [System.Char](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char 'System.Char') | (Required.) The replacement character. |
-| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the [StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that defines how the old and new value(s) are to be compared.
+| comparisonType | [System.StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') | (Required.) One of the
+[StringComparison](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.StringComparison 'System.StringComparison') value(s) that defines how the old and
+new value(s) are to be compared.
 
 
 
-This parameter is ignored; it is accepted only to provide symmetry with the other overload(s) of this method. |
+This parameter is ignored; it is accepted only to provide symmetry with the
+other overload(s) of this method. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ReplaceAnyOf-System-String,System-Collections-Generic-ICollection{System-String},System-String,xyLOGIX-Core-Extensions-ReplaceAnyOfOption-'></a>
 ### ReplaceAnyOf(source,findWhatValues,replacementText,option) `method`
 
 ##### Summary
 
-Replaces any of the elements of the specified `findWhatValues` in `source` with the specified `replacementText`.
+Replaces any of the elements of the specified
+`findWhatValues` in `source` with the
+specified `replacementText`.
 
 ##### Returns
 
-If successful, the `source` string, with any of the specified `findWhatValues`, if they occur in it, replaced with the specified `replacementText`.
+If successful, the `source` string, with any of the
+specified `findWhatValues`, if they occur in it, replaced
+with the specified `replacementText`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be searched. |
-| findWhatValues | [System.Collections.Generic.ICollection{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection 'System.Collections.Generic.ICollection{System.String}') | (Required.) Collection of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s), each of which is to be searched for in the `source`[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'). |
-| replacementText | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to serve as the replacement for any of the specified `findWhatValues` in `source`. |
-| option | [xyLOGIX.Core.Extensions.ReplaceAnyOfOption](#T-xyLOGIX-Core-Extensions-ReplaceAnyOfOption 'xyLOGIX.Core.Extensions.ReplaceAnyOfOption') | (Required.) One of the [ReplaceAnyOfOption](#T-xyLOGIX-Core-Extensions-ReplaceAnyOfOption 'xyLOGIX.Core.Extensions.ReplaceAnyOfOption') value(s) that indicates which of the occurrence(s) of the specified `source` string are to be replaced.
+| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be
+searched. |
+| findWhatValues | [System.Collections.Generic.ICollection{System.String}](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Collections.Generic.ICollection 'System.Collections.Generic.ICollection{System.String}') | (Required.) Collection of
+[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s), each of which is to be searched for in
+the `source`[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'). |
+| replacementText | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that
+is to serve as the replacement for any of the specified
+`findWhatValues` in `source`. |
+| option | [xyLOGIX.Core.Extensions.ReplaceAnyOfOption](#T-xyLOGIX-Core-Extensions-ReplaceAnyOfOption 'xyLOGIX.Core.Extensions.ReplaceAnyOfOption') | (Required.) One of the
+[ReplaceAnyOfOption](#T-xyLOGIX-Core-Extensions-ReplaceAnyOfOption 'xyLOGIX.Core.Extensions.ReplaceAnyOfOption') value(s) that
+indicates which of the occurrence(s) of the specified
+`source` string are to be replaced.
 
 
 
-The default value of this parameter is [First](#F-xyLOGIX-Core-Extensions-ReplaceAnyOfOption-First 'xyLOGIX.Core.Extensions.ReplaceAnyOfOption.First'). |
+The default value of this parameter is
+[First](#F-xyLOGIX-Core-Extensions-ReplaceAnyOfOption-First 'xyLOGIX.Core.Extensions.ReplaceAnyOfOption.First'). |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ReplaceCopyrightSymbolWithEscapeSequence-System-String-'></a>
 ### ReplaceCopyrightSymbolWithEscapeSequence(value) `method`
 
 ##### Summary
 
-Replaces the copyright symbol (©) with a PowerShell escape sequence that allows it to show up correctly in a Git commit message.
+Replaces the copyright symbol (©) with a PowerShell escape sequence
+that allows it to show up correctly in a Git commit message.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the modified text; otherwise, the method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+modified text; otherwise, the method returns the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text that is to be replaced. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text that is to be replaced. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ReplaceNoCase-System-String,System-String,System-String-'></a>
 ### ReplaceNoCase(value,search,replacement) `method`
 
 ##### Summary
 
-Replaces the string specified by `search` by the `replacement` string in the `value` , ignoring case.
+Replaces the string specified by `search` by the
+`replacement` string in the `value` ,
+ignoring case.
 
 ##### Returns
 
@@ -14861,68 +15568,88 @@ String containing the result.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search and replace operation is to be performed. |
-| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the string. |
-| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found occurrences of `search` are to be substituted with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data in which the search
+and replace operation is to be performed. |
+| search | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data to be found in the
+string. |
+| replacement | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the data that any found
+occurrences of `search` are to be substituted with. |
 
 ##### Exceptions
 
 | Name | Description |
 | ---- | ----------- |
-| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required parameters, `value`, `search`, or `replacement`, are passed blank or `null` strings for values. |
+| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if any of the required
+parameters, `value`, `search`, or
+`replacement`, are passed blank or `null`
+strings for values. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ReplaceSingleQuotesWithHTMLApostrophes-System-String-'></a>
 ### ReplaceSingleQuotesWithHTMLApostrophes(inputString) `method`
 
 ##### Summary
 
-Replaces single quotation marks, `'`, appearing in the specified `inputString` with the HTML entity `&apos;`.
+Replaces single quotation marks, `'`, appearing in the specified
+`inputString` with the HTML entity `&apos;`.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the text that has had the replacement done on it.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the text that has had
+the replacement done on it.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| inputString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value in which the replacement is to take place. |
+| inputString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value in
+which the replacement is to take place. |
 
 ##### Remarks
 
-If the value of the `inputString` parameter is `null`, blank, contains only whitespace, or is the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method is idempotent.
+If the value of the `inputString` parameter is
+`null`, blank, contains only whitespace, or is the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method is idempotent.
 
 
 
-This method is also idempotent if an exception is caught during the execution of the algorithm.v
+This method is also idempotent if an exception is caught during the execution
+of the algorithm.v
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ReplaceSpacesWithHtmlNonBreakingSpace-System-String-'></a>
 ### ReplaceSpacesWithHtmlNonBreakingSpace(inputString) `method`
 
 ##### Summary
 
-Replaces all spaces in the specified `inputString` with HTML non-breaking space entities (`&nbsp;`).
+Replaces all spaces in the specified `inputString`
+with HTML non-breaking space entities (`&nbsp;`).
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with all spaces replaced by HTML non-breaking space entities (`&nbsp;`).
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with all spaces replaced by HTML
+non-breaking space entities (`&nbsp;`).
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| inputString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text in which spaces are to be replaced. |
+| inputString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+containing the text in which spaces are to be replaced. |
 
 ##### Remarks
 
-If the `inputString` is `null` or consists only of whitespace, the method returns the original `inputString`.
+If the `inputString` is `null` or
+consists only of whitespace, the method returns the original
+`inputString`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-RewordAsTypeOfPhrase-System-String,xyLOGIX-Core-Extensions-LanguageArticleType,System-Boolean,System-Globalization-CultureInfo-'></a>
 ### RewordAsTypeOfPhrase(phrase,languageArticle,pluralizeRemainder,culture) `method`
 
 ##### Summary
 
-Rearranges a space-separated phrase by moving the last word to the front, inserting the preposition 'of', and conditionally adding an languageArticle before the rest of the phrase. Optionally pluralizes the remainder of the phrase.
+Rearranges a space-separated phrase by moving the last word to the
+front, inserting the preposition 'of', and conditionally adding an
+languageArticle before the rest of the phrase. Optionally pluralizes the
+remainder of the phrase.
 
 ##### Returns
 
@@ -14933,17 +15660,24 @@ A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | phrase | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) The space-separated phrase to transform. |
-| languageArticle | [xyLOGIX.Core.Extensions.LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') | (Optional.) One of the [LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') enumeration value(s) indicating which article to insert before the remaining phrase.
+| languageArticle | [xyLOGIX.Core.Extensions.LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') | (Optional.) One of the
+[LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') enumeration
+value(s) indicating which article to insert before the remaining phrase.
 
 
 
-The default value of this parameter is [None](#F-xyLOGIX-Core-Extensions-LanguageArticleType-None 'xyLOGIX.Core.Extensions.LanguageArticleType.None'). |
-| pluralizeRemainder | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) `true` to pluralize the remainder of the phrase (after the preposition); otherwise, `false`.
+The default value of this parameter is
+[None](#F-xyLOGIX-Core-Extensions-LanguageArticleType-None 'xyLOGIX.Core.Extensions.LanguageArticleType.None'). |
+| pluralizeRemainder | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) `true` to
+pluralize the remainder of the phrase (after the preposition); otherwise,
+`false`.
 
 
 
 The default value of this parameter is `false`. |
-| culture | [System.Globalization.CultureInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo 'System.Globalization.CultureInfo') | (Optional.) A [CultureInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo 'System.Globalization.CultureInfo') to apply for languageArticle rules and pluralization.
+| culture | [System.Globalization.CultureInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo 'System.Globalization.CultureInfo') | (Optional.) A
+[CultureInfo](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Globalization.CultureInfo 'System.Globalization.CultureInfo') to apply for languageArticle
+rules and pluralization.
 
 
 
@@ -14951,64 +15685,81 @@ Defaults to [InvariantCulture](http://msdn.microsoft.com/query/dev14.query?appId
 
 ##### Remarks
 
-If the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or `null` is passed as the argument of the `phrase` parameter, then this method is idempotent.
+If the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, a blank
+[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or `null` is passed as the
+argument of the `phrase` parameter, then this method is
+idempotent.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-SplitOn-System-String,System-String-'></a>
 ### SplitOn(value,delimiter) `method`
 
 ##### Summary
 
-Splits a string `value` on a provided `delimiter`.
+Splits a string `value` on a provided
+`delimiter`.
 
 ##### Returns
 
-An array whose elements contain the substrings that were split on the provided `delimiter`.
+An array whose elements contain the substrings that were split on the
+provided `delimiter`.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the value to be tokenized. |
-| delimiter | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the delimiter on which the `value` should be split. |
+| delimiter | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the delimiter on which
+the `value` should be split. |
 
 ##### Exceptions
 
 | Name | Description |
 | ---- | ----------- |
-| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if either of the required parameters, `value` or `delimiter`, are passed blank or `null` strings for values. |
+| [System.ArgumentException](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.ArgumentException 'System.ArgumentException') | Thrown if either of the required
+parameters, `value` or `delimiter`, are
+passed blank or `null` strings for values. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-StartsWithAny-System-String,System-String[]-'></a>
 ### StartsWithAny(value,beginnings) `method`
 
 ##### Summary
 
-Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` starts with any of the specified `beginnings`.
+Determines if the specified [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')`value` starts with any of the specified
+`beginnings`.
 
 ##### Returns
 
-`true` if the specified `value` starts with any of the specified `beginnings`; `false` otherwise.
+`true` if the specified `value`
+starts with any of the specified `beginnings`;
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to be checked. |
-| beginnings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') elements, each of which is to be assessed against the specified `value` as being what it starts with. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to be checked. |
+| beginnings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | (Required.) One or more [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+elements, each of which is to be assessed against the specified
+`value` as being what it starts with. |
 
 ##### Remarks
 
-This method returns `false` if no values are passed for `beginnings`.
+This method returns `false` if no values
+are passed for `beginnings`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-StartsWithAnyOf-System-String,System-String[]-'></a>
 ### StartsWithAnyOf(text,list) `method`
 
 ##### Summary
 
-Gets a value indicating whether `text` starts with any of the values in the `list`.
+Gets a value indicating whether `text` starts with
+any of the values in the `list`.
 
 ##### Returns
 
-true if the `text` starts with any of the entries in `list`.
+true if the `text` starts with any of the entries in
+`list`.
 
 ##### Parameters
 
@@ -15019,18 +15770,22 @@ true if the `text` starts with any of the entries in `list`.
 
 ##### Remarks
 
-This method performs a case-insensitive search. It returns `false` if passed the empty string for `text` or the empty collection for `list`.
+This method performs a case-insensitive search. It returns
+`false` if passed the empty string for
+`text` or the empty collection for `list`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-StartsWithNoCase-System-String,System-String-'></a>
 ### StartsWithNoCase(value,searchText) `method`
 
 ##### Summary
 
-Tells whether the `value` starts with the substring `searchText`, ignoring case.
+Tells whether the `value` starts with the substring
+`searchText`, ignoring case.
 
 ##### Returns
 
-`true` if `value` starts with the `searchText`. `false` otherwise.
+`true` if `value` starts with the
+`searchText`. `false` otherwise.
 
 ##### Parameters
 
@@ -15041,147 +15796,191 @@ Tells whether the `value` starts with the substring `searchText`, ignoring case.
 
 ##### Remarks
 
-If `value` is the empty string or if `searchText` is the empty string, then this method returns `false`.
+If `value` is the empty string or if
+`searchText` is the empty string, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-StartsWithSingleDashLenient-System-String-'></a>
 ### StartsWithSingleDashLenient(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` begins with a single slash, but is not strictly checking whether there are no other dashes following it.
+Determines whether the specified `value` begins with
+a single slash, but is not strictly checking whether there are no other dashes
+following it.
 
 ##### Returns
 
-`true` if the specified value starts with a single dash at all; `false` otherwise.
+`true` if the specified value starts with a single
+dash at all; `false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the text that is to be examined.
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains
+the text that is to be examined.
 
 
 
-This parameter cannot be `null`, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or contain only whitespace. |
+This parameter cannot be `null`, the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or contain only whitespace. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `value`, then this method returns `false`.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `value`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-StartsWithSingleDashStrict-System-String-'></a>
 ### StartsWithSingleDashStrict(value) `method`
 
 ##### Summary
 
-Determines whether the specified `value` begins with a single slash, and strictly checks whether there are no other dashes following it.
+Determines whether the specified `value` begins with
+a single slash, and strictly checks whether there are no other dashes following
+it.
 
 ##### Returns
 
-`true` if the specified `value` starts with a single dash with subsequent character(s) being non-dash(es); `false` otherwise.
+`true` if the specified `value`
+starts with a single dash with subsequent character(s) being non-dash(es);
+`false` otherwise.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the text that is to be examined.
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains
+the text that is to be examined.
 
 
 
-This parameter cannot be `null`, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or contain only whitespace. |
+This parameter cannot be `null`, the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, or contain only whitespace. |
 
 ##### Remarks
 
-If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the parameter, `value`, then this method returns `false`.
+If `null`, a blank [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String'), or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed as the argument of the
+parameter, `value`, then this method returns
+`false`.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-StripIncompatibleQuotes-System-String-'></a>
 ### StripIncompatibleQuotes(inputString) `method`
 
 ##### Summary
 
-Strips "smart quotes" from the specified `inputString` and replaces them with "straight quotes."
+Strips "smart quotes" from the specified
+`inputString` and replaces them with "straight quotes."
 
 ##### Returns
 
-If successful, the `inputString`, but with "smart quotes" replaced by "straight quotes." Otherwise, the method is idempotent.
+If successful, the `inputString`, but with "smart
+quotes" replaced by "straight quotes." Otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| inputString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the data on which replacement is to be performed. |
+| inputString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')
+containing the data on which replacement is to be performed. |
 
 ##### Remarks
 
-If the value of the `inputString` is `null`, only consists of whitespace, or is the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method is idempotent.
+If the value of the `inputString` is
+`null`, only consists of whitespace, or is the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method is idempotent.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-StripNewlines-System-String-'></a>
 ### StripNewlines(value) `method`
 
 ##### Summary
 
-Removes all carriage-return (`CR`) and newline (`NL`) ASCII character(s) from the provided `value`.
+Removes all carriage-return (`CR`) and newline (`NL`) ASCII
+character(s) from the provided `value`.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is identical to the specified `value` but where all newline character(s) have been converted to blanks; otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is identical to
+the specified `value` but where all newline character(s) have
+been converted to blanks; otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text from which newline(s) are to be stripped. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text from which newline(s) are to be stripped. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-Sub-System-String,System-Object[]-'></a>
 ### Sub(format,args) `method`
 
 ##### Summary
 
-Formats a string using the `format` and `args`.
+Formats a string using the `format` and
+`args`.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with the format placeholders replaced by the args.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with the format placeholders replaced
+by the args.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| format | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that optionally contains one or more format specifier(s). |
-| args | [System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'System.Object[]') | (Optional.) Collection of args whose values are to be replaced in the format string. |
+| format | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that
+optionally contains one or more format specifier(s). |
+| args | [System.Object[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Object[] 'System.Object[]') | (Optional.) Collection of args whose values are to be
+replaced in the format string. |
 
 ##### Remarks
 
-This method is just an alias for the [FormatLikePython](#T-xyLOGIX-Core-Extensions-StringExtensions-FormatLikePython 'xyLOGIX.Core.Extensions.StringExtensions.FormatLikePython') method.
+This method is just an alias for the
+[FormatLikePython](#T-xyLOGIX-Core-Extensions-StringExtensions-FormatLikePython 'xyLOGIX.Core.Extensions.StringExtensions.FormatLikePython')
+method.
 
 
 
-It is here to provide a way to translate VB to C# code and still use the moniker Sub from VB that does the same operation.
+It is here to provide a way to translate VB to C# code and still use the
+moniker Sub from VB that does the same operation.
 
 
 
-If this method is passed the empty string for `format`, then the return value is the empty string.
+If this method is passed the empty string for `format`, then
+the return value is the empty string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-Suffix-System-String,System-String-'></a>
 ### Suffix(value,suffix) `method`
 
 ##### Summary
 
-Produces a new [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') by appending the specified `suffix` to the end of the specified `value`.
+Produces a new [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') by appending the
+specified `suffix` to the end of the specified
+`value`.
 
 ##### Returns
 
-If successful, a new [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the concatenation of `value` and `suffix`, or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value on failure.
+If successful, a new [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+concatenation of `value` and `suffix`, or
+the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value on failure.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the original string. If this parameter is `null`, the method treats it as the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value. |
-| suffix | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the text to append.
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the
+original string. If this parameter is `null`, the method
+treats it as the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value. |
+| suffix | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains
+the text to append.
 
 
 
-If this parameter is `null`, the method treats it as the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value. |
+If this parameter is `null`, the method treats it as the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value. |
 
 ##### Remarks
 
@@ -15192,28 +15991,38 @@ If this parameter is `null`, the method treats it as the [Empty](http://msdn.mic
 
 ##### Summary
 
-Forces all characters in the input string, `value`, to be ASCII-encoded characters only. If any Unicode characters are found in `value`, then they are mapped back into the range of ASCII-encoded values.
+Forces all characters in the input string, `value`,
+to be ASCII-encoded characters only. If any Unicode characters are found in
+`value`, then they are mapped back into the range of
+ASCII-encoded values.
 
 ##### Returns
 
-Same string as `value`, except that all characters are now ASCII-encoded.
+Same string as `value`, except that all characters
+are now ASCII-encoded.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the characters to be processed. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the characters to be
+processed. |
 
 ##### Remarks
 
-If this method is passed the empty or whitespace string for `value`, then this method returns the empty string.
+If this method is passed the empty or whitespace string for
+`value`, then this method returns the empty string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToAcronym-System-String-'></a>
 ### ToAcronym(phrase) `method`
 
 ##### Summary
 
-Turns the specified `phrase` into an all-caps acronym, if a corresponding entry is not found in our dictionary fields of short, non-acronym terms, i.e., [ShortWordsThatAreNotAcronyms](#F-xyLOGIX-Core-Extensions-StringExtensions-ShortWordsThatAreNotAcronyms 'xyLOGIX.Core.Extensions.StringExtensions.ShortWordsThatAreNotAcronyms') .
+Turns the specified `phrase` into an all-caps acronym, if a
+corresponding entry is not found in our dictionary fields of short, non-acronym
+terms, i.e.,
+[ShortWordsThatAreNotAcronyms](#F-xyLOGIX-Core-Extensions-StringExtensions-ShortWordsThatAreNotAcronyms 'xyLOGIX.Core.Extensions.StringExtensions.ShortWordsThatAreNotAcronyms')
+.
 
 ##### Returns
 
@@ -15223,18 +16032,25 @@ Acronym converted from `phrase`.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| phrase | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the phrase to turn into an acronym. |
+| phrase | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the phrase to turn into an
+acronym. |
 
 ##### Remarks
 
-If this method is passed the empty or whitespace string, then it returns the empty string. If this method is passed a word or phrase that is short, but not an acronym, then the input is returned with no alteration.
+If this method is passed the empty or whitespace string, then it
+returns the empty string. If this method is passed a word or phrase that is
+short, but not an acronym, then the input is returned with no alteration.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToAcronymLetter-System-String-'></a>
 ### ToAcronymLetter(word) `method`
 
 ##### Summary
 
-Uses the first letter (turned into being uppercase, if necessary) of the `word` provided to be one of the letters of an acronym that is being built, e.g., from a phrase, using the first letter of each of the words of the phrase as each of the corresponding letters of the resulting acronym.
+Uses the first letter (turned into being uppercase, if necessary) of
+the `word` provided to be one of the letters of an acronym
+that is being built, e.g., from a phrase, using the first letter of each of the
+words of the phrase as each of the corresponding letters of the resulting
+acronym.
 
 ##### Returns
 
@@ -15244,52 +16060,64 @@ String containing the letter(s) to be utilized in the acronym.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| word | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the word whose first letter should be made into a corresponding acronym letter. |
+| word | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the word whose first letter
+should be made into a corresponding acronym letter. |
 
 ##### Remarks
 
-If `word` is the empty or whitespace string, then this method returns the empty string.
+If `word` is the empty or whitespace string, then
+this method returns the empty string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToCodeElementPreservingPluralization-System-String-'></a>
 ### ToCodeElementPreservingPluralization(text) `method`
 
 ##### Summary
 
-Converts the specified `text` into a code element by preserving pluralization.
+Converts the specified `text` into a code element by
+preserving pluralization.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the same as the `text` but with the first letter of each word capitalized and pluralization preserved.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is the same as the
+`text` but with the first letter of each word capitalized and
+pluralization preserved.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| text | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to convert into a code element. |
+| text | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to convert into a code element. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToGuidWithNoPunctuation-System-Guid-'></a>
 ### ToGuidWithNoPunctuation(guid) `method`
 
 ##### Summary
 
-Turns a GUID into a string representation but removes all the '{', '}' and '-' from the string representation, so that the string representation contains only letters and/or numbers.
+Turns a GUID into a string representation but removes all the '{', '}'
+and '-' from the string representation, so that the string representation
+contains only letters and/or numbers.
 
 ##### Returns
 
-String representation with no '{', '}' and '-' in the string representation, so that the string representation contains only letters and/or numbers.
+String representation with no '{', '}' and '-' in the string
+representation, so that the string representation contains only letters and/or
+numbers.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| guid | [System.Guid](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Guid 'System.Guid') | Reference to a [Guid](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Guid 'System.Guid') to turn into a string of letters and numbers. |
+| guid | [System.Guid](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Guid 'System.Guid') | Reference to a [Guid](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Guid 'System.Guid') to turn into a
+string of letters and numbers. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToInitialCaps-System-String-'></a>
 ### ToInitialCaps(value) `method`
 
 ##### Summary
 
-Returns a value that is the same as the string specified, but in Initial Caps format.
+Returns a value that is the same as the string specified, but in
+Initial Caps format.
 
 ##### Returns
 
@@ -15303,32 +16131,40 @@ String with the casing changed to InitialCaps.
 
 ##### Remarks
 
-If this method is passed the empty or whitespace string, then it returns the empty string.
+If this method is passed the empty or whitespace string, then it
+returns the empty string.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToLanguageArticle-System-String,xyLOGIX-Core-Extensions-LanguageArticleType-'></a>
 ### ToLanguageArticle(value,type) `method`
 
 ##### Summary
 
-Obtains the text of the language article specified by the `type` parameter for the `value` passed.
+Obtains the text of the language article specified by the
+`type` parameter for the `value` passed.
 
 ##### Returns
 
-If successful, the language article specified by the `type` parameter for the `value` passed; otherwise, the method is idempotent.
+If successful, the language article specified by the
+`type` parameter for the `value` passed;
+otherwise, the method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the value to which the language article is to be obtained. |
-| type | [xyLOGIX.Core.Extensions.LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') | (Required.) One of the [LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') value(s) that specifies the type of language article to obtain. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+value to which the language article is to be obtained. |
+| type | [xyLOGIX.Core.Extensions.LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') | (Required.) One of the
+[LanguageArticleType](#T-xyLOGIX-Core-Extensions-LanguageArticleType 'xyLOGIX.Core.Extensions.LanguageArticleType') value(s) that
+specifies the type of language article to obtain. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToList-System-String,System-String[]-'></a>
 ### ToList(quote,separators) `method`
 
 ##### Summary
 
-Turns a delimited [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') into a collection of strings with one delimited entry per element.
+Turns a delimited [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') into a collection of
+strings with one delimited entry per element.
 
 ##### Returns
 
@@ -15339,43 +16175,54 @@ Collection of strings containing the delimited entries.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | quote | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) String containing the text to be transformed. |
-| separators | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | Collection of strings specifying the delimiter(s) to split upon. |
+| separators | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | Collection of strings specifying the delimiter(s) to
+split upon. |
 
 ##### Remarks
 
-Any empty entries in the resultant collection are removed. If the empty string is provided as input to this method, then the method returns the empty string. If no separators are specified, then the empty collection is returned.
+Any empty entries in the resultant collection are removed. If the
+empty string is provided as input to this method, then the method returns the
+empty string. If no separators are specified, then the empty collection is
+returned.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToLowercase-System-String-'></a>
 ### ToLowercase(value) `method`
 
 ##### Summary
 
-Converts the specified `value` to lowercase, ignoring culture.
+Converts the specified `value` to lowercase,
+ignoring culture.
 
 ##### Returns
 
-If successful, the `value` specified, but converted to lowercase; otherwise, this method is idempotent.
+If successful, the `value` specified, but converted
+to lowercase; otherwise, this method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be converted to lowercase. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be converted to lowercase. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToPhrase-System-String-'></a>
 ### ToPhrase(value) `method`
 
 ##### Summary
 
-Converts an initial-caps string into a space-separated, lowercase phrase, preserving acronyms.
+Converts an initial-caps string into a space-separated, lowercase
+phrase, preserving acronyms.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') where all words are separated by spaces. Acronyms remain in uppercase while other words are converted to lowercase.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') where all words are separated by
+spaces. Acronyms remain in uppercase while other words are converted to
+lowercase.
 
 
 
-If `value` is `null` or empty, an empty string is returned.
+If `value` is `null` or empty, an empty
+string is returned.
 
 ##### Parameters
 
@@ -15388,15 +16235,19 @@ If `value` is `null` or empty, an empty string is returned.
 
 ##### Summary
 
-Converts an initial-caps string into a space-separated, title-cased phrase, preserving acronyms.
+Converts an initial-caps string into a space-separated, title-cased
+phrase, preserving acronyms.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') where all words are separated by spaces. Acronyms remain in uppercase while other words are converted to `Title Case`.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') where all words are separated by
+spaces. Acronyms remain in uppercase while other words are converted to
+`Title Case`.
 
 
 
-If `value` is `null` or empty, an empty string is returned.
+If `value` is `null` or empty, an empty
+string is returned.
 
 ##### Parameters
 
@@ -15409,53 +16260,72 @@ If `value` is `null` or empty, an empty string is returned.
 
 ##### Summary
 
-Formats the specified `pathname` as a Visual Studio Solution (`*.sln`, `*.slnx`) file entry, e.g., `MyProject\MyProject.csproj`.
+Formats the specified `pathname` as a Visual Studio
+Solution (`*.sln`, `*.slnx`) file entry, e.g.,
+`MyProject\MyProject.csproj`.
 
 ##### Returns
 
-If successful, the specified `pathname`, formatted as a Visual Studio Solution (`*.sln`, `*.slnx`) file entry, e.g., `MyProject\MyProject.csproj`; otherwise, the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is returned.
+If successful, the specified `pathname`, formatted
+as a Visual Studio Solution (`*.sln`, `*.slnx`) file entry, e.g.,
+`MyProject\MyProject.csproj`; otherwise, the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| pathname | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the fully-qualified pathname of a file that is to be formatted as a Visual Studio Solution ( `*.sln`, `*.slnx`) file entry. |
+| pathname | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that
+contains the fully-qualified pathname of a file that is to be formatted as a
+Visual Studio Solution ( `*.sln`, `*.slnx`) file entry. |
 
 ##### Remarks
 
-If a `null` blank, or [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed for the argument of the `pathname` parameter, then the method returns the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value,
+If a `null` blank, or
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value is passed for the argument of the
+`pathname` parameter, then the method returns the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value,
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToTitleCase-System-String-'></a>
 ### ToTitleCase(value) `method`
 
 ##### Summary
 
-Converts the specified `value` to Title Case, preserving the casing of acronyms.
+Converts the specified `value` to Title Case,
+preserving the casing of acronyms.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text from `value` converted to Title Case, with acronyms preserved.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text from
+`value` converted to Title Case, with acronyms preserved.
 
 
 
-If `value` is `null` or whitespace, the original value is returned.
+If `value` is `null` or whitespace, the
+original value is returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be converted to Title Case. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be converted to Title Case. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-ToUnicode-System-String-'></a>
 ### ToUnicode(value) `method`
 
 ##### Summary
 
-Translates each character of the provided `value`, character-by-character, to Unicode encoding. This method performs the inverse operation of the [ToASCII](#M-xyLOGIX-Core-Extensions-StringExtensions-ToASCII 'xyLOGIX.Core.Extensions.StringExtensions.ToASCII') method.
+Translates each character of the provided `value`,
+character-by-character, to Unicode encoding. This method performs the inverse
+operation of the
+[ToASCII](#M-xyLOGIX-Core-Extensions-StringExtensions-ToASCII 'xyLOGIX.Core.Extensions.StringExtensions.ToASCII') method.
 
 ##### Returns
 
-String containing the re-encoded corresponding text to that in `value`; or the empty string if the empty string is provided to this method.
+String containing the re-encoded corresponding text to that in
+`value`; or the empty string if the empty string is provided
+to this method.
 
 ##### Parameters
 
@@ -15472,31 +16342,40 @@ Converts the provided [String](http://msdn.microsoft.com/query/dev14.query?appId
 
 ##### Returns
 
-If successful, the `value` specified, but converted to uppercase; otherwise, this method is idempotent.
+If successful, the `value` specified, but converted
+to uppercase; otherwise, this method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be converted to uppercase. |
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be converted to uppercase. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-TokenizeOn-System-String,System-Char-'></a>
 ### TokenizeOn(source,delimeter) `method`
 
 ##### Summary
 
-Splits a specified `source`[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') on the specified `delimeter` into distinct, trimmed, non-empty tokens (case-insensitive uniqueness). Returns empty array if input is null/blank.
+Splits a specified `source`[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') on the specified `delimeter`
+into distinct, trimmed, non-empty tokens (case-insensitive uniqueness). Returns
+empty array if input is null/blank.
 
 ##### Returns
 
-If successful, a collection of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s) which comprise the non-blank, distinct token(s) found in the `source`; otherwise, the empty collection is returned.
+If successful, a collection of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s)
+which comprise the non-blank, distinct token(s) found in the
+`source`; otherwise, the empty collection is returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the string that is to be tokenized. |
-| delimeter | [System.Char](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char 'System.Char') | (Optional.) A [Char](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char 'System.Char') that specifies the character on which to split the `source` string.
+| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the string that is to be tokenized. |
+| delimeter | [System.Char](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char 'System.Char') | (Optional.) A [Char](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Char 'System.Char') that
+specifies the character on which to split the `source`
+string.
 
 
 
@@ -15507,17 +16386,22 @@ The default is the pipe character (`'|'`). |
 
 ##### Summary
 
-Alias for the `TokenizeOn` method, with the delimiter set to a pipe character, for better semantics.
+Alias for the `TokenizeOn` method, with the delimiter set to a
+pipe character, for better semantics.
 
 ##### Returns
 
-If successful, a reference to an array of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')(s), each element of which is one of the pipe-separated token(s) in the specified `source`; otherwise, the empty array is returned.
+If successful, a reference to an array of
+[String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String')(s), each element of which is one of the
+pipe-separated token(s) in the specified `source`; otherwise,
+the empty array is returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the string that is to be tokenized. |
+| source | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing
+the string that is to be tokenized. |
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-TrimAnyOffEnd-System-String,System-Boolean,System-Boolean,System-String[]-'></a>
 ### TrimAnyOffEnd(value,caseSensitive,recursive,badEndings) `method`
@@ -15528,57 +16412,81 @@ Removes any specified substrings from the end of the given string.
 
 ##### Returns
 
-A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with any matching substrings from `badEndings` removed from the end. If `value` is `null`, whitespace, or no matches are found, the original string is returned.
+A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') with any matching substrings from
+`badEndings` removed from the end. If
+`value` is `null`, whitespace, or no matches
+are found, the original string is returned.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the text to be processed. |
-| caseSensitive | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) A [Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') value indicating whether a case-sensitive search is to be performed.
+| value | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the
+text to be processed. |
+| caseSensitive | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) A [Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') value
+indicating whether a case-sensitive search is to be performed.
 
 
 
 The default value of this parameter is `false`. |
-| recursive | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) A [Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') value indicating whether the removal of bad endings should be applied repeatedly until no matches remain.
+| recursive | [System.Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') | (Optional.) A [Boolean](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.Boolean 'System.Boolean') value
+indicating whether the removal of bad endings should be applied repeatedly
+until no matches remain.
 
 
 
 The default value of this parameter is `true`. |
-| badEndings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | An array of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s) representing the substrings to remove from the end of `value`. If `badEndings` is `null` or empty, no changes are made. |
+| badEndings | [System.String[]](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String[] 'System.String[]') | An array of [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') value(s)
+representing the substrings to remove from the end of `value`
+. If `badEndings` is `null` or empty, no
+changes are made. |
 
 ##### Remarks
 
-The method iterates through the `badEndings` array to identify and remove any substrings that match the end of `value`. It performs case-sensitive or case-insensitive comparisons depending on the value of `caseSensitive`. If `recursive` is set to `true`, the method will repeatedly trim matches until no further matches are found.
+The method iterates through the `badEndings` array
+to identify and remove any substrings that match the end of
+`value`. It performs case-sensitive or case-insensitive
+comparisons depending on the value of `caseSensitive`. If
+`recursive` is set to `true`, the method
+will repeatedly trim matches until no further matches are found.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-TrimEnd-System-String,System-String-'></a>
 ### TrimEnd(target,trimString) `method`
 
 ##### Summary
 
-Removes the `trimString`, if present, from the end of the specified `target`.
+Removes the `trimString`, if present, from the end
+of the specified `target`.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the trimmed version of `target` with the specified `trimString` removed from the end of it; otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the trimmed
+version of `target` with the specified
+`trimString` removed from the end of it; otherwise, the
+method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| target | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be trimmed. |
-| trimString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the character(s) that are to be trimmed. |
+| target | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be
+trimmed. |
+| trimString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that
+contains the character(s) that are to be trimmed. |
 
 ##### Remarks
 
-If either of the required parameters, `target`, or `trimString`, are `null`, blank, or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method is idempotent.
+If either of the required parameters, `target`, or
+`trimString`, are `null`, blank, or the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method is idempotent.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-TrimLine-System-String-'></a>
 ### TrimLine(currentLine) `method`
 
 ##### Summary
 
-Trims the `currentLine` of text; i.e., removes whitespace both before and after the text.
+Trims the `currentLine` of text; i.e., removes
+whitespace both before and after the text.
 
 ##### Returns
 
@@ -15592,29 +16500,39 @@ Trimmed text.
 
 ##### Remarks
 
-If the empty or whitespace string is provided for `currentLine` , then the empty string is returned by this method.
+If the empty or whitespace string is provided for
+`currentLine` , then the empty string is returned by this
+method.
 
 <a name='M-xyLOGIX-Core-Extensions-StringExtensions-TrimStart-System-String,System-String-'></a>
 ### TrimStart(target,trimString) `method`
 
 ##### Summary
 
-Removes the `trimString`, if present, from the start of the specified `target`.
+Removes the `trimString`, if present, from the start
+of the specified `target`.
 
 ##### Returns
 
-If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the trimmed version of `target` with the specified `trimString` removed from the start of it; otherwise, the method is idempotent.
+If successful, a [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') containing the trimmed
+version of `target` with the specified
+`trimString` removed from the start of it; otherwise, the
+method is idempotent.
 
 ##### Parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| target | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be trimmed. |
-| trimString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that contains the character(s) that are to be trimmed. |
+| target | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that is to be
+trimmed. |
+| trimString | [System.String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') | (Required.) A [String](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String 'System.String') that
+contains the character(s) that are to be trimmed. |
 
 ##### Remarks
 
-If either of the required parameters, `target`, or `trimString`, are `null`, blank, or the [Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method is idempotent.
+If either of the required parameters, `target`, or
+`trimString`, are `null`, blank, or the
+[Empty](http://msdn.microsoft.com/query/dev14.query?appId=Dev14IDEF1&l=EN-US&k=k:System.String.Empty 'System.String.Empty') value, then this method is idempotent.
 
 <a name='T-xyLOGIX-Core-Extensions-TextBoxExtensions'></a>
 ## TextBoxExtensions `type`
